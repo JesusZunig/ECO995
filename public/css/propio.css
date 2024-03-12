@@ -1,0 +1,64 @@
+/* 
+USO:
+Para cambiar el color de todas las tarjetas(card) 
+simplemente descomenta la linea con el color que quieras.
+Es necesario descomentar tanto la de la clase card como de
+los header y footer 
+
+PARA EL BORDE:
+
+Descomenta la linea (dentro de la clase card) que marca el borde a 1px
+y luego descomenta el color que necesites
+
+*/
+
+.card {
+    /* background-color: #eeeeee !important; Gris bajito */
+    /* background-color: #3ac47d !important; Verde*/
+    /* background-color: #3f6ad8 !important; Azul*/
+    /* background-color: #6c757d !important; /*Gris*/
+    /* background-color: #3ac47d !important; Verde*/
+    /* background-color: #16aaff !important; Azul Cian*/
+    /* background-color: #f7b924 !important; Amarillo*/
+    /* background-color: #d92550 !important; Rojo*/
+    /* background-color: #343a40 !important; Negro*/
+    background-color: #fff !important; /* Blanco */
+
+    /* PARA EL BORDE DE LA TARJETA */
+    border: 1px solid !important;
+
+    /* border-color: #3f6ad8 !important; Azul */
+    /* border-color: #6c757d !important; Gris */
+    /* border-color: #3ac47d !important; Verde */
+    /* border-color: #16aaff !important; Azul Cielo */
+    /* border-color: #f7b924 !important; Amarillo */
+    /* border-color: #d92550 !important; Rojo */
+    /* border-color: #343a40 !important; Negro */
+    /* border-color: #794c8a !important; Morado */
+}
+
+.card-header {
+    /* background-color: #eeeeee !important; Gris bajito */
+    /* background-color: #3ac47d !important; Verde*/
+    /* background-color: #3f6ad8 !important; Azul*/
+    /* background-color: #6c757d !important; /*Gris*/
+    /* background-color: #3ac47d !important; Verde*/
+    /* background-color: #16aaff !important; Azul Cian*/
+    /* background-color: #f7b924 !important; Amarillo*/
+    /* background-color: #d92550 !important; Rojo*/
+    /* background-color: #343a40 !important; /*Negro*/
+    /*background-color: #fff !important; /* Blanco */
+}
+
+.card-footer {
+    /*background-color: #eeeeee !important; /*Gris bajito */
+    /* background-color: #3ac47d !important; Verde*/
+    /* background-color: #3f6ad8 !important; Azul*/
+    /* background-color: #6c757d !important; /*Gris*/
+    /* background-color: #3ac47d !important; Verde*/
+    /* background-color: #16aaff !important; Azul Cian*/
+    /* background-color: #f7b924 !important; Amarillo*/
+    /* background-color: #d92550 !important; Rojo*/
+    /*  background-color: #343a40 !important; /*Negro*/
+    /*background-color: #fff !important; /* Blanco */
+}

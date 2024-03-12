@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\ReferenciasPersonalesRequest;
+use App\Models\ReferenciasPersonales;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class ReferenciasPersonalesController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        //
+    }
+    public function save(ReferenciasPersonalesRequest $request){
+        $referenciasPersonales =new ReferenciasPersonales();
+        $referenciasPersonales->id_usuarios = Auth::user()->id;
+        $referenciasPersonales->parentesco = $request->parentesco;
+        $referenciasPersonales->nombre_p = $request->nombre_p;
+        $referenciasPersonales->domicilio_p = $request->domicilio_p;
+        $referenciasPersonales->telefono_p = $request->telefono_p;
+        $referenciasPersonales->ocupacion_p = $request->ocupacion_p;
+        $referenciasPersonales->conocerlo = $request->conocerlo;
+        $referenciasPersonales-> save();
+            return redirect()-> back();
+    
+    }
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(ReferenciasPersonales $referenciasPersonales)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(ReferenciasPersonales $referenciasPersonales)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, ReferenciasPersonales $referenciasPersonales)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(ReferenciasPersonales $referenciasPersonales)
+    {
+        //
+    }
+}

@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('contactos', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('id_usuarios');
+            $table->foreign('id_usuarios')->references('id')->on('users')->onDelete('cascade');
+            $table->string('celular');
+            $table->string('t_casa');
+            $table->string('t_alterno');
+            $table->string('email');
+            $table->string('facebook');
+            $table->string('instagram')->nullable();
+            $table->string('twiter')->nullable();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('contactos');
+    }
+};
