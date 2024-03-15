@@ -48,7 +48,7 @@ function entidadNac(valor) {
         $("#MuNa").append(crear);
         $("#MunNac").val($("#M").val());
         var crear2 =
-            '<label for="Loc" class="form-label">Localidad de Nacimiento:<span class="red">***</span></label><input class="form-control" type="text" id="MunNac" name=MunNac>';
+            '<label for="Loc" class="form-label">Localidad de Nacimiento:<span class="red">***</span></label><input class="form-control" type="text" id="LocNac" name=LocNac>';
         $("#localidad_de_nacimientos").html("");
         $("#localidad_de_nacimientos").append(crear2);
     }
@@ -70,7 +70,7 @@ function Municipio(valor) {
         dataType: "JSON",
     }).done(function (res) {
         var options =
-            '<label for="MunNac" class="form-label">Localidad de Nacimiento:<span class="red"></span></label><select name="MunNac" id="MunNac" class="form-select GrisMun"><option value="0">Seleccione</option>';
+            '<label for="LocNac" class="form-label">Localidad de Nacimiento:<span class="red"></span></label><select name="LocNac" id="LocNac" class="form-select GrisMun"><option value="0">Seleccione</option>';
         for (var i = 0; i < res.length; i++) {
             options += `<option value="${res[i].localidad}">${res[i].localidad}</option>`;
         }

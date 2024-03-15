@@ -7,8 +7,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Exception;
 use App\Http\Requests\SolicitudRequest;
+use Carbon\Carbon;
+use App\Models\User;
 use Illuminate\Contracts\Session\Session;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use  Illuminate\Validation\Validator;
 
 class AspiranteController extends Controller
@@ -18,18 +21,19 @@ class AspiranteController extends Controller
      */
     public function index()
     {
-        //
     }
-    
-    public function estado() {
-        $estados = DB::table('catalogoestados')-> get();
+
+    public function estado()
+    {
+        $estados = DB::table('catalogoestados')->get();
         $respuesta = "<option value='0'>Seleccione</option>";
-        foreach($estados as $estado){
-            $respuesta .= "<option value='".$estado ->estado."'>".$estado->estado."</option>";
+        foreach ($estados as $estado) {
+            $respuesta .= "<option value='" . $estado->estado . "'>" . $estado->estado . "</option>";
         };
         echo json_encode($respuesta);
     }
-    public function municipio() {
+    public function municipio()
+    {
         try {
             $municipios = DB::table('catalogomunicipios')->select('municipio')->get();
             return response()->json($municipios);
@@ -43,9 +47,9 @@ class AspiranteController extends Controller
 
         try {
             $localidades = DB::table('catalogolocalidades')
-                            ->select('localidad')
-                            ->where('municipio',$municipio)
-                            ->get();
+                ->select('localidad')
+                ->where('municipio', $municipio)
+                ->get();
 
             return response()->json($localidades);
         } catch (Exception $e) {
@@ -58,61 +62,19 @@ class AspiranteController extends Controller
 
         try {
             $colonia = DB::table('colonias')
-                            ->select('colonia')
-                            ->where('localidad',$localidad)
-                            ->get();
+                ->select('colonia')
+                ->where('localidad', $localidad)
+                ->get();
 
             return response()->json($colonia);
         } catch (Exception $e) {
             return $e;
         }
     }
-/*     public function localidad() {
-        $municipio = $_POST['mpio'];
-        try {
-            $localidades = DB::table('catalogolocalidades')->select('localidad')->get();
-                ->where("municipio","=", $municipio)
-                ->get();
-            return response()->json($localidades);
-        } catch (Exception $o) {
-            return $o;
-        }
-      
-    } */
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function guardar(SolicitudRequest $request){
-        /* $data =$request->validate();
- */
-        $aspirante = new Aspirante();
-        $aspirante->nombre = $request->name;
-        $aspirante->id_usuarios = Auth::user()->id;
-        /* $aspirante-> tipo_de_usuario= $request->tipo_de_usuario; */
-      /*   $aspirante -> password= $request->password;
-        $aspirante -> email= $request->email; */
-        $aspirante->apellido_materno = $request->apellido_materno;
-        $aspirante->apellido_paterno = $request->apellido_paterno;
-        $aspirante ->fecha_de_nacimiento= $request->fecha_de_nacimiento;
-        $aspirante ->estado_de_nacimiento = $request->estado_de_nacimiento;
-        $aspirante -> municipio_de_nacimiento= $request->municipio_de_nacimiento;
-        $aspirante -> localidad_de_nacimiento= $request->localidad_de_nacimiento;
-        $aspirante -> nacionalidad= $request->nacionalidad;
-        $aspirante -> peso= $request->peso;
-        $aspirante -> estatura=$request-> estatura;
-        $aspirante -> sexo= $request->sexo;
-        $aspirante -> estatura= $request->estatura;
-        $aspirante -> tipo_de_sangre= $request->tipo_de_sangre;
-        $aspirante -> vive= $request->vive_estado;
-        $aspirante -> estado_civil= $request->estado_civil;
-      /*   $aspirante -> estatus= $request->estatus; */
-        $aspirante -> foto=$request->foto;
-        $aspirante -> save();
-        return redirect()-> back();
-    }
+
     public function create()
     {
-        //
+        return view('InfGenAsp'); // enviar el formulario de informacion general del aspirante
     }
 
     /**
@@ -120,7 +82,45 @@ class AspiranteController extends Controller
      */
     public function store(SolicitudRequest $request)
     {
-        //
+        $dif = Carbon::now()->locale('es')->format('YmdHi');
+        if ($request->img_usuario == "") {
+            $file = "SinUser.png";
+        } else {
+            //almacenar la imagen
+            $archivoaguardar = $request->file('img_usuario');
+
+            $extension = $archivoaguardar->getClientOriginalExtension();
+            $file = "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension; //nombre de archivo
+            Storage::putFileAs('FotoUser', $request->img_usuario, "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension);
+        }
+        $aspirante = new Aspirante();
+        $aspirante->nombre = $request->name;
+        $aspirante->id_usuarios = Auth::user()->id;
+        $aspirante->apellido_materno = $request->apellido_materno;
+        $aspirante->apellido_paterno = $request->apellido_paterno;
+        $aspirante->fecha_de_nacimiento = $request->fecha_de_nacimiento;
+        $aspirante->estado_de_nacimiento = $request->estado_de_nacimiento;
+        $aspirante->municipio_de_nacimiento = $request->MunNac;
+        $aspirante->localidad_de_nacimiento = $request->LocNac;
+        $aspirante->nacionalidad = $request->nacionalidad;
+        $aspirante->peso = $request->peso;
+        $aspirante->estatura = $request->estatura;
+        $aspirante->sexo = $request->sexo;
+        $aspirante->estatura = $request->estatura;
+        $aspirante->tipo_de_sangre = $request->tipo_de_sangre;
+        $aspirante->vive = $request->vive_estado;
+        $aspirante->estado_civil = $request->estado_civil;
+        $aspirante->estatus = "1";
+        $aspirante->foto = $file;
+        $aspirante->created_at = Carbon::now()->locale('es')->format('Y-m-d');
+        $aspirante->save();
+
+        // cambiar rol al usuario para avanzar al siguiente menu
+        $id = Auth::user()->id;
+        $user = User::find($id);
+        $user->removeRole('Datos Personales');
+        $user->assignRole('Documentacion');
+        return redirect()->action('App\Http\Controllers\InicioController@index2');
     }
 
     /**
