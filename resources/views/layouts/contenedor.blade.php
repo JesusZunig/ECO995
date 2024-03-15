@@ -1,1 +1,3 @@
-@include('layouts.menu')
+@can('dashboard')
+    @include('layouts.menu')    
+@endcan

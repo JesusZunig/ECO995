@@ -14,17 +14,17 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, HasRoles;
 
     /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
      */
-    use HasFactory;
+
     public $table = "users";
-    public $timestamps=false;  
-     protected $fillable = [
+    public $timestamps = false;
+    protected $fillable = [
         'name',
         'email',
         'password',

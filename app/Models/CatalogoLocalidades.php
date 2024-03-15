@@ -9,7 +9,7 @@ class CatalogoLocalidades extends Model
 {
     use HasFactory;
 
-    protected $table = 'catalogolocalidades';
+    protected $table = 'Catalogolocalidades';
     public $timestamps = false;
     protected $fillable = [
         'municipio',

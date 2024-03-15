@@ -24,15 +24,17 @@ class DatabaseSeeder extends Seeder
         $this->call(CatalogoLocalidadesSeeder::class);
         $this->call(CatalogoSeeder::class);
         $this->call(ColoniasSeeder::class);
-   
-        // \App\Models\User::factory(10)->create();
-     /*    User::factory(10)->create()->each(function($user){
-            $user->assingRole('Usuario')
-        }); */
 
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        $this->call(ContactoSeeder::class);
+        $this->call(DocumentacionSeeder::class);
+        $this->call(DomicilioSeeder::class);
+        $this->call(EmpleoAnteriorSeeder::class);
+        $this->call(EscolaridadSeeder::class);
+        $this->call(FuerzasArmadasSeeder::class);
+        $this->call(HabilidadesSeeder::class);
+        $this->call(IdiomaSeeder::class);
+        $this->call(ReferenciasPersonalesSeeder::class);
+        $this->call(SaludSeeder::class);
+        $this->call(AspiranteSeeder::class);
     }
 }
