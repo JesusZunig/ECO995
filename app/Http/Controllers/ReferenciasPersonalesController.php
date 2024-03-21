@@ -16,8 +16,9 @@ class ReferenciasPersonalesController extends Controller
     {
         //
     }
-    public function save(ReferenciasPersonalesRequest $request){
-        $referenciasPersonales =new ReferenciasPersonales();
+    public function save(ReferenciasPersonalesRequest $request)
+    {
+        $referenciasPersonales = new ReferenciasPersonales();
         $referenciasPersonales->id_usuarios = Auth::user()->id;
         $referenciasPersonales->parentesco = $request->parentesco;
         $referenciasPersonales->nombre_p = $request->nombre_p;
@@ -25,16 +26,15 @@ class ReferenciasPersonalesController extends Controller
         $referenciasPersonales->telefono_p = $request->telefono_p;
         $referenciasPersonales->ocupacion_p = $request->ocupacion_p;
         $referenciasPersonales->conocerlo = $request->conocerlo;
-        $referenciasPersonales-> save();
-            return redirect()-> back();
-    
+        $referenciasPersonales->save();
+        return redirect()->back();
     }
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        //
+        return view('referencias'); // enviar el formulario de referencias personales
     }
 
     /**

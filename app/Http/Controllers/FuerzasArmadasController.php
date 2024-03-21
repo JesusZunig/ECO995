@@ -20,7 +20,7 @@ class FuerzasArmadasController extends Controller
      */
     public function create()
     {
-        //
+        return view('fuerzas_armadas'); // enviar el formulario de fuerzas armadas a las que a pertenecido
     }
 
     /**

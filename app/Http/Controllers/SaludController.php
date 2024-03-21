@@ -17,8 +17,9 @@ class SaludController extends Controller
     {
         //
     }
-    public function save(SaludRequest $request){
-        $salud =new Salud();
+    public function save(SaludRequest $request)
+    {
+        $salud = new Salud();
         $salud->id_usuarios = Auth::user()->id;
         $salud->tipo_de_enfermedad = $request->tipo_de_enfermedad;
         $salud->estado_salud = $request->estado_salud;
@@ -26,16 +27,15 @@ class SaludController extends Controller
         $salud->dep_practica = $request->dep_practica;
         $salud->pasatiempo = $request->pasatiempo;
         $salud->meta_de_vida = $request->meta_de_vida;
-        $salud-> save();
-            return redirect()-> back();
-    
+        $salud->save();
+        return redirect()->back();
     }
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        //
+        return view('salud'); // enviar el formulario de estado de salud y habitos
     }
 
     /**

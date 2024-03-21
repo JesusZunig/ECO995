@@ -23,7 +23,7 @@ class UserSeeder extends Seeder
                 'apellido_materno' => 'CIBERNETICA',
                 'sexo' => 'MASCULINO',
                 'email_verified_at' => now(),
-                'password' => '$2y$12$KDx8RFXM2oM6ddz5KDsp8ui.DmaYCGU8jhKV7uq.LgQlk1kMfUgP6',
+                'password' => '123456789',
                 'remember_token' => Str::random(10),
                 'created_at' => now()
             ]
@@ -37,7 +37,21 @@ class UserSeeder extends Seeder
                 'apellido_materno' => 'CIBERNETICA',
                 'sexo' => 'MASCULINO',
                 'email_verified_at' => now(),
-                'password' => '$2y$12$KDx8RFXM2oM6ddz5KDsp8ui.DmaYCGU8jhKV7uq.LgQlk1kMfUgP6',
+                'password' => '12345678',
+                'remember_token' => Str::random(10),
+                'created_at' => now()
+            ]
+        );
+        User::create(
+            [
+                'user' => '3',
+                'name' => 'prueba',
+                'email' => 'prueba@sspcnay.gob.mx',
+                'apellido_paterno' => 'POLICIA',
+                'apellido_materno' => 'CIBERNETICA',
+                'sexo' => 'MASCULINO',
+                'email_verified_at' => now(),
+                'password' => '1234567',
                 'remember_token' => Str::random(10),
                 'created_at' => now()
             ]

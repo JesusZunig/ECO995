@@ -20,7 +20,7 @@ class HabilidadesController extends Controller
      */
     public function create()
     {
-        //
+        return view('habilidades'); // enviar el formulario de habilidades personales
     }
 
     /**

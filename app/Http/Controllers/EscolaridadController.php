@@ -16,24 +16,24 @@ class EscolaridadController extends Controller
     {
         //
     }
-    public function save(EscolaridadRequest $request){
-        $escolaridad =new Escolaridad();
+    public function save(EscolaridadRequest $request)
+    {
+        $escolaridad = new Escolaridad();
         $escolaridad->id_usuarios = Auth::user()->id;
         $escolaridad->nivel_de_estudio = $request->nivel_de_estudio;
         $escolaridad->proceso = $request->proceso;
         $escolaridad->nombre_escuela = $request->nombre_escuela;
         $escolaridad->direccion_escuela = $request->direccion_escuela;
         $escolaridad->fecha_inicio_escuela = $request->fecha_inicio_escuela;
-        $escolaridad-> save();
-            return redirect()-> back();
-    
+        $escolaridad->save();
+        return redirect()->back();
     }
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        //
+        return view('escolaridad'); // enviar el formulario de escolaridad
     }
 
     /**

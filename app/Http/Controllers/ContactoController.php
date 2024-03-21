@@ -23,7 +23,7 @@ class ContactoController extends Controller
      */
     public function create()
     {
-        //
+        return view('contacto'); // enviar el formulario de contacto
     }
 
     /**
@@ -41,17 +41,17 @@ class ContactoController extends Controller
     {
         //
     }
-    public function save(ContactoRequest $request){
-        $contacto =new Contacto();
+    public function save(ContactoRequest $request)
+    {
+        $contacto = new Contacto();
         $contacto->id_usuarios = Auth::user()->id;
         $contacto->celular = $request->celular;
         $contacto->t_casa = $request->t_casa;
         $contacto->t_alterno = $request->t_alterno;
         $contacto->email = $request->email;
         $contacto->facebook = $request->facebook;
-        $contacto-> save();
-            return redirect()-> back();
-    
+        $contacto->save();
+        return redirect()->back();
     }
 
     /**

@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Http\Requests\IdiomaRequest;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Idioma;
@@ -15,20 +16,20 @@ class IdiomaController extends Controller
     {
         //
     }
-    public function save(IdiomaRequest $request){
-        $idioma =new Idioma();
+    public function save(IdiomaRequest $request)
+    {
+        $idioma = new Idioma();
         $idioma->id_usuarios = Auth::user()->id;
         $idioma->estado_idioma_maneja = $request->estado_idioma_maneja;
-        $idioma-> save();
-            return redirect()-> back();
-    
+        $idioma->save();
+        return redirect()->back();
     }
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        //
+        return view('idiomas'); // enviar el formulario de idiomas
     }
 
     /**

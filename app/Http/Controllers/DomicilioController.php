@@ -17,16 +17,17 @@ class DomicilioController extends Controller
     {
         //
     }
-    public function save(DomicilioRequest $request){
-  
-        $domicilio =new domicilio();
+    public function save(DomicilioRequest $request)
+    {
+
+        $domicilio = new domicilio();
         $domicilio->id_usuarios = Auth::user()->id;
         $domicilio->Entidad_de_nacimiento = $request->Entidad_de_nacimiento;
         $domicilio->MuNa = $request->MuNa;
         $domicilio->localidad_de_nacimientos = $request->localidad_de_nacimientos;
         /* $domicilio->colonia = $request->colonia; */
         $domicilio->calle = $request->calle;
-       /*  $domicilio->n_interior = $request->n_interior; */
+        /*  $domicilio->n_interior = $request->n_interior; */
         $domicilio->n_exterior = $request->n_exterior;
         $domicilio->calle_1 = $request->calle_1;
         $domicilio->calle_2 = $request->calle_2;
@@ -34,16 +35,15 @@ class DomicilioController extends Controller
         $domicilio->coordenadas_x = $request->coordenadas_x;
         $domicilio->coordenadas_y = $request->coordenadas_y;
         $domicilio->codigo_postal = $request->codigo_postal;
-        $domicilio-> save();
-            return redirect()-> back();
-    
+        $domicilio->save();
+        return redirect()->back();
     }
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        //
+        return view('domicilio'); // enviar el formulario del domicilio personal
     }
 
     /**

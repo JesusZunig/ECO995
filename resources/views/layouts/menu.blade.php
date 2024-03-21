@@ -55,7 +55,7 @@
                         @endcan
                        @can('Documentacion')
                         <li>
-                            <a href="{{url('/documentacion')}}">
+                            <a href="{{route('documentacion.create')}}">
                                 <i class="metismenu-icon"></i>
                                 Documentación
                             </a>
@@ -63,7 +63,7 @@
                         @endcan
                         @can('Salud y Habitos')
                             <li>
-                                <a href="{{url('/salud')}}">
+                                <a href="{{route('salud.create')}}">
                                     <i class="metismenu-icon"></i>
                                     Estado de Salud y Hábitos Personales 
                                 </a>
@@ -71,7 +71,7 @@
                         @endcan
                         @can('Domicilio')
                             <li>
-                                <a href="{{url('/domicilio')}}">
+                                <a href="{{route('Domicilio.create')}}">
                                     <i class="metismenu-icon"></i>
                                     Domicilio
                                 </a>
@@ -79,7 +79,7 @@
                         @endcan
                         @can('Contacto')
                             <li>
-                                <a href="{{url('/contacto')}}">
+                                <a href="{{route('Contacto.create')}}">
                                     <i class="metismenu-icon"></i>
                                     Contacto
                                 </a>
@@ -87,7 +87,7 @@
                         @endcan
                         @can('Familiares')
                             <li>
-                                <a href="{{url('/familiares')}}">
+                                <a href="{{route('Familiares.create')}}">
                                     <i class="metismenu-icon"></i>
                                     Familiares
                                 </a>
@@ -95,7 +95,7 @@
                         @endcan
                         @can('Escolaridad')
                             <li>
-                                <a href="{{url('/escolaridad')}}">
+                                <a href="{{route('Escolaridad.create')}}">
                                     <i class="metismenu-icon"></i>
                                     Escolaridad
                                 </a>
@@ -103,7 +103,7 @@
                         @endcan
                         @can('Idiomas')
                             <li>
-                                <a href="{{url('/idiomas')}}">
+                                <a href="{{route('Idiomas.create')}}">
                                     <i class="metismenu-icon"></i>
                                     Idiomas
                                 </a>
@@ -111,7 +111,7 @@
                         @endcan
                         @can('Habilidades')
                             <li>
-                                <a href="{{url('/habilidades')}}">
+                                <a href="{{route('Habilidades.create')}}">
                                     <i class="metismenu-icon"></i>
                                     Habilidades
                                 </a>
@@ -119,7 +119,7 @@
                         @endcan
                         @can('Empleos Anteriores')
                             <li>
-                                <a href="{{url('/empleo_anterior')}}">
+                                <a href="{{route('empleos.create')}}">
                                     <i class="metismenu-icon"></i>
                                     Empleo Anterior
                                 </a>
@@ -127,7 +127,7 @@
                         @endcan
                         @can('Referencias Personales')
                             <li>
-                                <a href="{{url('/referencias')}}">
+                                <a href="{{route('Referencias.create')}}">
                                     <i class="metismenu-icon"></i>
                                     Referencias Personales 
                                 </a>
@@ -135,7 +135,7 @@
                         @endcan
                         @can('Fuerzas Armadas')
                             <li>
-                                <a href="{{url('/fuerzas_armadas')}}">
+                                <a href="{{route('Fuerzas.create')}}">
                                     <i class="metismenu-icon"></i>
                                     Fuerzas Armadas 
                                 </a>

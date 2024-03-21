@@ -1,3 +1,1 @@
-@can('dashboard')
-  
-@endcan
+
