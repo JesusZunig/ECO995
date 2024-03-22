@@ -3,7 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\FuerzasArmadas;
+use App\Models\Grado;
+use App\Models\InstitucionArmada;
 use Illuminate\Http\Request;
+use App\Http\Requests\FuerzasArmadasRequest;
+use Illuminate\Support\Facades\Auth;
 
 class FuerzasArmadasController extends Controller
 {
@@ -20,15 +24,24 @@ class FuerzasArmadasController extends Controller
      */
     public function create()
     {
-        return view('fuerzas_armadas'); // enviar el formulario de fuerzas armadas a las que a pertenecido
+        $institucion = InstitucionArmada::all();
+        return view('fuerzas_armadas', compact('institucion')); // enviar el formulario de fuerzas armadas a las que a pertenecido
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(FuerzasArmadasRequest $request)
     {
-        //
+        $armadas = new FuerzasArmadas();
+        $armadas->id_usuarios = Auth::user()->id;
+        $armadas->Institucion = $request->Institucion;
+        $armadas->Grado = $request->Grado;
+        $armadas->Antig = $request->Antig;
+        $armadas->Arm_Serv = $request->Arm_Serv;
+        $armadas->motivBaja = $request->motivBaja;
+        $armadas->save();
+        return redirect()->back();
     }
 
     /**
@@ -61,5 +74,10 @@ class FuerzasArmadasController extends Controller
     public function destroy(FuerzasArmadas $fuerzasArmadas)
     {
         //
+    }
+
+    public function ver($opcion)
+    {
+        return Grado::where('Institucion', '=', $opcion)->get();
     }
 }

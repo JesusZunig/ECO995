@@ -132,7 +132,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/contacto', [ContactoController::class, 'save'])->name('contacto.guardar');
     Route::post('/escolaridad', [EscolaridadController::class, 'save'])->name('escolaridad.guardar');
     Route::post('/idiomas', [IdiomaController::class, 'save'])->name('idioma.guardar');
-    Route::post('/empleo_anterior', [EmpleoAnteriorController::class, 'save'])->name('empleo_anterior.guardar');
-    Route::post('/referencias', [ReferenciasPersonalesController::class, 'save'])->name('referencias.guardar');
-    Route::post('/fuerzas_armadas', [FuerzasArmadasController::class, 'save'])->name('fuerzasarmadas.guardar');
+    Route::post('/habilidades', [HabilidadesController::class, 'store'])->name('Habilidades.guardar');
+    Route::post('/empleo_anterior', [EmpleoAnteriorController::class, 'store'])->name('empleo_anterior.guardar');
+    Route::post('/referencias', [ReferenciasPersonalesController::class, 'store'])->name('referencias.guardar');
+    Route::post('/fuerzas_armadas', [FuerzasArmadasController::class, 'store'])->name('fuerzasarmadas.guardar');
+
+    //ajax
+    Route::get('/FuerzasArmadas/select/{opcion}', [FuerzasArmadasController::class, 'ver']);
 });

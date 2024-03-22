@@ -16,18 +16,9 @@ class ReferenciasPersonalesController extends Controller
     {
         //
     }
-    public function save(ReferenciasPersonalesRequest $request)
+    public function save(Request $request)
     {
-        $referenciasPersonales = new ReferenciasPersonales();
-        $referenciasPersonales->id_usuarios = Auth::user()->id;
-        $referenciasPersonales->parentesco = $request->parentesco;
-        $referenciasPersonales->nombre_p = $request->nombre_p;
-        $referenciasPersonales->domicilio_p = $request->domicilio_p;
-        $referenciasPersonales->telefono_p = $request->telefono_p;
-        $referenciasPersonales->ocupacion_p = $request->ocupacion_p;
-        $referenciasPersonales->conocerlo = $request->conocerlo;
-        $referenciasPersonales->save();
-        return redirect()->back();
+
     }
     /**
      * Show the form for creating a new resource.
@@ -40,9 +31,18 @@ class ReferenciasPersonalesController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(ReferenciasPersonalesRequest $request)
     {
-        //
+        $referenciasPersonales = new ReferenciasPersonales();
+        $referenciasPersonales->id_usuarios = Auth::user()->id;
+        $referenciasPersonales->parentesco = $request->parentesco;
+        $referenciasPersonales->nombre_p = $request->nombre_p;
+        $referenciasPersonales->domicilio_p = $request->domicilio_p;
+        $referenciasPersonales->telefono_p = $request->telefono_p;
+        $referenciasPersonales->ocupacion_p = $request->ocupacion_p;
+        $referenciasPersonales->conocerlo = $request->conocerlo;
+        $referenciasPersonales->save();
+        return redirect()->back();
     }
 
     /**

@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -15,17 +14,18 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('id_usuarios');
             $table->foreign('id_usuarios')->references('id')->on('users')->onDelete('cascade');
-            $table->date('fecha_inicio');
-            $table->date('fecha_terminacion');
-            $table->string('nombre_compania');
-            $table->string('tel_compania');
-            $table->string('d_compania');
-            $table->string('puesto');
-            $table->string('sueldo_inicial');
-            $table->string('sueldo_final');
-            $table->string('separacion');
-            $table->string('n_jefe');
-            $table->string('puesto_jefe');
+            $table->date('fecha_inicio')->nullable();
+            $table->date('fecha_terminacion')->nullable();
+            $table->string('nombre_compania')->nullable();
+            $table->string('tel_compania')->nullable();
+            $table->string('d_compania')->nullable();
+            $table->string('puesto')->nullable();
+            $table->string('sueldo_inicial')->nullable();
+            $table->string('sueldo_final')->nullable();
+            $table->string('separacion')->nullable();
+            $table->string('n_jefe')->nullable();
+            $table->string('puesto_jefe')->nullable();
+            $table->timestamps();
         });
     }
 
