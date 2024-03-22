@@ -79,7 +79,7 @@
                         @endcan
                         @can('Contacto')
                             <li>
-                                <a href="{{route('Contacto.create')}}">
+                                <a href="{{route('contacto.create')}}">
                                     <i class="metismenu-icon"></i>
                                     Contacto
                                 </a>

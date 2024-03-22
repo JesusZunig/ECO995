@@ -22,21 +22,24 @@ class ContactoRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'celular' => 'required',
-            't_casa'=> 'required',
-            't_alterno'=> 'required',
-            'email'=> 'required',
-            'facebook'=> 'required',
+            'celular' => 'required|max_digits:10|min_digits:10|numeric',
+            't_casa' => 'nullable|max_digits:10|min_digits:10|numeric',
+            't_alterno' => 'nullable|max_digits:10|min_digits:10|numeric',
         ];
     }
     public function messages()
     {
-        return[
-        'celular.required' => 'Número de Celular Requerido',
-        't_casa.required' => 'Número Telefonico de casa Requerido',
-        't_alterno' => 'Número Alterno Requerido',
-        'email.required' => 'Email Personal Requerido',
-        'Facebook.required' => 'Link de facebook requerido ',
+        return [
+            'celular.required' => 'El número de celular es requerido',
+            'celular.max_digits' => 'Maximo 10 digitos',
+            'celular.min_digits' => 'Minimo 10 digitos',
+            'celular.numeric' => 'Ingrese solo numeros',
+            't_casa.max_digits' => 'Maximo 10 digitos',
+            't_casa.min_digits' => 'Minimo 10 digitos',
+            't_casa.numeric' => 'Ingrese solo numeros',
+            't_alterno.max_digits' => 'Maximo 10 digitos',
+            't_alterno.min_digits' => 'Minimo 10 digitos',
+            't_alterno.numeric' => 'Ingrese solo numeros',
         ];
     }
 }

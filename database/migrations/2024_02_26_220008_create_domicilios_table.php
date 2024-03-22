@@ -20,14 +20,14 @@ return new class extends Migration
             $table->string('localidad_de_nacimientos');
             $table->string('colonia')->nullable();
             $table->string('calle');
-            $table->string('n_interior');
+            $table->string('n_interior')->nullable();
             $table->string('n_exterior');
             $table->string('calle_1');
-            $table->string('calle_2');
-            $table->string('referencias_c');
-            $table->string('coordenadas_x');
-            $table->string('coordenadas_y');
-            $table->string('codigo_postal');
+            $table->string('calle_2')->nullable();
+            $table->string('referencias_c')->nullable();
+            $table->string('coordenadas_x')->nullable();
+            $table->string('coordenadas_y')->nullable();
+            $table->string('codigo_postal')->nullable();
             $table->string('estatus')->nullable();
         });
     }
