@@ -29,6 +29,7 @@ return new class extends Migration
             $table->string('tipo_de_sangre');
             $table->string('vive');
             $table->string('estado_civil');
+            $table->string('indigena');
             $table->string('estatus')->nullable();
             $table->string('foto')->nullable();
             $table->timestamps();

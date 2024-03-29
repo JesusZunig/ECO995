@@ -15,20 +15,21 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('id_usuarios');
             $table->foreign('id_usuarios')->references('id')->on('users')->onDelete('cascade');
-            $table->string('Entidad_de_nacimiento');
-            $table->string('MuNa');
-            $table->string('localidad_de_nacimientos');
-            $table->string('colonia')->nullable();
-            $table->string('calle');
-            $table->string('n_interior')->nullable();
-            $table->string('n_exterior');
-            $table->string('calle_1');
-            $table->string('calle_2')->nullable();
-            $table->string('referencias_c')->nullable();
-            $table->string('coordenadas_x')->nullable();
-            $table->string('coordenadas_y')->nullable();
-            $table->string('codigo_postal')->nullable();
-            $table->string('estatus')->nullable();
+            $table->string('estado')->comment('estado en el que vive el Aspirante');
+            $table->string('municipio')->comment('municipio');
+            $table->string('localidad')->comment('localidad');
+            $table->string('colonia')->comment('colonia');
+            $table->string('calle')->comment('Calle en la que vive el Aspirante');
+            $table->string('n_interior')->nullable()->comment('numero Interior');
+            $table->string('n_exterior')->comment('numero exterior');
+            $table->string('calle_1')->comment('esquina con o entre que calle1');
+            $table->string('calle_2')->nullable()->comment('entre la calle2');
+            $table->string('referencias_c')->comment('referencias del domicilio');
+            $table->string('coordenadas_x')->comment('coordenada X -> 21.123456');
+            $table->string('coordenadas_y')->comment('coordenada y -> -104.123456');
+            $table->string('codigo_postal')->comment('codigo postal ->63000');
+            $table->string('estatus')->default(1);
+            $table->timestamps();
         });
     }
 

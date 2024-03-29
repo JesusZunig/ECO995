@@ -6,7 +6,9 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Domicilio;
 use App\Http\Requests\DomicilioRequest;
 use Illuminate\Http\Request;
-use Illuminate\Contracts\Session\Session;
+use Illuminate\Support\Facades\DB;
+use App\Models\User;
+use Carbon\Carbon;
 
 class DomicilioController extends Controller
 {
@@ -17,17 +19,27 @@ class DomicilioController extends Controller
     {
         //
     }
-    public function save(DomicilioRequest $request)
-    {
 
+    public function create()
+    {
+        $estados = DB::table('catalogoestados')->select('*')->get();
+        $municipios = DB::table('catalogomunicipios')->select('*')->get();
+        return view('domicilio', compact('estados', 'municipios')); // enviar el formulario del domicilio personal
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(DomicilioRequest $request)
+    {
         $domicilio = new domicilio();
         $domicilio->id_usuarios = Auth::user()->id;
-        $domicilio->Entidad_de_nacimiento = $request->Entidad_de_nacimiento;
-        $domicilio->MuNa = $request->MuNa;
-        $domicilio->localidad_de_nacimientos = $request->localidad_de_nacimientos;
-        /* $domicilio->colonia = $request->colonia; */
+        $domicilio->estado = $request->estado;
+        $domicilio->municipio = $request->municipio;
+        $domicilio->localidad = $request->local;
+        $domicilio->colonia = $request->colonia;
         $domicilio->calle = $request->calle;
-        /*  $domicilio->n_interior = $request->n_interior; */
+        $domicilio->n_interior = $request->n_interior;
         $domicilio->n_exterior = $request->n_exterior;
         $domicilio->calle_1 = $request->calle_1;
         $domicilio->calle_2 = $request->calle_2;
@@ -35,23 +47,15 @@ class DomicilioController extends Controller
         $domicilio->coordenadas_x = $request->coordenadas_x;
         $domicilio->coordenadas_y = $request->coordenadas_y;
         $domicilio->codigo_postal = $request->codigo_postal;
+        $domicilio->created_at = Carbon::now()->locale('es')->format('Y-m-d');
         $domicilio->save();
-        return redirect()->back();
-    }
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        return view('domicilio'); // enviar el formulario del domicilio personal
-    }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
+        // cambiar rol al usuario para avanzar al siguiente menu
+        $id = Auth::user()->id;
+        $user = User::find($id);
+        $user->removeRole('Domicilio');
+        $user->assignRole('Contacto');
+        return redirect()->action('App\Http\Controllers\InicioController@index2');
     }
 
     /**
