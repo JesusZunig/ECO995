@@ -82,19 +82,22 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/{id}', [InicioController::class, 'cambiarPermiso'])->name('dashboard.cambiarPermiso'); //->can('Inf. General');
 
     // rutas para el almacenamiento de los datos personales    
-    Route::get('/datosPersonales/create', [AspiranteController::class, 'create'])->name('datosPersonales.create')->can('Datos Personales');
-    Route::POST('/datosPersonales/store', [AspiranteController::class, 'store'])->name('datosPersonales.store')->can('Datos Personales');
+    Route::get('/datosPersonales/create', [AspiranteController::class, 'create'])->name('datosPersonales.create')->can('Datos Personales'); // vista
+    Route::POST('/datosPersonales/store', [AspiranteController::class, 'store'])->name('datosPersonales.store')->can('Datos Personales');  // almacenamiento
     Route::get('/datosPersonales/{id}/edit', [AspiranteController::class, 'edit'])->name('datosPersonales.edit')->can('Datos Personales');
     Route::PUT('/datosPersonales/{id}', [AspiranteController::class, 'update'])->name('datosPersonales.update')->can('Datos Personales');
 
     // rutas para el almacenamiento de los Documentacion
     Route::get('/documentacion/create', [DocumentacionController::class, 'create'])->name('documentacion.create')->can('Documentacion');
+    Route::post('/documentacion/store', [DocumentacionController::class, 'store'])->name('documentacion.store')->can('Documentacion');
 
     // rutas para el almacenamiento Estado de salud y Habitos Personales
     Route::get('/salud/create', [SaludController::class, 'create'])->name('salud.create')->can('Salud y Habitos');
+    Route::post('/salud/store', [SaludController::class, 'store'])->name('salud.store')->can('Salud y Habitos');
 
     // rutas para el almacenamiento domicilio personal
     Route::get('/domicilio/create', [DomicilioController::class, 'create'])->name('Domicilio.create')->can('Domicilio');
+    Route::post('/domicilio/store', [DomicilioController::class, 'store'])->name('Domicilio.store')->can('Domicilio');
 
     // rutas para el almacenamiento contactos personales
     Route::get('/contacto/create', [ContactoController::class, 'create'])->name('Contacto.create')->can('Contacto');
@@ -121,14 +124,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/Fuerzas/create', [FuerzasArmadasController::class, 'create'])->name('Fuerzas.create')->can('Fuerzas Armadas');
 
     Route::post('/municipio', [AspiranteController::class, 'municipio']);
-    Route::post('/localidad', [AspiranteController::class, 'localidad']);
+    Route::POST('/localidad', [AspiranteController::class, 'localidad']);
     Route::post('/estado', [AspiranteController::class, 'estado']);
     Route::post('/colonia', [AspiranteController::class, 'colonia']);
 
-    Route::post('/dashboard', [AspiranteController::class, 'guardar'])->name('registro.guardar');
-    Route::post('/documentacionaa', [DocumentacionController::class, 'save'])->name('documentaciona.guardar');
-    Route::post('/salud', [SaludController::class, 'save'])->name('salud.guardar');
-    Route::post('/domicilio', [DomicilioController::class, 'save'])->name('domicilio.guardar');
     Route::post('/contacto', [ContactoController::class, 'save'])->name('contacto.guardar');
     Route::post('/escolaridad', [EscolaridadController::class, 'save'])->name('escolaridad.guardar');
     Route::post('/idiomas', [IdiomaController::class, 'save'])->name('idioma.guardar');

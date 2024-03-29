@@ -30,6 +30,7 @@ class AspiranteController extends Controller
         foreach ($estados as $estado) {
             $respuesta .= "<option value='" . $estado->estado . "'>" . $estado->estado . "</option>";
         };
+        $respuesta .= "<option value='1'>OTRO LUGAR</option>";
         echo json_encode($respuesta);
     }
     public function municipio()
@@ -110,6 +111,7 @@ class AspiranteController extends Controller
         $aspirante->tipo_de_sangre = $request->tipo_de_sangre;
         $aspirante->vive = $request->vive_estado;
         $aspirante->estado_civil = $request->estado_civil;
+        $aspirante->indigena = $request->indigena;
         $aspirante->estatus = "1";
         $aspirante->foto = $file;
         $aspirante->created_at = Carbon::now()->locale('es')->format('Y-m-d');

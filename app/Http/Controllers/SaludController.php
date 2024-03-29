@@ -5,8 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests\SaludRequest;
 use App\Models\Salud;
 use Illuminate\Http\Request;
-use Illuminate\Contracts\Session\Session;
 use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
+use App\Models\User;
 
 class SaludController extends Controller
 {
@@ -17,7 +18,16 @@ class SaludController extends Controller
     {
         //
     }
-    public function save(SaludRequest $request)
+
+    public function create()
+    {
+        return view('salud'); // enviar el formulario de estado de salud y habitos
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(SaludRequest $request)
     {
         $salud = new Salud();
         $salud->id_usuarios = Auth::user()->id;
@@ -27,23 +37,15 @@ class SaludController extends Controller
         $salud->dep_practica = $request->dep_practica;
         $salud->pasatiempo = $request->pasatiempo;
         $salud->meta_de_vida = $request->meta_de_vida;
+        $salud->created_at = Carbon::now()->locale('es')->format('Y-m-d');
         $salud->save();
-        return redirect()->back();
-    }
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        return view('salud'); // enviar el formulario de estado de salud y habitos
-    }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
+        // cambiar rol al usuario para avanzar al siguiente menu
+        $id = Auth::user()->id;
+        $user = User::find($id);
+        $user->removeRole('Salud y Habitos');
+        $user->assignRole('Domicilio');
+        return redirect()->action('App\Http\Controllers\InicioController@index2');
     }
 
     /**

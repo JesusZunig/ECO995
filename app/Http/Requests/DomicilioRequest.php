@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use App\Rules\ValidarSelect;
 
 class DomicilioRequest extends FormRequest
 {
@@ -22,46 +23,47 @@ class DomicilioRequest extends FormRequest
     public function rules(): array
     {
         return [
-        'MuNa' => 'required',
-        'localidad_de_nacimientos' =>'required',
-        /* $domicilio->colonia = $request->colonia; */
-        'calle' => 'required|max:50',
-    /*  'n_interior' => 'required', */
-        'n_exterior' => 'required|min:5',
-        'calle_1' => 'required',
-        'calle_2' => 'required',
-        'referencias_c' => 'required',
-        'coordenadas_x' => 'required|max:10|min:10',
-        'coordenadas_y' => 'required|max:10|min:10',
-        'codigo_postal' => 'required|max:5|min:5',
-            //
+            'estado' => ['required', new ValidarSelect],
+            'municipio' => ['required', new ValidarSelect],
+            'local' => ['required', new ValidarSelect],
+            'colonia' => ['required', new ValidarSelect],
+            'calle' => 'required|max:50',
+            'n_exterior' => 'required',
+            'n_interior' => 'max:10',
+            'calle_1' => 'required|max:50',
+            'calle_2' => 'max:50',
+            'referencias_c' => 'required|max:100',
+            'coordenadas_x' => 'required|max:12|min:9',
+            'coordenadas_y' => 'required|max:13|min:10',
+            'codigo_postal' => 'required|max:6|min:4',
+
         ];
     }
     public function messages()
     {
-        return[
-        'MuNa.required' => 'El municipio en el que vive es requerido',
-        'localidad_de_nacimientos.required' =>'ESnecesario poner la lcalidad donde vive',
-        /* $domicilio->colonia = $request->colonia; */
-        'calle.required' => 'Se requiere poner la calle donde vive',
-        'calle.max' => 'Solo puede poner 50 caracteres',
-     /* 'n_interior.required' => 'required', */
-        'n_exterior.required' => 'required',
-        'n_exterior.min'=>'Minimo 5 caracteres',
-        'calle_1.required' => 'Se requiere poner la calle donde vive',
-        'calle_1.max' => 'Solo puede poner 50 caracteres',
-        'calle_2.required' => 'Se requiere poner la calle donde vive',
-        'calle_2.max' => 'Solo puede poner 50 caracteres',
-        'referencias_c.required' => 'Referencias requeridas',
-        'coordenadas_x.required' => 'Require poner las coredenadas ',
-        'coordenadas_x.max' => 'Se requiere poner maximo 10 caracteres ',
-        'coordenadas_x.min' => 'Se requiere poner maximo 10 caracteres',
-        'coordenadas_y.required' => 'Require poner las coredenadas ',
-        'coordenadas_y.max' => 'Se requiere poner maximo 10 caracteres ',
-        'coordenadas_y.min' => 'Se requiere poner maximo 10 caracteres',
-        'codigo_postal.required' => 'Se requiere 5 digitos para el codigo postal',  
-        'codigo_postal.max' => 'Se requieren 5 digitos para el codigo postal',   
-
+        return [
+            'estado.required' => 'El ESTADO en el que vive es requerido',
+            'municipio.required' => 'El MUNICIPIO en el que vive es requerido',
+            'local.required' => 'La LOCALIDAD en la que vive es requerida',
+            'colonia.required' => 'La COLONIA en la que vive es requerida',
+            'calle.required' => 'La CALLE donde vive es requerida',
+            'calle.max' => 'Solo puede poner 50 caracteres',
+            'n_exterior.required' => 'EL NUMERO EXTERIOR de su vivienda es requerido',
+            'n_interior.max' => 'Maximo 10 caracteres',
+            'calle_1.required' => 'Se requiere 1 calle aledaña a su domicilio',
+            'calle_1.max' => 'Solo puede poner 50 caracteres',
+            'calle_2.max' => 'Solo puede poner 50 caracteres',
+            'referencias_c.required' => 'Referencias requeridas',
+            'referencias_c.max' => 'Solo puede poner 100 caracteres',
+            'coordenadas_x.required' => 'La Coordenada X es Requerida',
+            'coordenadas_x.max' => 'Se requiere poner maximo 12 caracteres ',
+            'coordenadas_x.min' => 'Se requiere poner minimo 9 caracteres',
+            'coordenadas_y.required' => 'la Coordenada Y es Requerida',
+            'coordenadas_y.max' => 'Se requiere poner maximo 13 caracteres ',
+            'coordenadas_y.min' => 'Se requiere poner minimo 10 caracteres',
+            'codigo_postal.required' => 'El Codigo Postal el Requerido',
+            'codigo_postal.max' => 'Se requiere poner maximo 6 caracteres ',
+            'codigo_postal.min' => 'Se requiere poner minimo 4 caracteres',
         ];
     }
 }
