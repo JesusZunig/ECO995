@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Habilidades;
+use Exception;
 use Illuminate\Http\Request;
+use App\Http\Requests\HabilidadesRequest;
+use Illuminate\Support\Facades\Auth;
 
 class HabilidadesController extends Controller
 {
@@ -26,9 +29,21 @@ class HabilidadesController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(HabilidadesRequest $request)
     {
-        //
+        try {
+            $registro = new Habilidades();
+            $registro->id_usuarios = Auth::user()->id;
+            $registro->funcion_que_domina = $request->funcion_que_domina;
+            $registro->equipo_que_maneja = $request->equipo_que_maneja;
+            $registro->software_que_maneja = $request->software_que_maneja;
+            $registro->Habilidad_que_maneja = $request->Habilidad_que_maneja;
+            $registro->save();
+
+            return redirect()->back();
+        } catch (Exception $e) {
+            return $e;
+        }
     }
 
     /**

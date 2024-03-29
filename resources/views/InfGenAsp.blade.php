@@ -12,6 +12,7 @@
             <div class="card-header">
                 <h3>Información Personal</h3>
             </div>
+
             <div class="card-body">            
                     <div class="row">
                         <div class="col-sm-12 col-md-8 col-lg-9">
@@ -165,6 +166,7 @@
                                    @enderror
                                 </div>
 
+
                             </div>
                         </div>
                     </div>
@@ -213,4 +215,5 @@
 <script src="{{ asset('js/imagen.js')}}"></script>
 <script src="{{ asset('js/texto.js') }}"></script>
 @endsection
+
 

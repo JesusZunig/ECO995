@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -15,10 +14,13 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('id_usuarios');
             $table->foreign('id_usuarios')->references('id')->on('users')->onDelete('cascade');
-            $table->string('parentesco');
-            $table->string('nombre_p');
-            $table->string('domicilio_p');
-            $table->string('telefono_p');
+            $table->string('parentesco')->nullable();
+            $table->string('nombre_p')->nullable();
+            $table->string('domicilio_p')->nullable();
+            $table->string('telefono_p')->nullable();
+            $table->string('ocupacion_p')->nullable();
+            $table->string('conocerlo')->nullable();
+            $table->timestamps();
         });
     }
 

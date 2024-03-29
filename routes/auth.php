@@ -117,22 +117,20 @@ Route::middleware('auth')->group(function () {
 
     // rutas para el almacenamiento las habilidades del aspirante
     Route::get('/Habilidades/create', [HabilidadesController::class, 'create'])->name('Habilidades.create')->can('Habilidades');
-
+    Route::post('/habilidades/store', [HabilidadesController::class, 'store'])->name('Habilidades.guardar')->can('Habilidades');
     // rutas para el almacenamiento los empleos anteriores
     Route::get('/empleos/create', [EmpleoAnteriorController::class, 'create'])->name('empleos.create')->can('Empleos Anteriores');
-
+    Route::post('/empleos/store', [EmpleoAnteriorController::class, 'store'])->name('empleo.store')->can('Empleos Anteriores');
     // rutas para el almacenamiento de las referencias del aspirante
     Route::get('/Referencias/create', [ReferenciasPersonalesController::class, 'create'])->name('Referencias.create')->can('Referencias Personales');
-
+     Route::post('/Referencias/store', [ReferenciasPersonalesController::class, 'store'])->name('Referencias.store')->can('Referencias Personales');
     // rutas para el almacenamiento  del historial de experiencia
     Route::get('/Fuerzas/create', [FuerzasArmadasController::class, 'create'])->name('Fuerzas.create')->can('Fuerzas Armadas');
-
+    Route::post('/Fuerzas/store', [FuerzasArmadasController::class, 'store'])->name('Fuerzas.store')->can('Fuerzas Armadas');
+  
     Route::post('/municipio', [AspiranteController::class, 'municipio']);
     Route::POST('/localidad', [AspiranteController::class, 'localidad']);
     Route::post('/estado', [AspiranteController::class, 'estado']);
     Route::post('/colonia', [AspiranteController::class, 'colonia']);
-  
-    Route::post('/empleo_anterior', [EmpleoAnteriorController::class, 'save'])->name('empleo_anterior.guardar');
-    Route::post('/referencias', [ReferenciasPersonalesController::class, 'save'])->name('referencias.guardar');
-    Route::post('/fuerzas_armadas', [FuerzasArmadasController::class, 'save'])->name('fuerzasarmadas.guardar');
+    Route::get('/FuerzasArmadas/select/{opcion}', [FuerzasArmadasController::class, 'ver']);
 });
