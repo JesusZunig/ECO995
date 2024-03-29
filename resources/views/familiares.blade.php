@@ -43,8 +43,8 @@
                         </select>
                     </div>
                     <div class="col-sm-12 col-md-3 col-lg-3">
-                        <label for="estado" class="form-label">Estado:</label>
-                        <select name="estado" id="estado" class="form-select">
+                        <label for="Vive" class="form-label">Estado:</label>
+                        <select name="Vive" id="Vive" class="form-select">
                             <option value="0" @selected(old('parentesco') == '0')>- SELECCIONE -</option>
                             <option value="VIVE" @selected(old('parentesco') == 'VIVE')>VIVE</option>
                             <option value="FINADO" @selected(old('parentesco') == 'FINADO')>FINADO</option>
@@ -119,18 +119,52 @@
             </div>
             <div class="card-body">
                 <div class="row">
-                    <div class="col-sm-12 col-md-3 col-lg-3">
-                        <label for="Entidad_de_nacimiento" class="form-label">Estado:</label>
-                        <select name="Entidad_de_nacimiento" id="Entidad_de_nacimiento" class="form-select">
+                    <div class="col-sm-12 col-md-6 col-lg-3">
+                        <label for="estado" class="form-label">Estado:<span class="red">***</span></label><br>
+                        <select name="estado" id="estado" class="form-select @error('estado') is-invalid @enderror" value="{{old('estado')}}" >
+                            <option value="0">Seleccione</option>
+                            @foreach ($estados as $estado)
+                                <option value="{{ $estado->estado }}">{{ $estado->estado }}</option>
+                            @endforeach
+                            <option value="1">Otro Pais</option>
                         </select>
+                        @error('estado')
+                            <div class="invalid-feedback">{{$message}}</div>
+                        @enderror
                     </div>
-                    <div class="col-sm-12 col-md-3 col-lg-3" id="MuNa">
+                    <div class="col-sm-12 col-md-6 col-lg-3">
+                        <label for="municipio" class="form-label">Municipio:<span class="red">***</span></label>
+                        <input class="form-control @error('municipio') is-invalid @enderror" type="text" id="municipio"
+                            name="municipio" placeholder="Municipio" onchange="acento(this,'municipio')" oninput="mayusculas(this);">
+                        @error('municipio')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
+                        <label id="municipioPasado" hidden>{{ old('municipio') }}</label>
                     </div>
-                    <div class="col-sm-12 col-md-3 col-lg-3" id="localidad_de_nacimientos">
+                    <div class="col-sm-12 col-md-6 col-lg-3">
+                        <label for="local" class="form-label">Localidad:<span class="red">***</span></label>
+                        <input class="form-control @error('local') is-invalid @enderror" type="text" id="local"
+                            name="local" placeholder="Localidad" onchange="acento(this,'local')" oninput="mayusculas(this);">
+                        @error('local')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
+                        <label id="localPasado" hidden>{{ old('local') }}</label>
                     </div>
-                    <div class="col-sm-12 col-md-3 col-lg-3" id="colonia">
+                    <div class="col-sm-12 col-md-6 col-lg-3">
+                        <label for="colonia" class="form-label">Colonia:</label>
+                        <input class="form-control @error('colonia') is-invalid @enderror" type="text" id="colonia"
+                            name="colonia" placeholder="Colonia" onchange="acento(this,'colonia')" oninput="mayusculas(this);">
+                        <label id="coloniaPasado" hidden>{{ old('colonia') }}</label>
+                        @error('colonia')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
-                    <p></p>
                     <div class="col-sm-12 col-md-3 col-lg-3">
                         <label for="calle" class="form-label">Calle:</label>
                         <input type="text" name="calle" id="calle" class="form-control"
@@ -217,9 +251,6 @@
                         <input type="email" name="email" id="email" class="form-control"
                             value="{{ old('email') }}" placeholder="Ejem: usuario@gmail.com">
                     </div>
-                </div>
-                <p></p>
-                <div class="row">
                     <div class="col-sm-12 col-md-3 col-lg-3">
                         <label for="facebook" class="form-label">Facebook:</label>
                         <input type="text" name="facebook" id="facebook" class="form-control"
@@ -235,7 +266,7 @@
                         <input type="text" name="twitter" id="twitter" class="form-control"
                             value="{{ old('twitter') }}">
                     </div>
-                </div>
+                </div>             
             </div>
             <div class="card-footer d-flex bd-highlight">
                 <div class="col-sm-12 col-md-6 col-lg-6">

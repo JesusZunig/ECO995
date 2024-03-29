@@ -6,7 +6,7 @@
 @endsection
 
 @section('contenedor')
-    <form action="{{ route('fuerzasarmadas.guardar') }}" method="POST">
+    <form action="{{ route('Fuerzas.store') }}" method="POST">
         @csrf
         <div class="card">
             <div class="card-header">

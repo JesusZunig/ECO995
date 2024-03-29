@@ -9,6 +9,7 @@ use App\Models\Familiares;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class FamiliaresController extends Controller
 {
@@ -25,7 +26,8 @@ class FamiliaresController extends Controller
      */
     public function create()
     {
-        return view('familiares'); // enviar el formulario de los familiares, domicilio y contacto de los mismos. NO del Aspirante
+        $estados = DB::table('catalogoestados')->select('*')->get();
+        return view('familiares', compact('estados')); // enviar el formulario de los familiares, domicilio y contacto de los mismos. NO del Aspirante
     }
 
     /**

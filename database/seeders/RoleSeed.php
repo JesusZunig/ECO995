@@ -19,7 +19,6 @@ class RoleSeed extends Seeder
         // creacion de roles 1 por opcion del menu
         $NoExisteRol = Role::create(['name' => 'NoExisteRol']);
         $RolSinPrivilegios = Role::create(['name' => 'SinPrivilegios']);
-        //$Rolmenu = Role::create(['name' => 'Menu']);
         $RolDatosPersonales = Role::create(['name' => 'Datos Personales']);
         $RolDocumentacion = Role::create(['name' => 'Documentacion']);
         $RolSaludYHabitos = Role::create(['name' => 'Salud y Habitos']);
@@ -33,6 +32,7 @@ class RoleSeed extends Seeder
         $RolEmpleosanteriores = Role::create(['name' => 'Empleos Anteriores']);
         $RolReferenciasPersonales = Role::create(['name' => 'Referencias Personales']);
         $RolFuerzasArmadas = Role::create(['name' => 'Fuerzas Armadas']);
+        $RolFuerzasArmadas = Role::create(['name' => 'FIN']);
 
 
 

@@ -29,8 +29,7 @@
                                     <input type="text" name="apellido_paterno" id="apellido_paterno"  value="{{old('apellido_paterno')}}" class="form-control @error('apellido_paterno') is-invalid @enderror" onchange="acento(this,'apellido_paterno')" oninput="mayusculas(this);">
                                     @error('apellido_paterno')
                                         <div class="invalid-feedback">{{$message}}</div>
-                                    @enderror
-                    
+                                    @enderror                    
                                 </div>
                                 <div class="col-sm-12 col-md-3 col-lg-3">
                                     <label for="apellido_materno" class="form-label">Apellido Materno:</label><br>
@@ -165,23 +164,19 @@
                                     <div class="invalid-feedback">{{$message}}</div>
                                    @enderror
                                 </div>
-
-
                             </div>
                         </div>
-                    </div>
-                    <div class="col-sm-12 col-md-4 col-lg-3">
-                        <div class="card" style="width: 18rem;">
-                            <img src="{{ asset('imagenes/SinUser.png') }}" class="card-img-top" alt="Sin Imagen"
-                                id="fotAct">
-                            <div class="card-body">
-                                <p class="card-text" id="labeltexto"></p>
+                        <div class="col-sm-12 col-md-4 col-lg-3">
+                            <div class="card" style="width: 18rem;">
+                                <img src="{{ asset('imagenes/SinUser.png') }}" class="card-img-top" alt="Sin Imagen"
+                                    id="fotAct">
+                                <div class="card-body">
+                                    <p class="card-text" id="labeltexto"></p>
+                                </div>
                             </div>
                         </div>
-                    </div>
-
-                </div>
-            </div>
+                    </div>                    
+            </div>            
             <div class="card-footer d-flex bd-highlight">
                 <div class="col-sm-12 col-md-6 col-lg-6">
                     <button type="submit" class="mb-2 mr-2 btn btn-success">Almacenar Informacion</button>

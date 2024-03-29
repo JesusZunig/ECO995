@@ -1,11 +1,12 @@
 $(document).ready(function () {
+    
     SelectOrInput();
 });
 
 function SelectOrInput() {
+  
     $("#estado").on("change", function () {
-        var estado = $("#estado").val();
-        //SI ESTADO ES IGUAL A NAYARIT HAZ ESTO        
+        var estado = $("#estado").val();        
         if (estado == "NAYARIT") {            
             var SelectMunicipio =
                 '<select id="municipio" name="municipio" class="form-select">' +

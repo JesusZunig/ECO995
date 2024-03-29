@@ -8,6 +8,7 @@ use App\Models\InstitucionArmada;
 use Illuminate\Http\Request;
 use App\Http\Requests\FuerzasArmadasRequest;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 class FuerzasArmadasController extends Controller
 {
@@ -41,7 +42,12 @@ class FuerzasArmadasController extends Controller
         $armadas->Arm_Serv = $request->Arm_Serv;
         $armadas->motivBaja = $request->motivBaja;
         $armadas->save();
-        return redirect()->back();
+
+        $id = Auth::user()->id;
+        $user = User::find($id);
+        $user->removeRole('Fuerzas Armadas');
+        $user->assignRole('FIN');
+        return redirect()->action('App\Http\Controllers\InicioController@index2');
     }
 
     /**

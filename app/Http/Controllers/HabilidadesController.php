@@ -7,6 +7,7 @@ use Exception;
 use Illuminate\Http\Request;
 use App\Http\Requests\HabilidadesRequest;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 class HabilidadesController extends Controller
 {
@@ -40,7 +41,11 @@ class HabilidadesController extends Controller
             $registro->Habilidad_que_maneja = $request->Habilidad_que_maneja;
             $registro->save();
 
-            return redirect()->back();
+            $id = Auth::user()->id;
+            $user = User::find($id);
+            $user->removeRole('Habilidades');
+            $user->assignRole('Empleos Anteriores');
+            return redirect()->action('App\Http\Controllers\InicioController@index2');
         } catch (Exception $e) {
             return $e;
         }

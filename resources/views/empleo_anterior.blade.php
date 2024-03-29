@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('contenedor')
-    <form action="{{ route('empleo_anterior.guardar') }}" method="POST">
+    <form action="{{ route('empleo.store') }}" method="POST">
         @csrf
         <div class="card">
             <div class="card-header">

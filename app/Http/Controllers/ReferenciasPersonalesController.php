@@ -6,6 +6,7 @@ use App\Http\Requests\ReferenciasPersonalesRequest;
 use App\Models\ReferenciasPersonales;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 class ReferenciasPersonalesController extends Controller
 {
@@ -18,7 +19,6 @@ class ReferenciasPersonalesController extends Controller
     }
     public function save(Request $request)
     {
-
     }
     /**
      * Show the form for creating a new resource.
@@ -42,7 +42,12 @@ class ReferenciasPersonalesController extends Controller
         $referenciasPersonales->ocupacion_p = $request->ocupacion_p;
         $referenciasPersonales->conocerlo = $request->conocerlo;
         $referenciasPersonales->save();
-        return redirect()->back();
+
+        $id = Auth::user()->id;
+        $user = User::find($id);
+        $user->removeRole('Referencias Personales');
+        $user->assignRole('Fuerzas Armadas');
+        return redirect()->action('App\Http\Controllers\InicioController@index2');
     }
 
     /**
