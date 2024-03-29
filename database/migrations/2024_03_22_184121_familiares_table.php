@@ -1,0 +1,40 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('familiares', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('id_usuarios');
+            $table->foreign('id_usuarios')->references('id')->on('users')->onDelete('cascade');
+            $table->string('parentesco');
+            $table->string('depende')->nullable();
+            $table->string('estado')->nullable();
+            $table->string('sexo')->nullable();
+            $table->string('name');
+            $table->string('apellido_ma');
+            $table->string('apellido_pa')->nullable();
+            $table->date('fecha_nac')->nullable();
+            $table->string('ocupacion_familiar')->nullable();
+            $table->string('antecedentes_penales')->nullable();
+            $table->string('motivo')->nullable();
+            $table->string('anexo')->nullable();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        //
+    }
+};

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Contacto;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\ContactoRequest;
@@ -29,9 +30,25 @@ class ContactoController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(ContactoRequest $request)
     {
-        //
+        $contacto = new Contacto();
+        $contacto->id_usuarios = Auth::user()->id;
+        $contacto->celular = $request->celular;
+        $contacto->t_casa = $request->t_casa;
+        $contacto->t_alterno = $request->t_alterno;
+        $contacto->email = $request->email;
+        $contacto->facebook = $request->facebook;
+        $contacto->instagram = $request->instagram;
+        $contacto->twitter = $request->twitter;
+        $contacto->save();
+
+        // cambiar rol al usuario para avanzar al siguiente menu
+        $id = Auth::user()->id;
+        $user = User::find($id);
+        $user->removeRole('Contacto');
+        $user->assignRole('Familiares');
+        return redirect()->action('App\Http\Controllers\InicioController@index2');
     }
 
     /**
@@ -43,15 +60,7 @@ class ContactoController extends Controller
     }
     public function save(ContactoRequest $request)
     {
-        $contacto = new Contacto();
-        $contacto->id_usuarios = Auth::user()->id;
-        $contacto->celular = $request->celular;
-        $contacto->t_casa = $request->t_casa;
-        $contacto->t_alterno = $request->t_alterno;
-        $contacto->email = $request->email;
-        $contacto->facebook = $request->facebook;
-        $contacto->save();
-        return redirect()->back();
+        //
     }
 
     /**

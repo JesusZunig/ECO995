@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\IdiomaRequest;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Idioma;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class IdiomaController extends Controller
@@ -16,13 +17,9 @@ class IdiomaController extends Controller
     {
         //
     }
-    public function save(IdiomaRequest $request)
+    public function save(request $request)
     {
-        $idioma = new Idioma();
-        $idioma->id_usuarios = Auth::user()->id;
-        $idioma->estado_idioma_maneja = $request->estado_idioma_maneja;
-        $idioma->save();
-        return redirect()->back();
+        //
     }
     /**
      * Show the form for creating a new resource.
@@ -35,9 +32,27 @@ class IdiomaController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(IdiomaRequest $request)
     {
-        //
+        $idioma = new Idioma();
+        $idioma->id_usuarios = Auth::user()->id;
+        $idioma->estado_idioma_maneja = $request->estado_idioma_maneja;
+        $idioma->estado_idioma = $request->estado_idioma;
+        $idioma->nivel_idioma = $request->nivel_idioma;
+        $idioma->nivel_idioma_e = $request->nivel_idioma_e;
+        $idioma->nivel_idioma_l = $request->nivel_idioma_l;
+        $idioma->certificacion = $request->certificacion;
+        $idioma->certificacion_tipo = $request->certificacion_tipo;
+        $idioma->fecha_certificacion = $request->fecha_certificacion;
+        $idioma->anos_certificacion = $request->anos_certificacion;
+        $idioma->save();
+
+        // cambiar rol al usuario para avanzar al siguiente menu
+        $id = Auth::user()->id;
+        $user = User::find($id);
+        $user->removeRole('Idiomas');
+        $user->assignRole('Habilidades');
+        return redirect()->action('App\Http\Controllers\InicioController@index2');
     }
 
     /**

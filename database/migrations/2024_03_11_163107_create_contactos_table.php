@@ -16,12 +16,12 @@ return new class extends Migration
             $table->unsignedBigInteger('id_usuarios');
             $table->foreign('id_usuarios')->references('id')->on('users')->onDelete('cascade');
             $table->string('celular');
-            $table->string('t_casa');
-            $table->string('t_alterno');
-            $table->string('email');
-            $table->string('facebook');
+            $table->string('t_casa')->nullable();
+            $table->string('t_alterno')->nullable();
+            $table->string('email')->nullable();
+            $table->string('facebook')->nullable();
             $table->string('instagram')->nullable();
-            $table->string('twiter')->nullable();
+            $table->string('twitter')->nullable();
         });
     }
 

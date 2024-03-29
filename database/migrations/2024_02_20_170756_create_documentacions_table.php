@@ -16,21 +16,25 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('id_usuarios');
             $table->foreign('id_usuarios')->references('id')->on('users')->onDelete('cascade');
-            $table->string('folio_ine');
-            $table->string('afore');
+            $table->string('folio_ine')->comment('CIC');
+            $table->string('Idciu_ine')->comment('Identificador ciudadano');
+            $table->string('afore')->nullable();
             $table->string('curp');
             $table->string('rfc_sin_homoclave');
-            $table->string('homoclave_rfc');
-            $table->string('seguro_social');
+            $table->string('homoclave_rfc')->nullable();
+            $table->string('seguro_social')->nullable();
             $table->string('cartilla_militar');
-            $table->string('no_pasaporte');
+            $table->string('no_pasaporte')->nullable();
             $table->string('tiene_licencia');
             $table->string('tipo_licencia')->nullable();
-            $table->string('extranjero_documento');
-            $table->string('img_ine');
+            $table->date('FecVenLic')->nullable()->comment('Fecha de vencimiento de la licencia');
+            $table->string('extranjero_documento')->nullable();
+            $table->string('img_ine')->comment('nombre del documento INE Frontal');
+            $table->string('img_ine_rev')->comment('nombre del documento INE Reverso');
             $table->string('img_curp');
             $table->string('img_cartilla_militar');
-            $table->string('estatus')->nullable();
+            $table->string('estatus')->default(1);
+            $table->timestamps();
         });
     }
 
