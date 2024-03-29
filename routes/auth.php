@@ -100,16 +100,20 @@ Route::middleware('auth')->group(function () {
     Route::post('/domicilio/store', [DomicilioController::class, 'store'])->name('Domicilio.store')->can('Domicilio');
 
     // rutas para el almacenamiento contactos personales
-    Route::get('/contacto/create', [ContactoController::class, 'create'])->name('Contacto.create')->can('Contacto');
+    Route::get('/contacto/create', [ContactoController::class, 'create'])->name('contacto.create')->can('Contacto');
+    Route::post('/contacto/store', [ContactoController::class, 'store'])->name('contacto.store')->can('Contacto');
 
     // rutas para el almacenamiento familiares junto con domicilio de los familiares y contactos de los familiares
     Route::get('/familiares/create', [FamiliaresController::class, 'create'])->name('Familiares.create')->can('Familiares');
+    Route::post('/familiares/store', [FamiliaresController::class, 'store'])->name('Familiares.store')->can('Familiares');    
 
     // rutas para el almacenamiento la escolaridad
     Route::get('/Escolaridad/create', [EscolaridadController::class, 'create'])->name('Escolaridad.create')->can('Escolaridad');
+    Route::post('/escolaridad/store', [EscolaridadController::class, 'store'])->name('escolaridad.store')->can('Escolaridad');
 
     // rutas para el almacenamiento  los idiomas
     Route::get('/Idiomas/create', [IdiomaController::class, 'create'])->name('Idiomas.create')->can('Idiomas');
+    Route::post('/idiomas/store', [IdiomaController::class, 'store'])->name('idiomas.store')->can('Idiomas');;
 
     // rutas para el almacenamiento las habilidades del aspirante
     Route::get('/Habilidades/create', [HabilidadesController::class, 'create'])->name('Habilidades.create')->can('Habilidades');
@@ -127,10 +131,7 @@ Route::middleware('auth')->group(function () {
     Route::POST('/localidad', [AspiranteController::class, 'localidad']);
     Route::post('/estado', [AspiranteController::class, 'estado']);
     Route::post('/colonia', [AspiranteController::class, 'colonia']);
-
-    Route::post('/contacto', [ContactoController::class, 'save'])->name('contacto.guardar');
-    Route::post('/escolaridad', [EscolaridadController::class, 'save'])->name('escolaridad.guardar');
-    Route::post('/idiomas', [IdiomaController::class, 'save'])->name('idioma.guardar');
+  
     Route::post('/empleo_anterior', [EmpleoAnteriorController::class, 'save'])->name('empleo_anterior.guardar');
     Route::post('/referencias', [ReferenciasPersonalesController::class, 'save'])->name('referencias.guardar');
     Route::post('/fuerzas_armadas', [FuerzasArmadasController::class, 'save'])->name('fuerzasarmadas.guardar');

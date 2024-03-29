@@ -5,15 +5,14 @@
     <link rel="stylesheet" href="{{ asset('css/obliga.css') }}">
 @endsection
 
-@section ('contenedor') 
+@section('contenedor')
     <div class="card">
-        <form action="{{route('datosPersonales.store')}}" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('datosPersonales.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="card-header">
                 <h3>Información Personal</h3>
             </div>
-            <div class="card-body">
-            
+            <div class="card-body">            
                     <div class="row">
                         <div class="col-sm-12 col-md-8 col-lg-9">
                             <div class="row">
@@ -165,27 +164,31 @@
                                     <div class="invalid-feedback">{{$message}}</div>
                                    @enderror
                                 </div>
+
                             </div>
                         </div>
-                        <div class="col-sm-12 col-md-4 col-lg-3">
-                            <div class="card" style="width: 18rem;">
-                                <img src="{{asset('imagenes/SinUser.png')}}" class="card-img-top" alt="Sin Imagen" id="fotAct">
-                                <div class="card-body">
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-3">
+                        <div class="card" style="width: 18rem;">
+                            <img src="{{ asset('imagenes/SinUser.png') }}" class="card-img-top" alt="Sin Imagen"
+                                id="fotAct">
+                            <div class="card-body">
                                 <p class="card-text" id="labeltexto"></p>
-                                </div>
                             </div>
                         </div>
-                    
-                    </div>                                                    
+                    </div>
+
+                </div>
             </div>
-            <div class="card-footer d-flex bd-highlight">                                    
+            <div class="card-footer d-flex bd-highlight">
                 <div class="col-sm-12 col-md-6 col-lg-6">
                     <button type="submit" class="mb-2 mr-2 btn btn-success">Almacenar Informacion</button>
                 </div>
                 <div class="col-sm-12 col-md-6 col-lg-6 text-end">
-                    <a href="{{ route('dashboard.index2') }}" class="btn btn-outline-danger" id="salirT">Cancelar y Salir</a>
-                </div>                           
-        </div>
+                    <a href="{{ route('dashboard.index2') }}" class="btn btn-outline-danger" id="salirT">Cancelar y
+                        Salir</a>
+                </div>
+            </div>
         </form>
     </div>
     <br>
@@ -210,3 +213,4 @@
 <script src="{{ asset('js/imagen.js')}}"></script>
 <script src="{{ asset('js/texto.js') }}"></script>
 @endsection
+
