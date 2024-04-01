@@ -19,12 +19,12 @@ return new class extends Migration
             $table->string('tipo_de_enfermedad');
             $table->string('cual_enfermedad')->nullable();
             $table->string('dep_practica');
-            $table->string( 'club_deportivo')->nullable();
+            $table->string('club_deportivo')->nullable();
             $table->string('pasatiempo');
             $table->string('meta_de_vida');
             $table->string('estatus')->nullable();
             $table->string('extra')->nullable();
-            
+            $table->timestamps();
         });
     }
 

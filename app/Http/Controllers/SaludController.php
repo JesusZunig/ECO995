@@ -37,7 +37,7 @@ class SaludController extends Controller
         $salud->dep_practica = $request->dep_practica;
         $salud->pasatiempo = $request->pasatiempo;
         $salud->meta_de_vida = $request->meta_de_vida;
-        $salud->created_at = Carbon::now()->locale('es')->format('Y-m-d');
+        // $salud->created_at = Carbon::now()->locale('es')->format('Y-m-d');
         $salud->save();
 
         // cambiar rol al usuario para avanzar al siguiente menu

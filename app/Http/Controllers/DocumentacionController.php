@@ -35,9 +35,9 @@ class DocumentacionController extends Controller
     public function store(documentacionRequest $request)
     {
         $dif = Carbon::now()->locale('es')->format('YmdHi');
-        // informacion del Aspirante, para almacenar la foto
-        $aspirante = Aspirante::find(Auth::user()->id);
-        $nombre = $aspirante->id . "_" . $aspirante->nombre . "_" . $aspirante->apellido_parterno . "_" . $aspirante->apellido_materno . "_" . $request->curp;
+        // informacion del Aspirante, para almacenar la foto        
+        $aspirante = Aspirante::where('id_usuarios', '=', Auth::user()->id)->first();
+        $nombre = $aspirante->id_usuarios  . "_" . $aspirante->nombre . "_" . $aspirante->apellido_parterno . "_" . $aspirante->apellido_materno . "_" . $request->curp;
         // INE Frontal
         if ($request->img_ine == "") {
             $ineFrente = "SinINEFrontal.jpg";

@@ -26,7 +26,7 @@ function entidadNac(valor) {
             dataType: "JSON",
         }).done(function (res) {
             var crear =
-                '<label for="MunNac" class="form-label">Municipio de Nacimiento:<span class="red"></span></label><select name="MunNac" id="MunNac" class="form-select GrisMun"><option value="0">Seleccione</option>';
+                '<label for="MunNac" class="form-label">Municipio de Nacimiento:<span class="red"></span></label><select name="MunNac" id="MunNac" class="form-select"><option value="0">Seleccione</option>';
             for (let x = 0; x < res.length; x++) {
                 crear += `<option value="${res[x].municipio}">${res[x].municipio}</option>`;
             }

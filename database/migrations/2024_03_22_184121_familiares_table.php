@@ -27,6 +27,11 @@ return new class extends Migration
             $table->string('antecedentes_penales')->nullable();
             $table->string('motivo')->nullable();
             $table->string('anexo')->nullable();
+            $table->unsignedBigInteger('id_domicilio');
+            $table->foreign('id_domicilio')->references('id')->on('domicilios')->onDelete('cascade');
+            $table->unsignedBigInteger('id_contacto');
+            $table->foreign('id_contacto')->references('id')->on('contactos')->onDelete('cascade');
+            $table->timestamps();
         });
     }
 

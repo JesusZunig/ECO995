@@ -22,6 +22,10 @@ return new class extends Migration
             $table->string('facebook')->nullable();
             $table->string('instagram')->nullable();
             $table->string('twitter')->nullable();
+            $table->string('tipo', 50);
+            $table->string('relacion', 50);
+            $table->integer('statusCon')->default(1)->nullable();
+            $table->timestamps();
         });
     }
 
