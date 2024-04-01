@@ -48,7 +48,7 @@ function entidadNac(valor) {
         $("#MuNa").append(crear);
         $("#MunNac").val($("#M").val());
         var crear2 =
-            '<label for="Loc" class="form-label">Localidad de Nacimiento:<span class="red">***</span></label><input class="form-control" type="text" id="LocNac" name="LocNac" onchange="acento(this,"LocNac")" oninput="mayusculas(this);">';
+            '<label for="LocNac" class="form-label">Localidad de Nacimiento:<span class="red">***</span></label><input class="form-control" type="text" id="LocNac" name="LocNac" onchange="acento(this,"LocNac")" oninput="mayusculas(this);">';
         $("#localidad_de_nacimientos").html("");
         $("#localidad_de_nacimientos").append(crear2);
     }

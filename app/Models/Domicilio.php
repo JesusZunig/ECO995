@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Domicilio extends Model
 {
     use HasFactory;
-    public $timestamps=false;  
-    protected $fillable =[
+    public $timestamps = true;
+    protected $fillable = [
         'Entidad_de_nacimiento',
         'MuNa',
         'localidad_de_nacimientos',
@@ -23,5 +23,4 @@ class Domicilio extends Model
         'coordenadas_y',
         'codigo_postal',
     ];
-
 }
