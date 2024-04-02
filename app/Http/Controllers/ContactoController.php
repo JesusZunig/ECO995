@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\ContactoRequest;
 use Illuminate\Contracts\Session\Session;
+use Carbon\Carbon;
 
 class ContactoController extends Controller
 {
@@ -41,6 +42,8 @@ class ContactoController extends Controller
         $contacto->facebook = $request->facebook;
         $contacto->instagram = $request->instagram;
         $contacto->twitter = $request->twitter;
+        $contacto->relacion = 'PERSONAL';
+        $contacto->created_at = Carbon::now()->locale('es')->format('Y-m-d');
         $contacto->save();
 
         // cambiar rol al usuario para avanzar al siguiente menu

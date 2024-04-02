@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Contacto extends Model
 {
     use HasFactory;
-    public $timestamps=false;  
+    //public $timestamps=false;  
     protected $fillable =[
         'celular',
         't_casa',
@@ -17,5 +17,7 @@ class Contacto extends Model
         'facebook',
         'instagram',
         'twiter',
+        'relacion',
+        'statusCon'
     ];
 }

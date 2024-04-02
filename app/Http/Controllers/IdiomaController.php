@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Idioma;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 class IdiomaController extends Controller
 {
@@ -38,13 +39,14 @@ class IdiomaController extends Controller
         $idioma->id_usuarios = Auth::user()->id;
         $idioma->estado_idioma_maneja = $request->estado_idioma_maneja;
         $idioma->estado_idioma = $request->estado_idioma;
-        $idioma->nivel_idioma = $request->nivel_idioma;
+        $idioma->nivel_idioma_h = $request->nivel_idioma_h;
         $idioma->nivel_idioma_e = $request->nivel_idioma_e;
         $idioma->nivel_idioma_l = $request->nivel_idioma_l;
         $idioma->certificacion = $request->certificacion;
         $idioma->certificacion_tipo = $request->certificacion_tipo;
         $idioma->fecha_certificacion = $request->fecha_certificacion;
         $idioma->anos_certificacion = $request->anos_certificacion;
+        $idioma->created_at = Carbon::now()->locale('es')->format('Y-m-d');
         $idioma->save();
 
         // cambiar rol al usuario para avanzar al siguiente menu

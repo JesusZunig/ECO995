@@ -15,7 +15,7 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col-sm-12 col-md-2 col-lg-2">
-                        <label for="estado_idioma_maneja" class="form-label">Habla algun otro idioma:<span
+                        <label for="estado_idioma_maneja" class="form-label">Maneja algun otro idioma:<span
                                 class="red">***</span></label>
                         <select name="estado_idioma_maneja" id="estado_idioma_maneja"
                             class="form-select  @error('estado_idioma_maneja') is-invalid @enderror">

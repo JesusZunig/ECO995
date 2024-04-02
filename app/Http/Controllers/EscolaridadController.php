@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Requests\EscolaridadRequest;
 use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 
 class EscolaridadController extends Controller
 {
@@ -41,6 +42,7 @@ class EscolaridadController extends Controller
         $escolaridad->nombre_escuela = $request->nombre_escuela;
         $escolaridad->direccion_escuela = $request->direccion_escuela;
         $escolaridad->fecha_inicio_escuela = $request->fecha_inicio_escuela;
+        $escolaridad->created_at = Carbon::now()->locale('es')->format('Y-m-d');
         $escolaridad->save();
         
         // cambiar rol al usuario para avanzar al siguiente menu

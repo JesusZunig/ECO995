@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Idioma extends Model
 {
     use HasFactory;
-    public $timestamps=false;  
+    //public $timestamps=false;  
     protected $fillable =[
         'estado_idioma',
         'nivel_idioma_h',

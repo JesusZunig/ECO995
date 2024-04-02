@@ -77,4 +77,20 @@
             </div>
         </div>
     </form>
+    <br>
+    <div class="card">
+        <div class="card-header">
+            <h3>Informacion de Llenado <span class="red">***</span></h3>
+        </div>
+        <div class="card-body">
+            <ul class="list-group">
+                <li class="list-group-item list-group-item-danger">TELEFONO CELULAR: 10 digitos</li>
+                <li class="list-group-item list-group-item-info">TELEFONO DE CASA: 10 digitos "SE PUEDE QUEDAR VACIO"</li>
+                <li class="list-group-item list-group-item-info">TELEFONO ALTERNO: 10 digitos "SE PUEDE QUEDAR VACIO"</li>
+                <li class="list-group-item list-group-item-info">CORREO ELECTRONICO, FACEBOOK, INSTAGRAM, TWITTER: "SE PUEDE QUEDAR VACIO"</li>
+            </ul>
+        </div>
+        <div class="card-footer">
+        </div>
+    </div>
 @endsection
