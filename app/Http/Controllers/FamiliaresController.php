@@ -29,7 +29,7 @@ class FamiliaresController extends Controller
     {
         $numFamiliares = Familiares::where('id_usuarios', '=', Auth::user()->id)->count();
         $estados = DB::table('catalogoestados')->select('*')->get();
-        return view('familiares', compact('estados','numFamiliares')); // enviar el formulario de los familiares, domicilio y contacto de los mismos. NO del Aspirante
+        return view('familiares', compact('estados', 'numFamiliares')); // enviar el formulario de los familiares, domicilio y contacto de los mismos. NO del Aspirante
     }
 
     /**
@@ -52,6 +52,7 @@ class FamiliaresController extends Controller
         $domicilio->coordenadas_x = $request->coordenadas_x;
         $domicilio->coordenadas_y = $request->coordenadas_y;
         $domicilio->codigo_postal = $request->codigo_postal;
+        $domicilio->relacion = 'FAMILIAR';
         $domicilio->created_at = Carbon::now()->locale('es')->format('Y-m-d');
         $domicilio->save();
 
