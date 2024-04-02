@@ -61,6 +61,7 @@ class DomicilioController extends Controller
         $domicilio->coordenadas_x = $request->coordenadas_x;
         $domicilio->coordenadas_y = $request->coordenadas_y;
         $domicilio->codigo_postal = $request->codigo_postal;
+
         $domicilio->relacion = "PERSONAL";
         $domicilio->created_at = Carbon::now()->locale('es')->format('Y-m-d');
         $domicilio->save();
