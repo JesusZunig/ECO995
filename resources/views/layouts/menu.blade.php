@@ -29,7 +29,7 @@
         </button>
     </span>
 </div>
-@can('menu') 
+@can('menu')
     <div class="scrollbar-sidebar">
         <div class="app-sidebar__inner">
             <ul class="vertical-nav-menu">
@@ -47,39 +47,47 @@
                     <ul>
                         @can('Datos Personales')
                             <li>
-                                <a href="{{route('datosPersonales.create')}}">
+                                <a href="{{ route('datosPersonales.create') }}">
                                     <i class="metismenu-icon"></i>
                                     Datos Personales
                                 </a>
-                            </li> 
+                            </li>
                         @endcan
-                       @can('Documentacion')
-                        <li>
-                            <a href="{{route('documentacion.create')}}">
-                                <i class="metismenu-icon"></i>
-                                Documentación
-                            </a>
-                        </li>
+                        @can('Documentacion')
+                            <li>
+                                <a href="{{ route('documentacion.create') }}">
+                                    <i class="metismenu-icon"></i>
+                                    Documentación
+                                </a>
+                            </li>
                         @endcan
                         @can('Salud y Habitos')
                             <li>
-                                <a href="{{route('salud.create')}}">
+                                <a href="{{ route('salud.create') }}">
                                     <i class="metismenu-icon"></i>
-                                    Estado de Salud y Hábitos Personales 
+                                    Estado de Salud y Hábitos Personales
                                 </a>
-                                </li> 
+                            </li>
                         @endcan
                         @can('Domicilio')
                             <li>
-                                <a href="{{route('Domicilio.create')}}">
+                                <a href="{{ route('Domicilio.create') }}">
                                     <i class="metismenu-icon"></i>
                                     Domicilio
                                 </a>
-                            </li>  
+                            </li>
+                        @endcan
+                        @can('Domicilio Fiscal')
+                            <li>
+                                <a href="{{ route('DomicilioFiscal.create') }}">
+                                    <i class="metismenu-icon"></i>
+                                    Domicilio Fiscal
+                                </a>
+                            </li>
                         @endcan
                         @can('Contacto')
                             <li>
-                                <a href="{{route('contacto.create')}}">
+                                <a href="{{ route('contacto.create') }}">
                                     <i class="metismenu-icon"></i>
                                     Contacto
                                 </a>
@@ -87,7 +95,7 @@
                         @endcan
                         @can('Familiares')
                             <li>
-                                <a href="{{route('Familiares.create')}}">
+                                <a href="{{ route('Familiares.create') }}">
                                     <i class="metismenu-icon"></i>
                                     Familiares
                                 </a>
@@ -95,7 +103,7 @@
                         @endcan
                         @can('Escolaridad')
                             <li>
-                                <a href="{{route('Escolaridad.create')}}">
+                                <a href="{{ route('Escolaridad.create') }}">
                                     <i class="metismenu-icon"></i>
                                     Escolaridad
                                 </a>
@@ -103,7 +111,7 @@
                         @endcan
                         @can('Idiomas')
                             <li>
-                                <a href="{{route('Idiomas.create')}}">
+                                <a href="{{ route('Idiomas.create') }}">
                                     <i class="metismenu-icon"></i>
                                     Idiomas
                                 </a>
@@ -111,7 +119,7 @@
                         @endcan
                         @can('Habilidades')
                             <li>
-                                <a href="{{route('Habilidades.create')}}">
+                                <a href="{{ route('Habilidades.create') }}">
                                     <i class="metismenu-icon"></i>
                                     Habilidades
                                 </a>
@@ -119,7 +127,7 @@
                         @endcan
                         @can('Empleos Anteriores')
                             <li>
-                                <a href="{{route('empleos.create')}}">
+                                <a href="{{ route('empleos.create') }}">
                                     <i class="metismenu-icon"></i>
                                     Empleo Anterior
                                 </a>
@@ -127,26 +135,25 @@
                         @endcan
                         @can('Referencias Personales')
                             <li>
-                                <a href="{{route('Referencias.create')}}">
+                                <a href="{{ route('Referencias.create') }}">
                                     <i class="metismenu-icon"></i>
-                                    Referencias Personales 
+                                    Referencias Personales
                                 </a>
-                            </li> 
+                            </li>
                         @endcan
                         @can('Fuerzas Armadas')
                             <li>
-                                <a href="{{route('Fuerzas.create')}}">
+                                <a href="{{ route('Fuerzas.create') }}">
                                     <i class="metismenu-icon"></i>
-                                    Fuerzas Armadas 
+                                    Fuerzas Armadas
                                 </a>
                             </li>
-                        @endcan                        
+                        @endcan
                     </ul>
-                    
+
                 </li>
 
             </ul>
         </div>
     </div>
 @endcan
-

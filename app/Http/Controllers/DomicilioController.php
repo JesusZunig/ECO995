@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Domicilio;
 use App\Http\Requests\DomicilioRequest;
@@ -27,6 +28,19 @@ class DomicilioController extends Controller
         return view('domicilio', compact('estados', 'municipios')); // enviar el formulario del domicilio personal
     }
 
+    public function create2()
+    {
+        $estados = DB::table('catalogoestados')->select('*')->get();
+        $municipios = DB::table('catalogomunicipios')->select('*')->get();
+        $user = Auth::user()->id;
+        $domFiscal = DB::table('domicilios')->select('id')->where('id_usuarios', '=', $user)->where('relacion', '=', 'PERSONAL')->first();
+        if ($domFiscal == null) {
+            $domFiscal = new domicilio();
+            $domFiscal->id = 0;
+        }
+        return view('domicilioFiscal', compact('estados', 'municipios', 'domFiscal')); // enviar el formulario del domicilio personal
+    }
+
     /**
      * Store a newly created resource in storage.
      */
@@ -47,6 +61,7 @@ class DomicilioController extends Controller
         $domicilio->coordenadas_x = $request->coordenadas_x;
         $domicilio->coordenadas_y = $request->coordenadas_y;
         $domicilio->codigo_postal = $request->codigo_postal;
+        $domicilio->relacion = "PERSONAL";
         $domicilio->created_at = Carbon::now()->locale('es')->format('Y-m-d');
         $domicilio->save();
 
@@ -54,6 +69,35 @@ class DomicilioController extends Controller
         $id = Auth::user()->id;
         $user = User::find($id);
         $user->removeRole('Domicilio');
+        $user->assignRole('Domicilio Fiscal');
+        return redirect()->action('App\Http\Controllers\InicioController@index2');
+    }
+
+    public function store2(DomicilioRequest $request)
+    {
+        $domicilio = new domicilio();
+        $domicilio->id_usuarios = Auth::user()->id;
+        $domicilio->estado = $request->estado;
+        $domicilio->municipio = $request->municipio;
+        $domicilio->localidad = $request->local;
+        $domicilio->colonia = $request->colonia;
+        $domicilio->calle = $request->calle;
+        $domicilio->n_interior = $request->n_interior;
+        $domicilio->n_exterior = $request->n_exterior;
+        $domicilio->calle_1 = $request->calle_1;
+        $domicilio->calle_2 = $request->calle_2;
+        $domicilio->referencias_c = $request->referencias_c;
+        $domicilio->coordenadas_x = $request->coordenadas_x;
+        $domicilio->coordenadas_y = $request->coordenadas_y;
+        $domicilio->codigo_postal = $request->codigo_postal;
+        $domicilio->relacion = "FISCAL";
+        $domicilio->created_at = Carbon::now()->locale('es')->format('Y-m-d');
+        $domicilio->save();
+
+        // cambiar rol al usuario para avanzar al siguiente menu
+        $id = Auth::user()->id;
+        $user = User::find($id);
+        $user->removeRole('Domicilio Fiscal');
         $user->assignRole('Contacto');
         return redirect()->action('App\Http\Controllers\InicioController@index2');
     }
@@ -88,5 +132,18 @@ class DomicilioController extends Controller
     public function destroy(Domicilio $domicilio)
     {
         //
+    }
+
+    public function consultar()
+    {
+        try {
+            $id = $_POST['id'];
+
+            $DomicilioFiscal = Domicilio::select('estado', 'municipio', 'localidad', 'colonia', 'calle', 'calle_1', 'calle_2', 'referencias_c', 'coordenadas_x', 'coordenadas_y', 'codigo_postal', 'n_interior', 'n_exterior')
+                ->where('id', '=', $id)->where('relacion', '=', 'PERSONAL')->where('estatus', '=', 1)->first();
+            return response()->json($DomicilioFiscal);
+        } catch (Exception $e) {
+            return $e;
+        }
     }
 }

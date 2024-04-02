@@ -14,17 +14,17 @@ return new class extends Migration {
             $table->id();
             $table->unsignedBigInteger('id_usuarios');
             $table->foreign('id_usuarios')->references('id')->on('users')->onDelete('cascade');
-            $table->date('fecha_inicio')->nullable();
-            $table->date('fecha_terminacion')->nullable();
-            $table->string('nombre_compania')->nullable();
-            $table->string('tel_compania')->nullable();
-            $table->string('d_compania')->nullable();
-            $table->string('puesto')->nullable();
-            $table->string('sueldo_inicial')->nullable();
-            $table->string('sueldo_final')->nullable();
-            $table->string('separacion')->nullable();
-            $table->string('n_jefe')->nullable();
-            $table->string('puesto_jefe')->nullable();
+            $table->date('fecha_inicio')->nullable()->comment('Fecha aproximada de inicio de labores');
+            $table->date('fecha_terminacion')->nullable()->comment('Fecha aproximada de renuncia/despido');
+            $table->string('nombre_compania')->nullable()->comment('Nombre de la empresa');
+            $table->string('tel_compania')->nullable()->comment('Telefono de la empresa');
+            $table->string('d_compania')->nullable()->comment('Dirección en donde se encuentra la empresa');
+            $table->string('puesto')->nullable()->comment('Puesto que tenia el aspirante al salirse de su antiguo trabajo');
+            $table->string('sueldo_inicial')->nullable()->comment('Sueldo al entrar');
+            $table->string('sueldo_final')->nullable()->comment('Sueldo al salir');
+            $table->string('separacion')->nullable()->comment('Motivo de separación del aspirante del su antiguo trabajo');
+            $table->string('n_jefe')->nullable()->comment('Nombre completo del jefe');
+            $table->string('puesto_jefe')->nullable()->comment('Puesto que tiene el jefe');
             $table->timestamps();
         });
     }

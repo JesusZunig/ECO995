@@ -1,4 +1,10 @@
 @extends('layouts.app')
+
+@section('head')
+    <!-- CSS solo para este archivo -->
+    <link rel="stylesheet" href="{{ asset('css/obliga.css') }}">
+@endsection
+
 @section('contenedor')
     <form action="{{ route('empleo.store') }}" method="POST">
         @csrf
@@ -8,8 +14,8 @@
             </div>
             <div class="card-body">
                 <div class="row">
-                    <div class="col-sm-12 col-md-3 col-lg-3">
-                        <label for="fecha_inicio" class="form-label">Fecha de Inicio:</label>
+                    <div class="col-sm-12 col-md-3 col-lg-2">
+                        <label for="fecha_inicio" class="form-label">Fecha de Inicio:<span class="red">***</span></label>
                         <input type="date" name="fecha_inicio" id="fecha_inicio"
                             class="form-control @error('fecha_inicio') is-invalid @enderror"
                             value="{{ old('fecha_inicio') }}">
@@ -21,8 +27,9 @@
                         @enderror
                     </div>
 
-                    <div class="col-sm-12 col-md-3 col-lg-3">
-                        <label for="fecha_terminacion" class="form-label">Fecha de termino:</label>
+                    <div class="col-sm-12 col-md-3 col-lg-2">
+                        <label for="fecha_terminacion" class="form-label">Fecha de termino:<span
+                                class="red">***</span></label>
                         <input type="date" name="fecha_terminacion" id="fecha_terminacion"
                             class="form-control @error('fecha_terminacion') is-invalid @enderror"
                             value="{{ old('fecha_terminacion') }}">
@@ -34,8 +41,9 @@
                         @enderror
                     </div>
 
-                    <div class="col-sm-12 col-md-4 col-lg-4">
-                        <label for="nombre_compania" class="form-label">Nombre de la Compañia:</label>
+                    <div class="col-sm-12 col-md-4 col-lg-3">
+                        <label for="nombre_compania" class="form-label">Nombre de la Compañia:<span
+                                class="red">***</span></label>
                         <input type="text" name="nombre_compania" id="nombre_compania"
                             class="form-control @error('nombre_compania') is-invalid @enderror"
                             value="{{ old('nombre_compania') }}" onchange="acento(this,'nombre_compania')"
@@ -49,7 +57,7 @@
                     </div>
 
                     <div class="col-sm-12 col-md-2 col-lg-2">
-                        <label for="tel_compania" class="form-label">Número tel de la compañia:</label>
+                        <label for="tel_compania" class="form-label">Núm. tel de la compañia:</label>
                         <input type="text" name="tel_compania" id="tel_compania"
                             class="form-control @error('tel_compania') is-invalid @enderror" placeholder="6245105103"
                             value="{{ old('tel_compania') }}">
@@ -76,8 +84,8 @@
                         @enderror
                     </div>
 
-                    <div class="col-sm-12 col-md-3 col-lg-3">
-                        <label for="puesto" class="form-label">Puesto Desempeñado:</label>
+                    <div class="col-sm-12 col-md-3 col-lg-2">
+                        <label for="puesto" class="form-label">Puesto Desempeñado:<span class="red">***</span></label>
                         <input type="text" name="puesto" id="puesto"
                             class="form-control @error('puesto') is-invalid @enderror" value="{{ old('puesto') }}"
                             onchange="acento(this,'puesto')" oninput="mayusculas(this);">
@@ -89,7 +97,7 @@
                         @enderror
                     </div>
 
-                    <div class="col-sm-12 col-md-3 col-lg-3">
+                    <div class="col-sm-12 col-md-3 col-lg-2">
                         <label for="sueldo_inicial" class="form-label">Sueldo Inicial:</label>
                         <input type="text" name="sueldo_inicial" id="sueldo_inicial"
                             class="form-control @error('sueldo_inicial') is-invalid @enderror" placeholder="Números enteros"
@@ -102,7 +110,7 @@
                         @enderror
                     </div>
 
-                    <div class="col-sm-12 col-md-3 col-lg-3">
+                    <div class="col-sm-12 col-md-3 col-lg-2">
                         <label for="sueldo_final" class="form-label">Sueldo Final:</label>
                         <input type="text" name="sueldo_final" id="sueldo_final"
                             class="form-control @error('sueldo_final') is-invalid @enderror" placeholder="Números enteros"
@@ -131,7 +139,8 @@
                     </div>
 
                     <div class="col-sm-12 col-md-3 col-lg-3">
-                        <label for="n_jefe" class="form-label">Nombre del Jefe (Anterior):</label>
+                        <label for="n_jefe" class="form-label">Nombre del Jefe (Anterior):<span
+                                class="red">***</span></label>
                         <input type="text" name="n_jefe" id="n_jefe"
                             class="form-control @error('n_jefe') is-invalid @enderror"
                             placeholder="Lucía Rodríguez Ramos Aguiar" value="{{ old('n_jefe') }}"
@@ -170,6 +179,42 @@
             </div>
         </div>
     </form>
+
+    <br>
+    <div class="card">
+        <div class="card-header">
+            <h3>Informacion de Llenado <span class="red">***</span></h3>
+        </div>
+        <div class="card-body">
+            <ul class="list-group">
+                <li class="list-group-item list-group-item-danger">FECHA DE INICIO: Fecha aproximada del inicio de sus
+                    labores</li>
+                <li class="list-group-item list-group-item-danger">FECHA DE TERMINO: Fecha aproximada del final de sus
+                    labores
+                </li>
+                <li class="list-group-item list-group-item-danger">NOMBRE DE LA COMPAÑIA: Nombre de la empresa</li>
+                <li class="list-group-item list-group-item-info">NUMERO DE TELEFONO DE LA COMPAÑIA: Número de la empresa,
+                    si es que tiene </li>
+                <li class="list-group-item list-group-item-info">DIRECCIÓN DE LA COMPAÑIA: Deberá incluir; calle, núm
+                    ext., núm int (si
+                    fuera el caso), colonia, código postal, muninicipio y entidad</li>
+                <li class="list-group-item list-group-item-danger">PUESTO DESEMPEÑADO: Puesto que tenias antes de salirse
+                    de la empresa</li>
+                <li class="list-group-item list-group-item-info">SUELDO INICIAL: Sueldo aproximado con el que entro en el
+                    primer día</li>
+                <li class="list-group-item list-group-item-info">SUELDO FINAL: Sueldo aproximado con el que salio </li>
+                <li class="list-group-item list-group-item-info">MOTIVO DE SEPARACIÓN: Razón por lo cual ya no trabaja
+                    ahí</li>
+                <li class="list-group-item list-group-item-danger">NOMBRE DEL JEFE: Nombre completo de su jefe inmediato
+                </li>
+                <li class="list-group-item list-group-item-info">PUESTO DEL JEFE: Puesto que tiene su antiguo jefe</li>
+            </ul>
+
+        </div>
+        <div class="card-footer">
+
+        </div>
+    </div>
 @endsection
 @section('scriptPropios')
     <script src=" {{ asset('/js/texto.js') }}"></script>
