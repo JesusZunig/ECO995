@@ -99,6 +99,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/domicilio/create', [DomicilioController::class, 'create'])->name('Domicilio.create')->can('Domicilio');
     Route::post('/domicilio/store', [DomicilioController::class, 'store'])->name('Domicilio.store')->can('Domicilio');
 
+    // rutas para el almacenamiento domicilio fiscal
+    Route::get('/domicilio/fiscal/create', [DomicilioController::class, 'create2'])->name('DomicilioFiscal.create')->can('Domicilio Fiscal');
+    Route::post('/domicilio/fiscal/store', [DomicilioController::class, 'store2'])->name('DomicilioFiscal.store')->can('Domicilio Fiscal');
+    Route::post('/Domicilio/consultar/Fiscal', [DomicilioController::class, 'consultar']);
+
     // rutas para el almacenamiento contactos personales
     Route::get('/contacto/create', [ContactoController::class, 'create'])->name('contacto.create')->can('Contacto');
     Route::post('/contacto/store', [ContactoController::class, 'store'])->name('contacto.store')->can('Contacto');
@@ -113,7 +118,8 @@ Route::middleware('auth')->group(function () {
 
     // rutas para el almacenamiento  los idiomas
     Route::get('/Idiomas/create', [IdiomaController::class, 'create'])->name('Idiomas.create')->can('Idiomas');
-    Route::post('/idiomas/store', [IdiomaController::class, 'store'])->name('idiomas.store')->can('Idiomas');;
+    Route::post('/idiomas/store', [IdiomaController::class, 'store'])->name('idiomas.store')->can('Idiomas');
+
 
     // rutas para el almacenamiento las habilidades del aspirante
     Route::get('/Habilidades/create', [HabilidadesController::class, 'create'])->name('Habilidades.create')->can('Habilidades');

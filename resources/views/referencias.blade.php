@@ -15,7 +15,7 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col-sm-12 col-md-3 col-lg-3">
-                        <label for="parentesco" class="form-label">Parentesco</label><br>
+                        <label for="parentesco" class="form-label">Parentesco<span class="red">***</span></label><br>
                         <select name="parentesco" id="parentesco"
                             class="form-select @error('parentesco') is-invalid @enderror">
                             <option value="0">SELECCIONE</option>
@@ -35,7 +35,7 @@
                         @enderror
                     </div>
                     <div class="col-sm-12 col-md-3 col-lg-3">
-                        <label for="nombre_p" class="form-label">Nombre:</label>
+                        <label for="nombre_p" class="form-label">Nombre Completo:<span class="red">***</span></label>
                         <input type="text" name="nombre_p" id="nombre_p"
                             class="form-control @error('nombre_p') is-invalid @enderror" value="{{ old('nombre_p') }}"
                             onchange="acento(this,'nombre_p')" oninput="mayusculas(this);"
@@ -64,7 +64,7 @@
                     </div>
 
                     <div class="col-sm-12 col-md-3 col-lg-3">
-                        <label for="telefono_p" class="form-label">Teléfono:</label>
+                        <label for="telefono_p" class="form-label">Teléfono:<span class="red">***</span></label>
                         <input type="text" name="telefono_p" id="telefono_p"
                             class="form-control @error('telefono_p') is-invalid @enderror" placeholder="2949202103"
                             value="{{ old('telefono_p') }}">
@@ -90,7 +90,8 @@
                     </div>
 
                     <div class="col-sm-12 col-md-3 col-lg-3">
-                        <label for="conocerlo" class="form-label">Tiempo de conocerlo:</label>
+                        <label for="conocerlo" class="form-label">Tiempo de conocerlo:<span
+                                class="red">***</span></label>
                         <input class="form-control @error('conocerlo') is-invalid @enderror" type="number" id="TiemCon"
                             name="conocerlo" placeholder="5" value="{{ old('conocerlo') }}">
 
@@ -114,6 +115,31 @@
             </div>
         </div>
     </form>
+
+    <br>
+    <div class="card">
+        <div class="card-header">
+            <h3>Informacion de Llenado <span class="red">***</span></h3>
+        </div>
+        <div class="card-body">
+            <ul class="list-group">
+                <li class="list-group-item list-group-item-danger">PARENTESCO: Cual es la relacion que guardan </li>
+                <li class="list-group-item list-group-item-danger">NOMBRE COMPLETO: Nombre completo de tu referencia
+                    personal, ejemplo: Jonathan Alejandro Estrada Altamirano </li>
+                <li class="list-group-item list-group-item-info">DOMICILIO: Deberá incluir; calle, núm ext., núm int (si
+                    fuera el caso), colonia, código postal, muninicipio y entidad </li>
+                <li class="list-group-item list-group-item-danger">TELEFONO: Télefono de la referencia personal </li>
+                <li class="list-group-item list-group-item-info">OCUPACIÓN: Oficio/Trabajo/Profesión que desempeña la
+                    persona</li>
+                <li class="list-group-item list-group-item-danger">TIEMPO DE CONOCERLO: Años aproximados de conocer a la
+                    persona</li>
+            </ul>
+
+        </div>
+        <div class="card-footer">
+
+        </div>
+    </div>
 @endsection
 @section('scriptPropios')
     <script src=" {{ asset('/js/texto.js') }}"></script>

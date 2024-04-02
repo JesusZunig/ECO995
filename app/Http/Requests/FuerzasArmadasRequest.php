@@ -25,9 +25,9 @@ class FuerzasArmadasRequest extends FormRequest
         return [
             'Institucion' => ['required', new ValidarSelect],
             'Grado' => 'required',
-            'Antig' => 'nullable|numeric|between:1,50',
+            'Antig' => 'required|numeric|between:1,50',
             'Arm_Serv' => 'nullable|max:100',
-            'motivBaja' => 'nullable|max:255',
+            'motivBaja' => 'required|max:255',
         ];
     }
 
@@ -36,9 +36,11 @@ class FuerzasArmadasRequest extends FormRequest
         return [
             'Institucion.required' => 'Seleccione la institucion.',
             'Grado.required' => 'El grado es requerido.',
+            'Antig.required' => 'El antiguedad es requerida.',
             'Antig.numeric' => 'Campo numerico.',
             'Antig.between' => 'La antiguedad debe de estar entre 1 a 50 años.',
             'Arm_Serv.max' => 'Armas/Servicio no puede ser mayor a 100 caracteres.',
+            'motivBaja.required' => 'Motivo de baja es requerida.',
             'motivBaja.max' => 'Motivo de baja no puede ser mayor a 255 caracteres.',
         ];
     }

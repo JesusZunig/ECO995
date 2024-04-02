@@ -1,7 +1,7 @@
 $(document).ready(function () {
     $("#Institucion").on("change", function () {
         var opcion = $("#Institucion").val();
-        $.get("/FuerzasArmadas/select/" + opcion, function (data) {
+        $.get("/Fuerzas/select/" + opcion, function (data) {
             $("#Grado").empty();
             $.each(data, function (key, value) {
                 $("#Grado").append(

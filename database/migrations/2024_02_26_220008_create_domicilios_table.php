@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -28,6 +27,7 @@ return new class extends Migration
             $table->string('coordenadas_x')->comment('coordenada X -> 21.123456');
             $table->string('coordenadas_y')->comment('coordenada y -> -104.123456');
             $table->string('codigo_postal')->comment('codigo postal ->63000');
+            $table->string('relacion', 50)->comment('Si es personal o familiar');
             $table->string('estatus')->default(1);
             $table->timestamps();
         });

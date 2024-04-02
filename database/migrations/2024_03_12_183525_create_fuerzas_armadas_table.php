@@ -14,11 +14,11 @@ return new class extends Migration {
             $table->id();
             $table->unsignedBigInteger('id_usuarios');
             $table->foreign('id_usuarios')->references('id')->on('users')->onDelete('cascade');
-            $table->string('Institucion', 50);
-            $table->string('Grado', 50);
-            $table->integer('Antig')->nullable();
-            $table->string('Arm_Serv', 100)->nullable();
-            $table->string('motivBaja', 255)->nullable();
+            $table->string('Institucion', 50)->nullable()->comment('Institucion armada');
+            $table->string('Grado', 50)->nullable()->comment('Grado militar maximo');
+            $table->integer('Antig')->nullable()->comment('Años de servicio');
+            $table->string('Arm_Serv', 100)->nullable()->comment('Armas o servicios en donde pertenecio');
+            $table->string('motivBaja', 255)->nullable()->comment('Motivo de baja de la institucion');
             $table->timestamps();
         });
     }

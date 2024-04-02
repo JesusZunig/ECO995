@@ -9,6 +9,7 @@ class Domicilio extends Model
 {
     use HasFactory;
     public $timestamps = true;
+
     protected $fillable = [
         'Entidad_de_nacimiento',
         'MuNa',
@@ -22,5 +23,6 @@ class Domicilio extends Model
         'coordenadas_x',
         'coordenadas_y',
         'codigo_postal',
+        'relacion'
     ];
 }
