@@ -102,6 +102,20 @@
             </div>
         </div>
     </form>
+    <br>
+    <div class="card">
+        <div class="card-header">
+            <h3>Informacion de Llenado <span class="red">***</span></h3>
+        </div>
+        <div class="card-body">
+            <ul class="list-group">
+                <li class="list-group-item list-group-item-danger">NIVEL DE ESTUDIOS: Ultimo nivel de estudio que curso</li>
+                <li class="list-group-item list-group-item-danger">PROCESO: Momento en el que se encuentra de su ultimo nivel de estudio</li>
+            </ul>
+        </div>
+        <div class="card-footer">
+        </div>
+    </div>
 @endsection
 @section('scriptPropios')
     <script src="{{ asset('js/escolaridad.js') }}"></script>

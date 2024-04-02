@@ -9,12 +9,12 @@ class Familiares extends Model
 {
     use HasFactory;
     public $table = 'familiares';
-    public $timestamps = false;
+    //public $timestamps = false;
     protected $fillable = [
         'id_usuarios',
         'parentesco',
+        'vive',
         'depende',
-        'estado',
         'sexo',
         'name',
         'apellido_ma',
