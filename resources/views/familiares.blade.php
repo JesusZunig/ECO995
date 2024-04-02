@@ -180,7 +180,7 @@
                         <label for="calle" class="form-label">Calle:<span class="red">***</span></label>
                         <input type="text" name="calle" id="calle"
                             class="form-control @error('calle') is-invalid @enderror" value="{{ old('calle') }}"
-                            placeholder="Nombre de la Calle Donde Vive" onchange="acento(this,'colonia')"
+                            placeholder="Nombre de la Calle Donde Vive" onchange="acento(this,'calle')"
                             oninput="mayusculas(this);">
                         @error('calle')
                             <div class="invalid-feedback">{{ $message }}</div>
