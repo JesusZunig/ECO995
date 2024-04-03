@@ -32,7 +32,7 @@ class RoleSeed extends Seeder
         $RolEmpleosanteriores = Role::create(['name' => 'Empleos Anteriores']);
         $RolReferenciasPersonales = Role::create(['name' => 'Referencias Personales']);
         $RolFuerzasArmadas = Role::create(['name' => 'Fuerzas Armadas']);
-        $RolFuerzasArmadas = Role::create(['name' => 'FIN']);
+        $RolFin = Role::create(['name' => 'FIN']);
 
 
 
@@ -99,6 +99,9 @@ class RoleSeed extends Seeder
 
         $arrayPermisos = array($dashboard, $Permenu, $PerFuerzasArmadas);
         $RolFuerzasArmadas->syncPermissions($arrayPermisos);
+
+        $arrayPermisos = array($dashboard);
+        $RolFin->syncPermissions($arrayPermisos);
 
 
 

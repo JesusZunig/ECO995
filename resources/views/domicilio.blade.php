@@ -127,7 +127,7 @@
                     <div class="col-sm-12 col-md-6 col-lg-4">
                         <label for="coordenadas_x" class="form-label">Coordenada X:<span
                                 class="red">***</span></label>
-                        <input type="text" name="coordenadas_x" id="coordenadas_x" class="form-control"
+                        <input type="text" name="coordenadas_x" id="coordenadas_x" 
                             class="form-control @error('coordenadas_x') is-invalid @enderror"
                             value="{{ old('coordenadas_x') }}" placeholder="Ejemplo: 21.123456">
                         @error('coordenadas_x')
@@ -137,7 +137,7 @@
                     <div class="col-sm-12 col-md-6 col-lg-4">
                         <label for="coordenadas_y" class="form-label">Coordenada Y:<span
                                 class="red">***</span></label>
-                        <input type="text" name="coordenadas_y" id="coordenadas_y" class="form-control"
+                        <input type="text" name="coordenadas_y" id="coordenadas_y" 
                             class="form-control @error('coordenadas_y') is-invalid @enderror"
                             value="{{ old('coordenadas_y') }}" placeholder="Ejemplo -104.123456">
                         @error('coordenadas_y')
@@ -147,7 +147,7 @@
                     <div class="col-sm-12 col-md-6 col-lg-4">
                         <label for="codigo_postal" class="form-label">Código Postal:<span
                                 class="red">***</span></label>
-                        <input type="text" name="codigo_postal" id="codigo_postal" class="form-control"
+                        <input type="text" name="codigo_postal" id="codigo_postal" 
                             class="form-control @error('codigo_postal') is-invalid @enderror"
                             value="{{ old('codigo_postal') }}" placeholder="Ejemplo: 63000">
                         @error('codigo_postal')

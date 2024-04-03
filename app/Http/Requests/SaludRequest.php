@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Requests;
-
+use App\Rules\ValidarSelect;
 use Illuminate\Foundation\Http\FormRequest;
 
 class SaludRequest extends FormRequest
@@ -22,10 +22,10 @@ class SaludRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'estado_salud' => 'required',
-            'tipo_de_enfermedad' => 'required',
+            'estado_salud' => ['required', new ValidarSelect],
+            'tipo_de_enfermedad' => ['required', new ValidarSelect],
             'cual_enfermedad' => '|max:100',
-            'dep_practica' => 'required',
+            'dep_practica' =>  ['required', new ValidarSelect],
             'pasatiempo' => 'required|max:100',
             'meta_de_vida' => 'required|max:100',
         ];

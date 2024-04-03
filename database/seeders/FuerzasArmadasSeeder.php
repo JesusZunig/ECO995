@@ -37,6 +37,10 @@ class FuerzasArmadasSeeder extends Seeder
             [
                 'InstitucionArmada' => 'POLICIA MUNICIPAL',
                 'created_at' => now(),
+            ],
+            [
+                'InstitucionArmada' => 'NO APLICA',
+                'created_at' => now(),
             ]
 
         ]);
@@ -417,6 +421,11 @@ class FuerzasArmadasSeeder extends Seeder
                 'Institucion' => 'POLICIA MUNICIPAL',
                 'created_at' => now()
             ],
+            [
+                'Grado' => 'NO APLICA',
+                'Institucion' => 'NO APLICA',
+                'created_at' => now()
+            ]
 
         ]);
 

@@ -49,6 +49,33 @@ class FuerzasArmadasController extends Controller
         $user->assignRole('FIN');
         return redirect()->action('App\Http\Controllers\InicioController@index2');
     }
+    public function index2()
+    {
+/*         $armadas = new FuerzasArmadas();
+        $armadas->id_usuarios = Auth::user()->id;
+        $armadas->Institucion ="NO APLICA";
+        $armadas->Grado = "NO APLICA";
+        $armadas->Antig = "0";
+        $armadas->Arm_Serv = "NO APLICA";
+        $armadas->motivBaja = "NO APLICA";
+        $armadas->save();
+
+
+        $id = Auth::user()->id;
+        $user = User::find($id);
+        $user->removeRole('Fuerzas Armadas');
+        $user->assignRole('FIN');
+        return redirect()->action('App\Http\Controllers\InicioController@index2'); */
+
+        $id = Auth::user()->id;
+        $user = User::find($id);
+        
+        $roles = $user->getRoleNames();
+        if($roles != 'NoExisteRol'){
+            $user->estatus = 0;
+            $user->save();
+        }
+    }
 
     /**
      * Display the specified resource.

@@ -6,11 +6,11 @@
 @endsection
 
 @section('contenedor')
-    <form action="{{ route('Fuerzas.store') }}" method="POST">
+    <form  action="{{ route('Fuerzas.store') }}" method="POST">
         @csrf
         <div class="card">
             <div class="card-header">
-                <h3>Fuerzas Armadas</h3>
+                <h3>Fuerzas Armadas</h3> 
             </div>
             <div class="card-body">
 
@@ -91,17 +91,14 @@
 
             </div>
 
-            <div class="card-footer d-flex bd-highlight">
-                <div class="col-sm-12 col-md-6 col-lg-6">
+            <div class="card-footer d-flex justify-content-between">
                     <button type="submit" class="mb-2 mr-2 btn btn-success">Almacenar Informacion</button>
-                </div>
-                <div class="col-sm-12 col-md-6 col-lg-6 text-end">
+                    <a href="{{ route('Fuerzas.index2') }}" class="mb-2 btn btn-warning" id="noaplica">No a pertenecido a las Fuerza Armada</a>
                     <a href="{{ route('dashboard.index2') }}" class="btn btn-outline-danger" id="salirT">Cancelar y
                         Salir</a>
                 </div>
-            </div>
         </div>
-    </form>
+     </form> 
 
     <br>
     <div class="card">
