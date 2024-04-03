@@ -36,7 +36,7 @@ class FamiliaresRequest extends FormRequest
             'n_interior' => 'max:10',
             'calle_1' => 'required|max:50',
             'calle_2' => 'max:50',
-            'referencias_c' => 'required|max:100',
+            'referencias_c' => 'required|max:100',  
             'coordenadas_x' => 'required|max:12|min:9',
             'coordenadas_y' => 'required|max:13|min:10',
             'codigo_postal' => 'required|max:6|min:4',

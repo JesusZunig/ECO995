@@ -79,24 +79,24 @@
                             </div>  
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label for="tiene_licencia" class="form-label">¿Tiene Licencia de Manejo?:<span class="red">***</span></label><br>
-                                <select name="tiene_licencia" id="tiene_licencia" class="form-select" >
+                                <select name="tiene_licencia" id="tiene_licencia" class="form-select @error('tiene_licencia') is-invalid @enderror" value="{{old('tiene_licencia')}}">
                                     <option value="0">Seleccione</option>
                                     <option value="Si">Si</option>
                                     <option value="No">No</option>                      
                                 </select><br>
+                                @error('tiene_licencia')
+                                <div class="invalid-feedback">{{$message}}</div>
+                                @enderror
                             </div>
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label for="tipo_licencia" class="form-label">Tipo de Licencia que tiene:</label><br>
-                                <select name="tipo_licencia" id="tipo_licencia" class="form-select @error('tipo_licencia') is-invalid @enderror" value="{{old('tipo_licencia')}}" >
+                                <select name="tipo_licencia" id="tipo_licencia" class="form-select" >
                                     <option value="0">Seleccione</option>
                                     <option value="Chofer en general">A) Chofer en general</option>
                                     <option value="Vehiculos particulares">B) Vehículos particulares,livianos y sin actividad comercial</option> 
                                     <option value="Motociclita">C) Motociclistas</option> 
                                     <option value="1">D) Otro</option>                    
                                 </select><br>
-                                @error('tipo_licencia')
-                                <div class="invalid-feedback">{{$message}}</div>
-                                @enderror
                             </div>
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label for="FecVenLic" class="form-label">Fecha de Vencimiento:</label><br>

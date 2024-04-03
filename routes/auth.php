@@ -133,6 +133,7 @@ Route::middleware('auth')->group(function () {
     // rutas para el almacenamiento  del historial de experiencia
     Route::get('/Fuerzas/create', [FuerzasArmadasController::class, 'create'])->name('Fuerzas.create')->can('Fuerzas Armadas');
     Route::post('/Fuerzas/store', [FuerzasArmadasController::class, 'store'])->name('Fuerzas.store')->can('Fuerzas Armadas');
+    Route::get('/Fuerzas/index2', [FuerzasArmadasController::class, 'index2'])->name('Fuerzas.index2')->can('Fuerzas Armadas');
 
     Route::post('/municipio', [AspiranteController::class, 'municipio']);
     Route::POST('/localidad', [AspiranteController::class, 'localidad']);

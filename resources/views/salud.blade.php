@@ -52,7 +52,7 @@
                     @enderror
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <label for="club_deportivo" class="form-label">¿Pertenece a algún Club Social o Deportivo?<span class="red">***</span></label>
+                    <label for="club_deportivo" class="form-label">¿Pertenece a algún Club Social o Deportivo?</label>
                     <input type="text" name="club_deportivo" id="club_deportivo" class="form-control" onchange="acento(this,'club_deportivo')" oninput="mayusculas(this);">        
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">

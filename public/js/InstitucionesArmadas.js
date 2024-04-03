@@ -6,10 +6,10 @@ $(document).ready(function () {
             $.each(data, function (key, value) {
                 $("#Grado").append(
                     '<option value="' +
-                    value.Grado +
-                    '">' +
-                    value.Grado +
-                    "</option>"
+                        value.Grado +
+                        '">' +
+                        value.Grado +
+                        "</option>"
                 );
             });
         });
