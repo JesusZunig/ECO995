@@ -23,7 +23,7 @@ class User extends Authenticatable
      */
 
     public $table = "users";
-    public $timestamps = false;
+    public $timestamps = true;
     protected $fillable = [
         'name',
         'email',
@@ -32,6 +32,7 @@ class User extends Authenticatable
         'apellido_paterno',
         'apellido_materno',
         'sexo',
+        'status',
     ];
 
     /**

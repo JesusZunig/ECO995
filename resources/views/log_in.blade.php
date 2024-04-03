@@ -37,6 +37,12 @@
     </div>
     <h3>Secretaria de Seguridad y Protección Ciudadana</h3>
     <p>Iniciar Sesión para Continuar</p>
+
+    @if (session('error'))         
+        <div class="alert alert-primary text-center" role="alert">            
+            {{session('error')}}
+        </div>
+    @endif
 <form action="{{ route('login') }}"class="form-register" method="post">
     @csrf
     <div class="">
