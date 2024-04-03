@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\aspirante;
+use App\Models\sspcnayPersonals;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Exception;
@@ -12,7 +13,7 @@ use App\Models\User;
 use Illuminate\Contracts\Session\Session;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
-use  Illuminate\Validation\Validator;
+use Illuminate\Validation\Validator;
 
 class AspiranteController extends Controller
 {
@@ -29,7 +30,8 @@ class AspiranteController extends Controller
         $respuesta = "<option value='0'>Seleccione</option>";
         foreach ($estados as $estado) {
             $respuesta .= "<option value='" . $estado->estado . "'>" . $estado->estado . "</option>";
-        };
+        }
+        ;
         $respuesta .= "<option value='1'>OTRO LUGAR</option>";
         echo json_encode($respuesta);
     }
@@ -116,6 +118,27 @@ class AspiranteController extends Controller
         $aspirante->foto = $file;
         $aspirante->created_at = Carbon::now()->locale('es')->format('Y-m-d');
         $aspirante->save();
+
+        $RegistroPersonal = new sspcnayPersonals();
+        $RegistroPersonal->Nom = $request->name;
+        $RegistroPersonal->ApePat = $request->apellido_materno;
+        $RegistroPersonal->ApeMat = $request->apellido_paterno;
+        $RegistroPersonal->FecNacPol = $request->fecha_de_nacimiento;
+        $RegistroPersonal->EntNac = $request->estado_de_nacimiento;
+        $RegistroPersonal->MunNac = $request->MunNac;
+        $RegistroPersonal->LocNac = $request->LocNac;
+        $RegistroPersonal->Nacionalidad = $request->nacionalidad;
+        $RegistroPersonal->Peso = $request->peso;
+        $RegistroPersonal->Estatura = $request->estatura;
+        $RegistroPersonal->Sexo = $request->sexo;
+        $RegistroPersonal->TipSan = $request->tipo_de_sangre;
+        $RegistroPersonal->ViveCon = $request->vive_estado;
+        $RegistroPersonal->EstCiv = $request->estado_civil;
+        $RegistroPersonal->GrpInd = $request->indigena;
+        $RegistroPersonal->foto = $file;
+        $RegistroPersonal->statusPer = 0;
+        $RegistroPersonal->ideAspi = Auth::user()->user;
+        $RegistroPersonal->save();
 
         // cambiar rol al usuario para avanzar al siguiente menu
         $id = Auth::user()->id;

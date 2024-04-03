@@ -11,6 +11,7 @@ use Carbon\Carbon;
 use App\Models\aspirante;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
+use App\Models\sspcnayPersonals;
 
 class DocumentacionController extends Controller
 {
@@ -37,7 +38,7 @@ class DocumentacionController extends Controller
         $dif = Carbon::now()->locale('es')->format('YmdHi');
         // informacion del Aspirante, para almacenar la foto        
         $aspirante = Aspirante::where('id_usuarios', '=', Auth::user()->id)->first();
-        $nombre = $aspirante->id_usuarios  . "_" . $aspirante->nombre . "_" . $aspirante->apellido_parterno . "_" . $aspirante->apellido_materno . "_" . $request->curp;
+        $nombre = $aspirante->id_usuarios . "_" . $aspirante->nombre . "_" . $aspirante->apellido_parterno . "_" . $aspirante->apellido_materno . "_" . $request->curp;
         // INE Frontal
         if ($request->img_ine == "") {
             $ineFrente = "SinINEFrontal.jpg";
@@ -102,6 +103,27 @@ class DocumentacionController extends Controller
         $documentacions->estatus = "1";
         $documentacions->created_at = Carbon::now()->locale('es')->format('Y-m-d');
         $documentacions->save();
+
+        $ideUser = Auth::user()->user;
+
+
+        $ide = sspcnayPersonals::where('ideAspi', '=', $ideUser)->first();
+
+
+        $ide->update([
+            'FolINE' => $request->folio_ine,
+            'CURP' => $request->curp,
+            'AFORE' => $request->afore,
+            'RFC' => $request->rfc_sin_homoclave,
+            'Homoclave' => $request->homoclave_rfc,
+            'NSS' => $request->seguro_social,
+            'CSMNum' => $request->cartilla_militar,
+            'Pasaporte' => $request->no_pasaporte,
+            'ClaseLinMan' => $request->tipo_licencia,
+            'NoLinMan' => 'NULO',
+            'Vigencia' => $request->FecVenLic,
+            'DocExt' => $request->extranjero_documento,
+        ]);
 
         // cambiar rol al usuario para avanzar al siguiente menu
         $id = Auth::user()->id;
