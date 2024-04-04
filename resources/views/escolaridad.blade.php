@@ -19,23 +19,13 @@
                                 class="red">***</span></label>
                         <select name="nivel_de_estudio" id="nivel_de_estudio"
                             class="form-select @error('nivel_de_estudio') is-invalid @enderror">
-                            <option value="0" @selected(old('nivel_de_estudio') == '0')>- SELECCIONE -</option>
-                            <option value="SIN INFORMACION" @selected(old('nivel_de_estudio') == 'SIN INFORMACION')>SIN INFORMACION</option>
-                            <option value="PREESCOLAR" @selected(old('nivel_de_estudio') == 'PREESCOLAR')>PREESCOLAR</option>
-                            <option value="PRIMARIA" @selected(old('nivel_de_estudio') == 'PRIMARIA')>PRIMARIA</option>
-                            <option value="SECUNDARIA" @selected(old('nivel_de_estudio') == 'SECUNDARIA')>SECUNDARIA</option>
-                            <option value="TECNOLOGO" @selected(old('nivel_de_estudio') == 'TECNOLOGO')>TECNOLOGO</option>
-                            <option value="BACHILLERATO GENERAL" @selected(old('nivel_de_estudio') == 'BACHILLERATO GENERAL')>BACHILLERATO GENERAL</option>
-                            <option value="BACHILLERATO TECNOLOGICO" @selected(old('nivel_de_estudio') == 'BACHILLERATO TECNOLOGICO')>BACHILLERATO TECNOLOGICO
-                            </option>
-                            <option value="PROFESIONAL TECNICO" @selected(old('nivel_de_estudio') == 'PROFESIONAL TECNICO')>PROFESIONAL TECNICO</option>
-                            <option value="TECNICO SUPERIOR UNIVERSITARIO"@selected(old('nivel_de_estudio') == 'TECNICO SUPERIOR UNIVERSITARIO')>TECNICO SUPERIOR
-                                UNIVERSITARIO</option>
-                            <option value="LICENCIATURA"@selected(old('nivel_de_estudio') == 'LICENCIATURA')>LICENCIATURA</option>
-                            <option value="ESPECIALIZACION"@selected(old('nivel_de_estudio') == 'ESPECIALIZACION')>ESPECIALIZACION</option>
-                            <option value="MAESTRIA"@selected(old('nivel_de_estudio') == 'MAESTRIA')>MAESTRIA</option>
-                            <option value="DOCTORADO"@selected(old('nivel_de_estudio') == 'DOCTORADO')>DOCTORADO</option>
-                            <option value="OTRO"@selected(old('nivel_de_estudio') == 'OTRO')>OTRO</option>
+                            <option value="">SELECCIONE</option>
+                            @forelse ($EstudiosPermitidos as $estudios)
+                                <option value="{{ $estudios->NivEstudios }}">{{ $estudios->NivEstudios }}</option>
+                            @empty
+                                <option value="NADA"> NADA</option>
+                            @endforelse
+                            <option value="OTRO">OTRO</option>
                         </select>
                         @error('nivel_de_estudio')
                             <div class="invalid-feedback">{{ $message }}</div>

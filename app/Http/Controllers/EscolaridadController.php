@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests\EscolaridadRequest;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
+use App\Models\NivelEstudio;
 
 class EscolaridadController extends Controller
 {
@@ -30,7 +31,8 @@ class EscolaridadController extends Controller
      */
     public function create()
     {
-        return view('escolaridad'); // enviar el formulario de escolaridad
+        $EstudiosPermitidos = NivelEstudio::select('NivEstudios')->get();
+        return view('escolaridad', compact('EstudiosPermitidos')); // enviar el formulario de escolaridad
     }
 
     /**

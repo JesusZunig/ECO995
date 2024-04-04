@@ -28,7 +28,8 @@ class ReferenciasPersonalesController extends Controller
      */
     public function create()
     {
-        return view('referencias'); // enviar el formulario de referencias personales
+        $registrados = ReferenciasPersonales::where('id_usuarios', '=', Auth::user()->id)->count();
+        return view('referencias', compact('registrados')); // enviar el formulario de referencias personales
     }
 
     /**
@@ -37,6 +38,7 @@ class ReferenciasPersonalesController extends Controller
     public function store(ReferenciasPersonalesRequest $request)
     {
         try {
+
             $referenciasPersonales = new ReferenciasPersonales();
             $referenciasPersonales->id_usuarios = Auth::user()->id;
             $referenciasPersonales->parentesco = $request->parentesco;
@@ -58,11 +60,16 @@ class ReferenciasPersonalesController extends Controller
             $RegistroRefPer->TiemCon = $request->conocerlo;
             $RegistroRefPer->save();
 
-            $id = Auth::user()->id;
-            $user = User::find($id);
-            $user->removeRole('Referencias Personales');
-            $user->assignRole('Fuerzas Armadas');
-            return redirect()->action('App\Http\Controllers\InicioController@index2');
+            $registrados = ReferenciasPersonales::where('id_usuarios', '=', Auth::user()->id)->count();
+            if ($registrados >= 3) {
+                $id = Auth::user()->id;
+                $user = User::find($id);
+                $user->removeRole('Referencias Personales');
+                $user->assignRole('Fuerzas Armadas');
+                return redirect()->action('App\Http\Controllers\InicioController@index2');
+            } else {
+                return view('referencias', compact('registrados'));
+            }
         } catch (Exception $e) {
             return $e;
         }

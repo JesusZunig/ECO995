@@ -63,7 +63,7 @@ class FuerzasArmadasController extends Controller
             $user->assignRole('FIN');
             $roles = $user->getRoleNames();
             if ($roles != 'NoExisteRol') {
-                $user->estatus = 0;
+                $user->status = 0;
                 $user->save();
                 return redirect()->route('login');
             }
@@ -107,7 +107,7 @@ class FuerzasArmadasController extends Controller
             $user->assignRole('FIN');
             $roles = $user->getRoleNames();
             if ($roles != 'NoExisteRol') {
-                $user->estatus = 0;
+                $user->status = 0;
                 $user->save();
                 return redirect()->route('login');
             }
