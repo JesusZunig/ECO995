@@ -22,7 +22,7 @@ return new class extends Migration
             $table->string('club_deportivo')->nullable();
             $table->string('pasatiempo');
             $table->string('meta_de_vida');
-            $table->string('estatus')->nullable();
+            $table->string('estatus')->default(1);
             $table->string('extra')->nullable();
             $table->timestamps();
         });

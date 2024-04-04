@@ -8,14 +8,9 @@
 @section('contenedor')
     <form action="{{ route('Familiares.store') }}" method="POST">
         @csrf
-        <div class="card">
-            <p></p>
-            <ul class="list-group">
-                <li class="list-group-item list-group-item-warning">TIENE QUE INGRESAR 3 FAMILIARES, LLEVAS:
-                    {{ $numFamiliares }} </li>
-            </ul>
+        <div class="card">           
             <div class="card-header">
-                <h3>Datos Familiares</h3>
+                <h3>Datos Familiares <span class="red">{{$numFamiliares}}</span>, deben ser 3</h3>
             </div>
             <div class="card-body">
                 <div class="row">
