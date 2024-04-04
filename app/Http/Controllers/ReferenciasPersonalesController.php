@@ -7,6 +7,9 @@ use App\Models\ReferenciasPersonales;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use App\Models\Sspcnayreferencias_personales;
+use App\Models\sspcnayPersonals;
+use Exception;
 
 class ReferenciasPersonalesController extends Controller
 {
@@ -33,21 +36,36 @@ class ReferenciasPersonalesController extends Controller
      */
     public function store(ReferenciasPersonalesRequest $request)
     {
-        $referenciasPersonales = new ReferenciasPersonales();
-        $referenciasPersonales->id_usuarios = Auth::user()->id;
-        $referenciasPersonales->parentesco = $request->parentesco;
-        $referenciasPersonales->nombre_p = $request->nombre_p;
-        $referenciasPersonales->domicilio_p = $request->domicilio_p;
-        $referenciasPersonales->telefono_p = $request->telefono_p;
-        $referenciasPersonales->ocupacion_p = $request->ocupacion_p;
-        $referenciasPersonales->conocerlo = $request->conocerlo;
-        $referenciasPersonales->save();
+        try {
+            $referenciasPersonales = new ReferenciasPersonales();
+            $referenciasPersonales->id_usuarios = Auth::user()->id;
+            $referenciasPersonales->parentesco = $request->parentesco;
+            $referenciasPersonales->nombre_p = $request->nombre_p;
+            $referenciasPersonales->domicilio_p = $request->domicilio_p;
+            $referenciasPersonales->telefono_p = $request->telefono_p;
+            $referenciasPersonales->ocupacion_p = $request->ocupacion_p;
+            $referenciasPersonales->conocerlo = $request->conocerlo;
+            $referenciasPersonales->save();
 
-        $id = Auth::user()->id;
-        $user = User::find($id);
-        $user->removeRole('Referencias Personales');
-        $user->assignRole('Fuerzas Armadas');
-        return redirect()->action('App\Http\Controllers\InicioController@index2');
+            $idPersonal = sspcnayPersonals::where('ideAspi', '=', Auth::user()->user)->first();
+            $RegistroRefPer = new Sspcnayreferencias_personales();
+            $RegistroRefPer->id_personal = $idPersonal->id;
+            $RegistroRefPer->TipoRefPer = $request->parentesco;
+            $RegistroRefPer->NomRefPer = $request->nombre_p;
+            $RegistroRefPer->DirRefPer = $request->domicilio_p;
+            $RegistroRefPer->TelRefPer = $request->telefono_p;
+            $RegistroRefPer->OcuRefPer = $request->ocupacion_p;
+            $RegistroRefPer->TiemCon = $request->conocerlo;
+            $RegistroRefPer->save();
+
+            $id = Auth::user()->id;
+            $user = User::find($id);
+            $user->removeRole('Referencias Personales');
+            $user->assignRole('Fuerzas Armadas');
+            return redirect()->action('App\Http\Controllers\InicioController@index2');
+        } catch (Exception $e) {
+            return $e;
+        }
     }
 
     /**

@@ -9,6 +9,9 @@ use Illuminate\Http\Request;
 use App\Http\Requests\FuerzasArmadasRequest;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use App\Models\Sspcnayfuerzas_armadas;
+use App\Models\sspcnayPersonals;
+use Exception;
 
 class FuerzasArmadasController extends Controller
 {
@@ -34,46 +37,84 @@ class FuerzasArmadasController extends Controller
      */
     public function store(FuerzasArmadasRequest $request)
     {
-        $armadas = new FuerzasArmadas();
-        $armadas->id_usuarios = Auth::user()->id;
-        $armadas->Institucion = $request->Institucion;
-        $armadas->Grado = $request->Grado;
-        $armadas->Antig = $request->Antig;
-        $armadas->Arm_Serv = $request->Arm_Serv;
-        $armadas->motivBaja = $request->motivBaja;
-        $armadas->save();
+        try {
+            $armadas = new FuerzasArmadas();
+            $armadas->id_usuarios = Auth::user()->id;
+            $armadas->Institucion = $request->Institucion;
+            $armadas->Grado = $request->Grado;
+            $armadas->Antig = $request->Antig;
+            $armadas->Arm_Serv = $request->Arm_Serv;
+            $armadas->motivBaja = $request->motivBaja;
+            $armadas->save();
 
-        $id = Auth::user()->id;
-        $user = User::find($id);
-        $user->removeRole('Fuerzas Armadas');
-        $user->assignRole('FIN');
-        return redirect()->action('App\Http\Controllers\InicioController@index2');
+            $idPersonal = sspcnayPersonals::where('ideAspi', '=', Auth::user()->user)->first();
+            $RegistroFueArm = new Sspcnayfuerzas_armadas();
+            $RegistroFueArm->id_personal = $idPersonal->id;
+            $RegistroFueArm->Institucion = $request->Institucion;
+            $RegistroFueArm->Grado = $request->Grado;
+            $RegistroFueArm->Antig = $request->Antig;
+            $RegistroFueArm->Arm_Serv = $request->Arm_Serv;
+            $RegistroFueArm->motivBaja = $request->motivBaja;
+            $RegistroFueArm->save();
+
+            $id = Auth::user()->id;
+            $user = User::find($id);
+            $user->removeRole('Fuerzas Armadas');
+            $user->assignRole('FIN');
+            $roles = $user->getRoleNames();
+            if ($roles != 'NoExisteRol') {
+                $user->estatus = 0;
+                $user->save();
+                return redirect()->route('login');
+            }
+            //  $user->update(['status' => 0]);
+            return redirect()->action('App\Http\Controllers\InicioController@index2');
+        } catch (Exception $e) {
+            return $e;
+        }
     }
     public function index2()
     {
-/*         $armadas = new FuerzasArmadas();
-        $armadas->id_usuarios = Auth::user()->id;
-        $armadas->Institucion ="NO APLICA";
-        $armadas->Grado = "NO APLICA";
-        $armadas->Antig = "0";
-        $armadas->Arm_Serv = "NO APLICA";
-        $armadas->motivBaja = "NO APLICA";
-        $armadas->save();
+        try {
+            $armadas = new FuerzasArmadas();
+            $armadas->id_usuarios = Auth::user()->id;
+            $armadas->Institucion = "NO APLICA";
+            $armadas->Grado = "NO APLICA";
+            $armadas->Antig = "0";
+            $armadas->Arm_Serv = "NO APLICA";
+            $armadas->motivBaja = "NO APLICA";
+            $armadas->save();
 
+            $idPersonal = sspcnayPersonals::where('ideAspi', '=', Auth::user()->user)->first();
+            $RegistroFueArm = new Sspcnayfuerzas_armadas();
+            $RegistroFueArm->id_personal = $idPersonal->id;
+            $RegistroFueArm->Institucion = "NO APLICA";
+            $RegistroFueArm->Grado = "NO APLICA";
+            $RegistroFueArm->Antig = "0";
+            $RegistroFueArm->Arm_Serv = "NO APLICA";
+            $RegistroFueArm->motivBaja = "NO APLICA";
+            $RegistroFueArm->save();
 
-        $id = Auth::user()->id;
-        $user = User::find($id);
-        $user->removeRole('Fuerzas Armadas');
-        $user->assignRole('FIN');
-        return redirect()->action('App\Http\Controllers\InicioController@index2'); */
+            $id = Auth::user()->id;
+            $user = User::find($id);
+            $user->removeRole('Fuerzas Armadas');
+            $user->assignRole('FIN');
+            return redirect()->action('App\Http\Controllers\InicioController@index2');
 
-        $id = Auth::user()->id;
-        $user = User::find($id);
-        
-        $roles = $user->getRoleNames();
-        if($roles != 'NoExisteRol'){
-            $user->estatus = 0;
-            $user->save();
+            $id = Auth::user()->id;
+            $user = User::find($id);
+            $user->removeRole('Fuerzas Armadas');
+            $user->assignRole('FIN');
+            $roles = $user->getRoleNames();
+            if ($roles != 'NoExisteRol') {
+                $user->estatus = 0;
+                $user->save();
+                return redirect()->route('login');
+            }
+            //  $user->update(['status' => 0]);
+            return redirect()->action('App\Http\Controllers\InicioController@index2');
+        } catch (Exception $e) {
+            return $e;
         }
     }
 

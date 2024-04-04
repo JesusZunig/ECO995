@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use App\Http\Requests\Empleo_AnteriorRequest;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use App\Models\Sspcnayempleo_anteriors;
+use App\Models\sspcnayPersonals;
 
 class EmpleoAnteriorController extends Controller
 {
@@ -42,6 +44,23 @@ class EmpleoAnteriorController extends Controller
         $empleo_anterior->n_jefe = $request->n_jefe;
         $empleo_anterior->puesto_jefe = $request->puesto_jefe;
         $empleo_anterior->save();
+
+        $idPersonal = sspcnayPersonals::where('ideAspi', '=', Auth::user()->user)->first();
+
+        $RegistroEmpAnt = new Sspcnayempleo_anteriors();
+        $RegistroEmpAnt->id_personal = $idPersonal->id;
+        $RegistroEmpAnt->FecIniEmp = $request->fecha_inicio;
+        $RegistroEmpAnt->FecTerEmp = $request->fecha_terminacion;
+        $RegistroEmpAnt->NomCom = $request->nombre_compania;
+        $RegistroEmpAnt->TelCom = $request->tel_compania;
+        $RegistroEmpAnt->DirecCom = $request->d_compania;
+        $RegistroEmpAnt->PuestoCom = $request->puesto;
+        $RegistroEmpAnt->SueIniCom = $request->sueldo_inicial;
+        $RegistroEmpAnt->SueFinCom = $request->sueldo_final;
+        $RegistroEmpAnt->MotSepCom = $request->separacion;
+        $RegistroEmpAnt->NomJefDir = $request->n_jefe;
+        $RegistroEmpAnt->PuestoJefDir = $request->puesto_jefe;
+        $RegistroEmpAnt->save();
 
         $id = Auth::user()->id;
         $user = User::find($id);

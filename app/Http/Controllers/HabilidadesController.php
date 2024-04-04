@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use App\Http\Requests\HabilidadesRequest;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use App\Models\SspcnayHabilidades;
+use App\Models\sspcnayPersonals;
 
 class HabilidadesController extends Controller
 {
@@ -40,6 +42,15 @@ class HabilidadesController extends Controller
             $registro->software_que_maneja = $request->software_que_maneja;
             $registro->Habilidad_que_maneja = $request->Habilidad_que_maneja;
             $registro->save();
+
+            $idPersonal = sspcnayPersonals::where('ideAspi', '=', Auth::user()->user)->first();
+            $RegistroHab = new SspcnayHabilidades();
+            $RegistroHab->id_personal = $idPersonal->id;
+            $RegistroHab->FunOfiDom = $request->funcion_que_domina;
+            $RegistroHab->MaqOfiDom = $request->equipo_que_maneja;
+            $RegistroHab->SoftDom = $request->software_que_maneja;
+            $RegistroHab->Habilidad = $request->Habilidad_que_maneja;
+            $RegistroHab->save();
 
             $id = Auth::user()->id;
             $user = User::find($id);
