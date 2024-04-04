@@ -26,14 +26,18 @@ class AspiranteController extends Controller
 
     public function estado()
     {
-        $estados = DB::table('catalogoestados')->get();
-        $respuesta = "<option value='0'>Seleccione</option>";
-        foreach ($estados as $estado) {
-            $respuesta .= "<option value='" . $estado->estado . "'>" . $estado->estado . "</option>";
+        try {
+            $estados = DB::table('catalogoestados')->get();
+            $respuesta = "<option value='0'>Seleccione</option>";
+            foreach ($estados as $estado) {
+                $respuesta .= "<option value='" . $estado->estado . "'>" . $estado->estado . "</option>";
+            }
+            ;
+            $respuesta .= "<option value='1'>OTRO LUGAR</option>";
+            echo json_encode($respuesta);
+        } catch (Exception $e) {
+            return $e;
         }
-        ;
-        $respuesta .= "<option value='1'>OTRO LUGAR</option>";
-        echo json_encode($respuesta);
     }
     public function municipio()
     {
@@ -77,7 +81,11 @@ class AspiranteController extends Controller
 
     public function create()
     {
-        return view('InfGenAsp'); // enviar el formulario de informacion general del aspirante
+        try {
+            return view('InfGenAsp'); // enviar el formulario de informacion general del aspirante
+        } catch (Exception $e) {
+            return $e;
+        }
     }
 
     /**
@@ -85,67 +93,73 @@ class AspiranteController extends Controller
      */
     public function store(SolicitudRequest $request)
     {
-        $dif = Carbon::now()->locale('es')->format('YmdHi');
-        if ($request->img_usuario == "") {
-            $file = "SinUser.png";
-        } else {
-            //almacenar la imagen
-            $archivoaguardar = $request->file('img_usuario');
+        try {
+            $dif = Carbon::now()->locale('es')->format('YmdHi');
+            if ($request->img_usuario == "") {
+                $file = "SinUser.png";
+            } else {
+                //almacenar la imagen
+                $archivoaguardar = $request->file('img_usuario');
 
-            $extension = $archivoaguardar->getClientOriginalExtension();
-            $file = "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension; //nombre de archivo
-            Storage::putFileAs('FotoUser', $request->img_usuario, "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension);
+                $extension = $archivoaguardar->getClientOriginalExtension();
+                $file = "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension; //nombre de archivo
+                Storage::putFileAs('FotoUser', $request->img_usuario, "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension);
+            }
+            $aspirante = new Aspirante();
+            $aspirante->nombre = $request->name;
+            $aspirante->id_usuarios = Auth::user()->id;
+            $aspirante->apellido_materno = $request->apellido_materno;
+            $aspirante->apellido_paterno = $request->apellido_paterno;
+            $aspirante->fecha_de_nacimiento = $request->fecha_de_nacimiento;
+            $aspirante->estado_de_nacimiento = $request->estado_de_nacimiento;
+            $aspirante->municipio_de_nacimiento = $request->MunNac;
+            $aspirante->localidad_de_nacimiento = $request->LocNac;
+            $aspirante->nacionalidad = $request->nacionalidad;
+            $aspirante->peso = $request->peso;
+            $aspirante->estatura = $request->estatura;
+            $aspirante->sexo = $request->sexo;
+            $aspirante->estatura = $request->estatura;
+            $aspirante->tipo_de_sangre = $request->tipo_de_sangre;
+            $aspirante->vive = $request->vive_estado;
+            $aspirante->estado_civil = $request->estado_civil;
+            $aspirante->indigena = $request->indigena;
+            $aspirante->estatus = "1";
+            $aspirante->foto = $file;
+            $aspirante->created_at = Carbon::now()->locale('es')->format('Y-m-d');
+            $aspirante->save();
+
+            $RegistroPersonal = new sspcnayPersonals();
+            $RegistroPersonal->Nom = $request->name;
+            $RegistroPersonal->ApePat = $request->apellido_materno;
+            $RegistroPersonal->ApeMat = $request->apellido_paterno;
+            $RegistroPersonal->FecNacPol = $request->fecha_de_nacimiento;
+            $RegistroPersonal->EntNac = $request->estado_de_nacimiento;
+            $RegistroPersonal->MunNac = $request->MunNac;
+            $RegistroPersonal->LocNac = $request->LocNac;
+            $RegistroPersonal->Nacionalidad = $request->nacionalidad;
+            $RegistroPersonal->Peso = $request->peso;
+            $RegistroPersonal->Estatura = $request->estatura;
+            $RegistroPersonal->Sexo = $request->sexo;
+            $RegistroPersonal->TipSan = $request->tipo_de_sangre;
+            $RegistroPersonal->ViveCon = $request->vive_estado;
+            $RegistroPersonal->EstCiv = $request->estado_civil;
+            $RegistroPersonal->GrpInd = $request->indigena;
+            $RegistroPersonal->foto = $file;
+            $RegistroPersonal->statusPer = 0;
+            $RegistroPersonal->ideAspi = Auth::user()->user;
+            $RegistroPersonal->save();
+
+            // cambiar rol al usuario para avanzar al siguiente menu
+            $id = Auth::user()->id;
+            $user = User::find($id);
+            $user->removeRole('Datos Personales');
+            $user->assignRole('Documentacion');
+            return redirect()->action('App\Http\Controllers\InicioController@index2');
+        } catch (Exception $e) {
+            return $e;
         }
-        $aspirante = new Aspirante();
-        $aspirante->nombre = $request->name;
-        $aspirante->id_usuarios = Auth::user()->id;
-        $aspirante->apellido_materno = $request->apellido_materno;
-        $aspirante->apellido_paterno = $request->apellido_paterno;
-        $aspirante->fecha_de_nacimiento = $request->fecha_de_nacimiento;
-        $aspirante->estado_de_nacimiento = $request->estado_de_nacimiento;
-        $aspirante->municipio_de_nacimiento = $request->MunNac;
-        $aspirante->localidad_de_nacimiento = $request->LocNac;
-        $aspirante->nacionalidad = $request->nacionalidad;
-        $aspirante->peso = $request->peso;
-        $aspirante->estatura = $request->estatura;
-        $aspirante->sexo = $request->sexo;
-        $aspirante->estatura = $request->estatura;
-        $aspirante->tipo_de_sangre = $request->tipo_de_sangre;
-        $aspirante->vive = $request->vive_estado;
-        $aspirante->estado_civil = $request->estado_civil;
-        $aspirante->indigena = $request->indigena;
-        $aspirante->estatus = "1";
-        $aspirante->foto = $file;
-        $aspirante->created_at = Carbon::now()->locale('es')->format('Y-m-d');
-        $aspirante->save();
 
-        $RegistroPersonal = new sspcnayPersonals();
-        $RegistroPersonal->Nom = $request->name;
-        $RegistroPersonal->ApePat = $request->apellido_materno;
-        $RegistroPersonal->ApeMat = $request->apellido_paterno;
-        $RegistroPersonal->FecNacPol = $request->fecha_de_nacimiento;
-        $RegistroPersonal->EntNac = $request->estado_de_nacimiento;
-        $RegistroPersonal->MunNac = $request->MunNac;
-        $RegistroPersonal->LocNac = $request->LocNac;
-        $RegistroPersonal->Nacionalidad = $request->nacionalidad;
-        $RegistroPersonal->Peso = $request->peso;
-        $RegistroPersonal->Estatura = $request->estatura;
-        $RegistroPersonal->Sexo = $request->sexo;
-        $RegistroPersonal->TipSan = $request->tipo_de_sangre;
-        $RegistroPersonal->ViveCon = $request->vive_estado;
-        $RegistroPersonal->EstCiv = $request->estado_civil;
-        $RegistroPersonal->GrpInd = $request->indigena;
-        $RegistroPersonal->foto = $file;
-        $RegistroPersonal->statusPer = 0;
-        $RegistroPersonal->ideAspi = Auth::user()->user;
-        $RegistroPersonal->save();
 
-        // cambiar rol al usuario para avanzar al siguiente menu
-        $id = Auth::user()->id;
-        $user = User::find($id);
-        $user->removeRole('Datos Personales');
-        $user->assignRole('Documentacion');
-        return redirect()->action('App\Http\Controllers\InicioController@index2');
     }
 
     /**

@@ -10,7 +10,7 @@
         @csrf
         <div class="card">
             <div class="card-header">
-                <h3>Referencias:</h3>
+                <h3>Referencias Personales:  <span class="red">{{$registrados}}</span>, deben ser 3 </h3>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -25,7 +25,7 @@
                             <option value="EXCOMPAÑAERO DE ESTUDIOS">EXCOMPAÑAERO DE ESTUDIOS</option>
                             <option value="LIDER DE UNA ORGANIZACIÓN">LIDER DE UNA ORGANIZACIÓN</option>
                             <option value="VECINO">VECINO</option>
-                            <option value="OTRO">OTRO</option>
+                            <option value="1">OTRO</option>
                         </select>
 
                         @error('parentesco')

@@ -25,22 +25,33 @@ class DomicilioController extends Controller
 
     public function create()
     {
-        $estados = DB::table('catalogoestados')->select('*')->get();
-        $municipios = DB::table('catalogomunicipios')->select('*')->get();
-        return view('domicilio', compact('estados', 'municipios')); // enviar el formulario del domicilio personal
+        try {
+            $estados = DB::table('catalogoestados')->select('*')->get();
+            $municipios = DB::table('catalogomunicipios')->select('*')->get();
+            return view('domicilio', compact('estados', 'municipios')); // enviar el formulario del domicilio personal
+        } catch (Exception $e) {
+            return $e;
+        }
     }
 
     public function create2()
     {
-        $estados = DB::table('catalogoestados')->select('*')->get();
-        $municipios = DB::table('catalogomunicipios')->select('*')->get();
-        $user = Auth::user()->id;
-        $domFiscal = DB::table('domicilios')->select('id')->where('id_usuarios', '=', $user)->where('relacion', '=', 'PERSONAL')->first();
-        if ($domFiscal == null) {
-            $domFiscal = new domicilio();
-            $domFiscal->id = 0;
+
+        try {
+            $estados = DB::table('catalogoestados')->select('*')->get();
+            $municipios = DB::table('catalogomunicipios')->select('*')->get();
+            $user = Auth::user()->id;
+            $domFiscal = DB::table('domicilios')->select('id')->where('id_usuarios', '=', $user)->where('relacion', '=', 'PERSONAL')->first();
+            if ($domFiscal == null) {
+                $domFiscal = new domicilio();
+                $domFiscal->id = 0;
+            }
+            return view('domicilioFiscal', compact('estados', 'municipios', 'domFiscal')); // enviar el formulario del domicilio personal
+        } catch (Exception $e) {
+            return $e;
         }
-        return view('domicilioFiscal', compact('estados', 'municipios', 'domFiscal')); // enviar el formulario del domicilio personal
+
+
     }
 
     /**
@@ -48,105 +59,119 @@ class DomicilioController extends Controller
      */
     public function store(DomicilioRequest $request)
     {
-        $domicilio = new domicilio();
-        $domicilio->id_usuarios = Auth::user()->id;
-        $domicilio->estado = $request->estado;
-        $domicilio->municipio = $request->municipio;
-        $domicilio->localidad = $request->local;
-        $domicilio->colonia = $request->colonia;
-        $domicilio->calle = $request->calle;
-        $domicilio->n_interior = $request->n_interior;
-        $domicilio->n_exterior = $request->n_exterior;
-        $domicilio->calle_1 = $request->calle_1;
-        $domicilio->calle_2 = $request->calle_2;
-        $domicilio->referencias_c = $request->referencias_c;
-        $domicilio->coordenadas_x = $request->coordenadas_x;
-        $domicilio->coordenadas_y = $request->coordenadas_y;
-        $domicilio->codigo_postal = $request->codigo_postal;
 
-        $domicilio->relacion = "Personal";
-        $domicilio->created_at = Carbon::now()->locale('es')->format('Y-m-d');
-        $domicilio->save();
+        try {
+            $domicilio = new domicilio();
+            $domicilio->id_usuarios = Auth::user()->id;
+            $domicilio->estado = $request->estado;
+            $domicilio->municipio = $request->municipio;
+            $domicilio->localidad = $request->local;
+            $domicilio->colonia = $request->colonia;
+            $domicilio->calle = $request->calle;
+            $domicilio->n_interior = $request->n_interior;
+            $domicilio->n_exterior = $request->n_exterior;
+            $domicilio->calle_1 = $request->calle_1;
+            $domicilio->calle_2 = $request->calle_2;
+            $domicilio->referencias_c = $request->referencias_c;
+            $domicilio->coordenadas_x = $request->coordenadas_x;
+            $domicilio->coordenadas_y = $request->coordenadas_y;
+            $domicilio->codigo_postal = $request->codigo_postal;
 
-        $id_personal = sspcnayPersonals::where('ideAspi', '=', Auth::user()->user)->first();
+            $domicilio->relacion = "Personal";
+            $domicilio->created_at = Carbon::now()->locale('es')->format('Y-m-d');
+            $domicilio->save();
 
-
-        $RegistroDomicilio = new sspcnaydomicilios();
-        $RegistroDomicilio->id_personal = $id_personal->id;
-        $RegistroDomicilio->estado = $request->estado;
-        $RegistroDomicilio->municipio = $request->municipio;
-        $RegistroDomicilio->local = $request->local;
-        $RegistroDomicilio->colonia = $request->colonia;
-        $RegistroDomicilio->calle1 = $request->calle;
-        $RegistroDomicilio->entCalle1 = $request->calle_1;
-        $RegistroDomicilio->entCalle2 = $request->calle_2;
-        $RegistroDomicilio->referencia = $request->referencias_c;
-        $RegistroDomicilio->cordX = $request->coordenadas_x;
-        $RegistroDomicilio->cordY = $request->coordenadas_y;
-        $RegistroDomicilio->cp = $request->codigo_postal;
-        $RegistroDomicilio->nInterior = $request->n_interior;
-        $RegistroDomicilio->nExterior = $request->n_exterior;
-        $RegistroDomicilio->relacion = 'Personal';
-        $RegistroDomicilio->save();
+            $id_personal = sspcnayPersonals::where('ideAspi', '=', Auth::user()->user)->first();
 
 
+            $RegistroDomicilio = new sspcnaydomicilios();
+            $RegistroDomicilio->id_personal = $id_personal->id;
+            $RegistroDomicilio->estado = $request->estado;
+            $RegistroDomicilio->municipio = $request->municipio;
+            $RegistroDomicilio->local = $request->local;
+            $RegistroDomicilio->colonia = $request->colonia;
+            $RegistroDomicilio->calle1 = $request->calle;
+            $RegistroDomicilio->entCalle1 = $request->calle_1;
+            $RegistroDomicilio->entCalle2 = $request->calle_2;
+            $RegistroDomicilio->referencia = $request->referencias_c;
+            $RegistroDomicilio->cordX = $request->coordenadas_x;
+            $RegistroDomicilio->cordY = $request->coordenadas_y;
+            $RegistroDomicilio->cp = $request->codigo_postal;
+            $RegistroDomicilio->nInterior = $request->n_interior;
+            $RegistroDomicilio->nExterior = $request->n_exterior;
+            $RegistroDomicilio->relacion = 'Personal';
+            $RegistroDomicilio->save();
 
-        // cambiar rol al usuario para avanzar al siguiente menu
-        $id = Auth::user()->id;
-        $user = User::find($id);
-        $user->removeRole('Domicilio');
-        $user->assignRole('Domicilio Fiscal');
-        return redirect()->action('App\Http\Controllers\InicioController@index2');
+
+
+            // cambiar rol al usuario para avanzar al siguiente menu
+            $id = Auth::user()->id;
+            $user = User::find($id);
+            $user->removeRole('Domicilio');
+            $user->assignRole('Domicilio Fiscal');
+            return redirect()->action('App\Http\Controllers\InicioController@index2');
+        } catch (Exception $e) {
+            return $e;
+        }
+
+
     }
 
     public function store2(DomicilioRequest $request)
     {
-        $domicilio = new domicilio();
-        $domicilio->id_usuarios = Auth::user()->id;
-        $domicilio->estado = $request->estado;
-        $domicilio->municipio = $request->municipio;
-        $domicilio->localidad = $request->local;
-        $domicilio->colonia = $request->colonia;
-        $domicilio->calle = $request->calle;
-        $domicilio->n_interior = $request->n_interior;
-        $domicilio->n_exterior = $request->n_exterior;
-        $domicilio->calle_1 = $request->calle_1;
-        $domicilio->calle_2 = $request->calle_2;
-        $domicilio->referencias_c = $request->referencias_c;
-        $domicilio->coordenadas_x = $request->coordenadas_x;
-        $domicilio->coordenadas_y = $request->coordenadas_y;
-        $domicilio->codigo_postal = $request->codigo_postal;
-        $domicilio->relacion = "FISCAL";
-        $domicilio->created_at = Carbon::now()->locale('es')->format('Y-m-d');
-        $domicilio->save();
 
-        $id_personal = sspcnayPersonals::where('ideAspi', '=', Auth::user()->user)->first();
+        try {
+            $domicilio = new domicilio();
+            $domicilio->id_usuarios = Auth::user()->id;
+            $domicilio->estado = $request->estado;
+            $domicilio->municipio = $request->municipio;
+            $domicilio->localidad = $request->local;
+            $domicilio->colonia = $request->colonia;
+            $domicilio->calle = $request->calle;
+            $domicilio->n_interior = $request->n_interior;
+            $domicilio->n_exterior = $request->n_exterior;
+            $domicilio->calle_1 = $request->calle_1;
+            $domicilio->calle_2 = $request->calle_2;
+            $domicilio->referencias_c = $request->referencias_c;
+            $domicilio->coordenadas_x = $request->coordenadas_x;
+            $domicilio->coordenadas_y = $request->coordenadas_y;
+            $domicilio->codigo_postal = $request->codigo_postal;
+            $domicilio->relacion = "FISCAL";
+            $domicilio->created_at = Carbon::now()->locale('es')->format('Y-m-d');
+            $domicilio->save();
 
-        $RegistroDomicilio = new sspcnaydomicilios();
-        $RegistroDomicilio->id_personal = $id_personal->id;
-        $RegistroDomicilio->estado = $request->estado;
-        $RegistroDomicilio->municipio = $request->municipio;
-        $RegistroDomicilio->local = $request->local;
-        $RegistroDomicilio->colonia = $request->colonia;
-        $RegistroDomicilio->calle1 = $request->calle;
-        $RegistroDomicilio->entCalle1 = $request->calle_1;
-        $RegistroDomicilio->entCalle2 = $request->calle_2;
-        $RegistroDomicilio->referencia = $request->referencias_c;
-        $RegistroDomicilio->cordX = $request->coordenadas_x;
-        $RegistroDomicilio->cordY = $request->coordenadas_y;
-        $RegistroDomicilio->cp = $request->codigo_postal;
-        $RegistroDomicilio->nInterior = $request->n_interior;
-        $RegistroDomicilio->nExterior = $request->n_exterior;
-        $RegistroDomicilio->relacion = 'Personal';
-        $RegistroDomicilio->statusRelevan = '3';
-        $RegistroDomicilio->save();
+            $id_personal = sspcnayPersonals::where('ideAspi', '=', Auth::user()->user)->first();
 
-        // cambiar rol al usuario para avanzar al siguiente menu
-        $id = Auth::user()->id;
-        $user = User::find($id);
-        $user->removeRole('Domicilio Fiscal');
-        $user->assignRole('Contacto');
-        return redirect()->action('App\Http\Controllers\InicioController@index2');
+            $RegistroDomicilio = new sspcnaydomicilios();
+            $RegistroDomicilio->id_personal = $id_personal->id;
+            $RegistroDomicilio->estado = $request->estado;
+            $RegistroDomicilio->municipio = $request->municipio;
+            $RegistroDomicilio->local = $request->local;
+            $RegistroDomicilio->colonia = $request->colonia;
+            $RegistroDomicilio->calle1 = $request->calle;
+            $RegistroDomicilio->entCalle1 = $request->calle_1;
+            $RegistroDomicilio->entCalle2 = $request->calle_2;
+            $RegistroDomicilio->referencia = $request->referencias_c;
+            $RegistroDomicilio->cordX = $request->coordenadas_x;
+            $RegistroDomicilio->cordY = $request->coordenadas_y;
+            $RegistroDomicilio->cp = $request->codigo_postal;
+            $RegistroDomicilio->nInterior = $request->n_interior;
+            $RegistroDomicilio->nExterior = $request->n_exterior;
+            $RegistroDomicilio->relacion = 'Personal';
+            $RegistroDomicilio->statusRelevan = '3';
+            $RegistroDomicilio->save();
+
+            // cambiar rol al usuario para avanzar al siguiente menu
+            $id = Auth::user()->id;
+            $user = User::find($id);
+            $user->removeRole('Domicilio Fiscal');
+            $user->assignRole('Contacto');
+            return redirect()->action('App\Http\Controllers\InicioController@index2');
+
+        } catch (Exception $e) {
+            return $e;
+        }
+
     }
 
     /**
