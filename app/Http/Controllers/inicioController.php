@@ -16,7 +16,8 @@ class InicioController extends Controller
         $id = Auth::user()->id;
         $usuario = User::find($id); //SELECCIONA LOS ASPIRANTES DE STATUS 1
         $ubicacion = "inicio";
-        return view('dashboard', compact('usuario', 'ubicacion')); // regresar la informacion al escritorio para identificarlo
+        $roles = $usuario->getRoleNames();
+        return view('dashboard', compact('usuario', 'ubicacion', 'roles')); // regresar la informacion al escritorio para identificarlo
     }
     public function index2()
     {
