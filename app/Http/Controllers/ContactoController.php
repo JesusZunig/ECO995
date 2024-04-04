@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Contacto;
+use App\Models\sspcnayContacto;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\ContactoRequest;
 use Illuminate\Contracts\Session\Session;
 use Carbon\Carbon;
+use App\Models\sspcnayPersonals;
 
 class ContactoController extends Controller
 {
@@ -45,6 +47,21 @@ class ContactoController extends Controller
         $contacto->relacion = 'PERSONAL';
         $contacto->created_at = Carbon::now()->locale('es')->format('Y-m-d');
         $contacto->save();
+
+        $id_personal = sspcnayPersonals::where('ideAspi', '=', Auth::user()->user)->first();
+
+        $RegistroContacto = new sspcnayContacto();
+        $RegistroContacto->id_personal = $id_personal->id;
+        $RegistroContacto->TelCel = $request->celular;
+        $RegistroContacto->TelCasa = $request->t_casa;
+        $RegistroContacto->TelAlt = $request->t_alterno;
+        $RegistroContacto->Facebook = $request->facebook;
+        $RegistroContacto->Twitter = $request->twitter;
+        $RegistroContacto->Instagram = $request->instagram;
+        $RegistroContacto->correo = $request->email;
+        $RegistroContacto->tipo = 'NO';
+        $RegistroContacto->relacion = 'PERSONAL';
+        $RegistroContacto->save();
 
         // cambiar rol al usuario para avanzar al siguiente menu
         $id = Auth::user()->id;
