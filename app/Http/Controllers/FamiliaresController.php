@@ -133,7 +133,7 @@ class FamiliaresController extends Controller
 
             $RegistroFamiliar = new sspcnayFamiliares();
             $RegistroFamiliar->id_personal = $id_personal->id;
-            $RegistroFamiliar->Parentesco = $request->Parentesco;
+            $RegistroFamiliar->Parentesco = $request->parentesco;
             $RegistroFamiliar->PersDpn = $request->depende;
             $RegistroFamiliar->NomFam = $request->name;
             $RegistroFamiliar->ApePatFam = $request->apellido_ma;
@@ -155,7 +155,8 @@ class FamiliaresController extends Controller
             $numFamiliares = Familiares::where('id_usuarios', '=', Auth::user()->id)->count();
 
             if ($numFamiliares < 3) {
-                return redirect()->action('App\Http\Controllers\InicioController@index2');
+                $estados = DB::table('catalogoestados')->select('*')->get();
+                return view('familiares', compact('estados', 'numFamiliares'));
             } else {
                 $user->removeRole('Familiares');
                 $user->assignRole('Escolaridad');

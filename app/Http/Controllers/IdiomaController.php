@@ -38,6 +38,7 @@ class IdiomaController extends Controller
      */
     public function store(IdiomaRequest $request)
     {
+        //dd($request->boton);
         try {
             $idioma = new Idioma();
             $idioma->id_usuarios = Auth::user()->id;
@@ -64,11 +65,15 @@ class IdiomaController extends Controller
             $RegistroIdioma->save();
 
             // cambiar rol al usuario para avanzar al siguiente menu
-            $id = Auth::user()->id;
-            $user = User::find($id);
-            $user->removeRole('Idiomas');
-            $user->assignRole('Habilidades');
-            return redirect()->action('App\Http\Controllers\InicioController@index2');
+            if ($request->boton == '1') {
+                $id = Auth::user()->id;
+                $user = User::find($id);
+                $user->removeRole('Idiomas');
+                $user->assignRole('Habilidades');
+                return redirect()->action('App\Http\Controllers\InicioController@index2');
+            } else {
+                return view('idiomas');
+            }
         } catch (Exception $e) {
             return $e;
         }

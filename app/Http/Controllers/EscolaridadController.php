@@ -70,11 +70,15 @@ class EscolaridadController extends Controller
             $RegistroEstudios->save();
 
             // cambiar rol al usuario para avanzar al siguiente menu
+            if ($request->boton == '1') {
             $id = Auth::user()->id;
             $user = User::find($id);
             $user->removeRole('Escolaridad');
             $user->assignRole('Idiomas');
             return redirect()->action('App\Http\Controllers\InicioController@index2');
+        } else {
+            return view('escolaridad');
+        }
         } catch (Exception $e) {
             return $e;
         }

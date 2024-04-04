@@ -38,7 +38,7 @@
                             <option value="FRANCES" @selected(old('estado_idioma') == 'FRANCES')>FRANCES</option>
                             <option value="ITALIANO" @selected(old('estado_idioma') == 'ITALIANO')>ITALIANO</option>
                             <option value="PORTUGUES" @selected(old('estado_idioma') == 'PORTUGUES')>PORTUGUES</option>
-                            <option value="OTRO" @selected(old('estado_idioma') == 'OTRO')>OTRO</option>
+                            <option value="1" @selected(old('estado_idioma') == '1')>OTRO</option>
                         </select>
                     </div>
                     <div class="col-sm-12 col-md-2 col-lg-2">
@@ -63,8 +63,8 @@
                         <label for="certificacion" class="form-label">¿Cuantas con alguna cetificación??</label>
                         <select name="certificacion" id="certificacion" class="form-select">
                             <option value="0" @selected(old('certificacion') == '0')>- SELECCIONE -</option>
-                            <option value="SI" @selected(old('certificacion') == '0')>SI</option>
-                            <option value="NO" @selected(old('certificacion') == '0')>NO</option>
+                            <option value="SI" @selected(old('certificacion') == 'SI')>SI</option>
+                            <option value="NO" @selected(old('certificacion') == 'NO')>NO</option>
                         </select>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
@@ -82,24 +82,41 @@
                         <label for="anos_certificacion" class="form-label">Años que dura la Certificación:</label>
                         <select name="anos_certificacion" id="anos_certificacion" class="form-select">
                             <option value="0" @selected(old('anos_certificacion') == '0')>- SELECCIONE -</option>
-                            <option value="2 AÑOS" @selected(old('anos_certificacion') == '0')>2 AÑOS</option>
-                            <option value="5 AÑOS" @selected(old('anos_certificacion') == '0')>5 AÑOS</option>
-                            <option value="10 AÑOS O MAS" @selected(old('anos_certificacion') == '0')>10 AÑOS O MAS</option>
-                            <option value="OTRO" @selected(old('anos_certificacion') == '0')>OTRO</option>
+                            <option value="2 AÑOS" @selected(old('anos_certificacion') == '2 AÑOS')>2 AÑOS</option>
+                            <option value="5 AÑOS" @selected(old('anos_certificacion') == '5 AÑOS')>5 AÑOS</option>
+                            <option value="10 AÑOS O MAS" @selected(old('anos_certificacion') == '10 AÑOS O MAS')>10 AÑOS O MAS</option>
+                            <option value="1" @selected(old('anos_certificacion') == '1')>OTRO</option>
                         </select>
                     </div>
                 </div>
             </div>
             <div class="card-footer d-flex bd-highlight">
                 <div class="col-sm-12 col-md-6 col-lg-6">
-                    <button type="submit" class="mb-2 mr-2 btn btn-success">Almacenar Informacion</button>
+                    <button type="submit" class="mb-2 mr-2 btn btn-success"name="boton" value="1">Almacenar Y Continuar</button>
+
+                    <button type="submit" class="mb-2 mr-2 btn btn-info" name="boton" value="2">Almacenar Y Agregar Otro Idioma</button>
                 </div>
                 <div class="col-sm-12 col-md-6 col-lg-6 text-end">
                     <a href="{{ route('dashboard.index2') }}" class="btn btn-outline-danger" id="salirT">Cancelar y
                         Salir</a>
                 </div>
             </div>
+        </div>
     </form>
+    <br>
+    <div class="card">
+        <div class="card-header">
+            <h3>Informacion de Llenado <span class="red">***</span></h3>
+        </div>
+        <div class="card-body">
+            <ul class="list-group">
+                <li class="list-group-item list-group-item-success">Almacenar Y Continuar: Para guardar la informacion y pasar a la siguiente seccion</li>
+                <li class="list-group-item list-group-item-info">Almacenar Y Agregar Otro Idioma: Para guardar la informacion y agregar otro idioma</li>
+            </ul>
+        </div>
+        <div class="card-footer">
+        </div>
+    </div>
 @endsection
 
 @section('scriptPropios')

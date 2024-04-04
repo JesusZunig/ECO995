@@ -26,14 +26,14 @@
                             <option value="0" @selected(old('parentesco') == '0')>- SELECCIONE -</option>
                             <option value="PADRE" @selected(old('parentesco') == 'PADRE')>PADRE</option>
                             <option value="MADRE" @selected(old('parentesco') == 'MADRE')>MADRE</option>
-                            <option value="ESPOSO(O)" @selected(old('parentesco') == 'ESPOSO(O)')>ESPOSO(O)</option>
+                            <option value="ESPOSO(A)" @selected(old('parentesco') == 'ESPOSO(A)')>ESPOSO(A)</option>
                             <option value="HERMANO(A)" @selected(old('parentesco') == 'HERMANO(A)')>HERMANO(A)</option>
                             <option value="HIJO(A)<" @selected(old('parentesco') == 'HIJO(A)<')>HIJO(A)</option>
                             <option value="TIO(A)" @selected(old('parentesco') == 'TIO(A)')>TIO(A)</option>
-                            <option value="ABUELO(O)" @selected(old('parentesco') == 'ABUELO(O)')>ABUELO(O)</option>
+                            <option value="ABUELO(A)" @selected(old('parentesco') == 'ABUELO(A)')>ABUELO(A)</option>
                             <option value="SOBRINO(A)" @selected(old('parentesco') == 'SOBRINO(A)')>SOBRINO(A)</option>
                             <option value="BISABUELO(A)" @selected(old('parentesco') == 'BISABUELO(A)')>BISABUELO(A)</option>
-                            <option value="OTRO" @selected(old('parentesco') == 'OTRO')>OTRO</option>
+                            <option value="1" @selected(old('parentesco') == '1')>OTRO</option>
                         </select>
                         @error('parentesco')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -61,7 +61,7 @@
                             <option value="0" @selected(old('sexo') == '0')>- SELECCIONE -</option>
                             <option value="MASCULINO" @selected(old('sexo') == 'MASCULINO')>MASCULINO</option>
                             <option value="FEMENINO" @selected(old('sexo') == 'FEMENINO')>FEMENINO</option>
-                            <option value="OTRO" @selected(old('sexo') == 'OTRO')>OTRO</option>
+                            <option value="1" @selected(old('sexo') == '1')>OTRO</option>
                         </select>
                     </div>
                     <div class="col-sm-12 col-md-3 col-lg-3">
@@ -207,7 +207,7 @@
                     </div>
                     <div class="col-sm-12 col-md-6 col-lg-4">
                         <label for="calle_1" class="form-label">Entre Calle 1:<span class="red">***</span></label>
-                        <input type="text" name="calle_1" id="calle_1" 
+                        <input type="text" name="calle_1" id="calle_1"
                             class="form-control @error('calle_1') is-invalid @enderror" value="{{ old('calle_1') }}"
                             placeholder="Nombre de la Calle 1" onchange="acento(this,'colocalle_1nia')"
                             oninput="mayusculas(this);">
@@ -217,7 +217,7 @@
                     </div>
                     <div class="col-sm-12 col-md-6 col-lg-4">
                         <label for="calle_2" class="form-label">Entre Calle 2:</label>
-                        <input type="text" name="calle_2" id="calle_2" 
+                        <input type="text" name="calle_2" id="calle_2"
                             class="form-control @error('calle_2') is-invalid @enderror" value="{{ old('calle_2') }}"
                             placeholder="Nombre de la calle 2" onchange="acento(this,'calle_2')"
                             oninput="mayusculas(this);">
@@ -239,7 +239,7 @@
                     <div class="col-sm-12 col-md-6 col-lg-4">
                         <label for="coordenadas_x" class="form-label">Coordenada X:<span
                                 class="red">***</span></label>
-                        <input type="text" name="coordenadas_x" id="coordenadas_x" 
+                        <input type="text" name="coordenadas_x" id="coordenadas_x"
                             class="form-control @error('coordenadas_x') is-invalid @enderror"
                             value="{{ old('coordenadas_x') }}" placeholder="Ejemplo: 21.123456">
                         @error('coordenadas_x')
@@ -249,7 +249,7 @@
                     <div class="col-sm-12 col-md-6 col-lg-4">
                         <label for="coordenadas_y" class="form-label">Coordenada Y:<span
                                 class="red">***</span></label>
-                        <input type="text" name="coordenadas_y" id="coordenadas_y" 
+                        <input type="text" name="coordenadas_y" id="coordenadas_y"
                             class="form-control @error('coordenadas_y') is-invalid @enderror"
                             value="{{ old('coordenadas_y') }}" placeholder="Ejemplo -104.123456">
                         @error('coordenadas_y')
@@ -339,6 +339,15 @@
             <h3>Informacion de Llenado <span class="red">***</span></h3>
         </div>
         <div class="card-body">
+            <ul class="list-group">
+                <li class="list-group-item list-group-item-danger">PARENTESCO: Tipo de relacion que tiene con su familiar</li>
+                <li class="list-group-item list-group-item-info">FECHA DE NACIMIENTO: Si no lo conoce "SE PUEDE QUEDAR VACIO"</li>
+                <li class="list-group-item list-group-item-info">ESTADO: Si su familiar vive o no</li>
+                <li class="list-group-item list-group-item-info">ANTECEDENTES PENALES: Si no cuenta con antecedentes "SE PUEDE QUEDAR VACIO"</li>
+                <li class="list-group-item list-group-item-info">MOTIVO: "SE PUEDE QUEDAR VACIO"</li>
+                <li class="list-group-item list-group-item-info">ANEXO: "SE PUEDE QUEDAR VACIO"</li>
+            </ul>
+            <p></p>
             <ul class="list-group">
                 <li class="list-group-item list-group-item-danger">ESTADO: Estado en el que vive</li>
                 <li class="list-group-item list-group-item-danger">MUNICIPIO: Municipio en el que vive</li>
