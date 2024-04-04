@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\IdiomaRequest;
+use App\Models\sspcnayIdiomas;
+use App\Models\sspcnayPersonals;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Idioma;
 use App\Models\User;
@@ -48,6 +50,16 @@ class IdiomaController extends Controller
         $idioma->anos_certificacion = $request->anos_certificacion;
         $idioma->created_at = Carbon::now()->locale('es')->format('Y-m-d');
         $idioma->save();
+
+        $id_personal = sspcnayPersonals::where('ideAspi', '=', Auth::user()->user)->first();
+
+        $RegistroIdioma = new sspcnayIdiomas();
+        $RegistroIdioma->id_personal = $id_personal->id;
+        $RegistroIdioma->idioma = $request->estado_idioma;
+        $RegistroIdioma->NivHab = $request->nivel_idioma_h;
+        $RegistroIdioma->NivEsc = $request->nivel_idioma_e;
+        $RegistroIdioma->NivLeid = $request->nivel_idioma_l;
+        $RegistroIdioma->save(); 
 
         // cambiar rol al usuario para avanzar al siguiente menu
         $id = Auth::user()->id;
