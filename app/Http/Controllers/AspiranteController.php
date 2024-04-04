@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\aspirante;
 use App\Models\sspcnayPersonals;
+use App\Models\sspcnayAspirantes;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Exception;
@@ -82,7 +83,10 @@ class AspiranteController extends Controller
     public function create()
     {
         try {
-            return view('InfGenAsp'); // enviar el formulario de informacion general del aspirante
+
+            $Datos = sspcnayAspirantes::where('id', '=', Auth::user()->user)->first();
+
+            return view('InfGenAsp', compact('Datos')); // enviar el formulario de informacion general del aspirante
         } catch (Exception $e) {
             return $e;
         }

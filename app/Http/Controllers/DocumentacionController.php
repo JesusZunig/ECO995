@@ -13,6 +13,7 @@ use App\Models\aspirante;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 use App\Models\sspcnayPersonals;
+use App\Models\sspcnayAspirantes;
 
 class DocumentacionController extends Controller
 {
@@ -29,7 +30,8 @@ class DocumentacionController extends Controller
     public function create()
     {
         try {
-            return view('documentacion'); // enviar el formulario de Documentacion
+            $Datos = sspcnayAspirantes::where('id', '=', Auth::user()->user)->first();
+            return view('documentacion', compact('Datos')); // enviar el formulario de Documentacion
         } catch (Exception $e) {
             return $e;
         }
