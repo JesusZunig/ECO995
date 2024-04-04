@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Exception;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Domicilio;
+use App\Models\sspcnaydomicilios;
+use App\Models\sspcnayPersonals;
 use App\Http\Requests\DomicilioRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -62,9 +64,32 @@ class DomicilioController extends Controller
         $domicilio->coordenadas_y = $request->coordenadas_y;
         $domicilio->codigo_postal = $request->codigo_postal;
 
-        $domicilio->relacion = "PERSONAL";
+        $domicilio->relacion = "Personal";
         $domicilio->created_at = Carbon::now()->locale('es')->format('Y-m-d');
         $domicilio->save();
+
+        $id_personal = sspcnayPersonals::where('ideAspi', '=', Auth::user()->user)->first();
+
+
+        $RegistroDomicilio = new sspcnaydomicilios();
+        $RegistroDomicilio->id_personal = $id_personal->id;
+        $RegistroDomicilio->estado = $request->estado;
+        $RegistroDomicilio->municipio = $request->municipio;
+        $RegistroDomicilio->local = $request->local;
+        $RegistroDomicilio->colonia = $request->colonia;
+        $RegistroDomicilio->calle1 = $request->calle;
+        $RegistroDomicilio->entCalle1 = $request->calle_1;
+        $RegistroDomicilio->entCalle2 = $request->calle_2;
+        $RegistroDomicilio->referencia = $request->referencias_c;
+        $RegistroDomicilio->cordX = $request->coordenadas_x;
+        $RegistroDomicilio->cordY = $request->coordenadas_y;
+        $RegistroDomicilio->cp = $request->codigo_postal;
+        $RegistroDomicilio->nInterior = $request->n_interior;
+        $RegistroDomicilio->nExterior = $request->n_exterior;
+        $RegistroDomicilio->relacion = 'Personal';
+        $RegistroDomicilio->save();
+
+
 
         // cambiar rol al usuario para avanzar al siguiente menu
         $id = Auth::user()->id;
@@ -94,6 +119,27 @@ class DomicilioController extends Controller
         $domicilio->relacion = "FISCAL";
         $domicilio->created_at = Carbon::now()->locale('es')->format('Y-m-d');
         $domicilio->save();
+
+        $id_personal = sspcnayPersonals::where('ideAspi', '=', Auth::user()->user)->first();
+
+        $RegistroDomicilio = new sspcnaydomicilios();
+        $RegistroDomicilio->id_personal = $id_personal->id;
+        $RegistroDomicilio->estado = $request->estado;
+        $RegistroDomicilio->municipio = $request->municipio;
+        $RegistroDomicilio->local = $request->local;
+        $RegistroDomicilio->colonia = $request->colonia;
+        $RegistroDomicilio->calle1 = $request->calle;
+        $RegistroDomicilio->entCalle1 = $request->calle_1;
+        $RegistroDomicilio->entCalle2 = $request->calle_2;
+        $RegistroDomicilio->referencia = $request->referencias_c;
+        $RegistroDomicilio->cordX = $request->coordenadas_x;
+        $RegistroDomicilio->cordY = $request->coordenadas_y;
+        $RegistroDomicilio->cp = $request->codigo_postal;
+        $RegistroDomicilio->nInterior = $request->n_interior;
+        $RegistroDomicilio->nExterior = $request->n_exterior;
+        $RegistroDomicilio->relacion = 'Personal';
+        $RegistroDomicilio->statusRelevan = '3';
+        $RegistroDomicilio->save();
 
         // cambiar rol al usuario para avanzar al siguiente menu
         $id = Auth::user()->id;

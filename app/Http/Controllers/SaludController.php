@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SaludRequest;
+use App\Models\sspcnayPersonals;
 use App\Models\Salud;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -35,10 +36,24 @@ class SaludController extends Controller
         $salud->estado_salud = $request->estado_salud;
         $salud->cual_enfermedad = $request->cual_enfermedad;
         $salud->dep_practica = $request->dep_practica;
+        $salud->club_deportivo = $request->club_deportivo;
         $salud->pasatiempo = $request->pasatiempo;
         $salud->meta_de_vida = $request->meta_de_vida;
         // $salud->created_at = Carbon::now()->locale('es')->format('Y-m-d');
         $salud->save();
+
+        $ideUser = Auth::user()->user;
+
+        $ide = sspcnayPersonals::where('ideAspi', '=', $ideUser)->first();
+
+        $ide->update([
+            'EstSalud' => $request->estado_salud,
+            'EC' => $request->cual_enfermedad,
+            'PracDep' => $request->dep_practica,
+            'ClubSD' => $request->club_deportivo,
+            'Pasatiempo' => $request->pasatiempo,
+            'MetaVida' => $request->meta_de_vida,
+        ]);
 
         // cambiar rol al usuario para avanzar al siguiente menu
         $id = Auth::user()->id;
