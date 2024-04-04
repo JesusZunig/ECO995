@@ -44,13 +44,13 @@
                     <div class="col-sm-12 col-md-2 col-lg-2">
                         <label for="proceso" class="form-label">Proceso:<span class="red">***</span></label>
                         <select name="proceso" id="proceso"
-                            class="form-select @error('nivel_de_estudio') is-invalid @enderror">
+                            class="form-select @error('proceso') is-invalid @enderror">
                             <option value="0" @selected(old('proceso') == '0')>- SELECCIONE -</option>
                             <option value="CONCLUIDO" @selected(old('proceso') == 'CONCLUIDO')>CONCLUIDO</option>
                             <option value="NO CONCLUIDO" @selected(old('proceso') == 'NO CONCLUIDO')>NO CONCLUIDO</option>
                             <option value="EN PROCESO" @selected(old('proceso') == 'EN PROCESO')>EN PROCESO</option>
                         </select>
-                        @error('nivel_de_estudio')
+                        @error('proceso')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>

@@ -43,8 +43,8 @@
                     </div>
                     <div class="col-sm-12 col-md-2 col-lg-2">
                         <label for="nivel_idioma_h" class="form-label">Nivel Hablado (%):</label>
-                        <input type="number" name="nivel_idioma" id="nivel_idioma" class="form-control"
-                            value="{{ old('nivel_idioma') }}" placeholder="Ejem: 90">
+                        <input type="number" name="nivel_idioma_h" id="nivel_idioma_h" class="form-control"
+                            value="{{ old('nivel_idioma_h') }}" placeholder="Ejem: 90">
                     </div>
                     <div class="col-sm-12 col-md-2 col-lg-2">
                         <label for="nivel_idioma_e" class="form-label">Nivel Escrito (%):</label>
