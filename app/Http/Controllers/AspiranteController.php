@@ -107,7 +107,8 @@ class AspiranteController extends Controller
 
                 $extension = $archivoaguardar->getClientOriginalExtension();
                 $file = "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension; //nombre de archivo
-                Storage::putFileAs('FotoUser', $request->img_usuario, "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension);
+                //Storage::putFileAs('FotoUser', $request->img_usuario, "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension);
+                Storage::disk('shared')->putFileAs('FotoUser', $request->img_usuario, "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension);
             }
             $aspirante = new Aspirante();
             $aspirante->nombre = $request->name;

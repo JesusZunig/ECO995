@@ -56,6 +56,11 @@ return [
             'throw' => false,
         ],
 
+        'shared' => [
+            'driver' => 'local',
+            'root' => 'C:\xampp\htdocs\compartido',
+        ],
+
     ],
 
     /*
