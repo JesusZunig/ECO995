@@ -30,7 +30,17 @@ class DocumentacionController extends Controller
     public function create()
     {
         try {
-            $Datos = sspcnayAspirantes::where('id', '=', Auth::user()->user)->first();
+            if (sspcnayAspirantes::where('id', '=', Auth::user()->user)->exists()) { // si existen datos en la base de CIPE
+                $Datos = sspcnayAspirantes::where('id', '=', Auth::user()->user)->first();    // Traer el Dato
+            } else {
+                $Datos = new sspcnayAspirantes();
+                $Datos->NomAsp = "";
+                $Datos->ApePatAsp = "";
+                $Datos->ApeMatAsp = "";
+                $Datos->FecNac = "";
+                $Datos->SexAsp = "0";
+                $Datos->Curp = "";
+            }
             return view('documentacion', compact('Datos')); // enviar el formulario de Documentacion
         } catch (Exception $e) {
             return $e;
@@ -142,8 +152,6 @@ class DocumentacionController extends Controller
         } catch (Exception $e) {
             return $e;
         }
-
-
     }
 
     /**

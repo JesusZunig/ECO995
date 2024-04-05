@@ -32,8 +32,7 @@ class AspiranteController extends Controller
             $respuesta = "<option value='0'>Seleccione</option>";
             foreach ($estados as $estado) {
                 $respuesta .= "<option value='" . $estado->estado . "'>" . $estado->estado . "</option>";
-            }
-            ;
+            };
             $respuesta .= "<option value='1'>OTRO LUGAR</option>";
             echo json_encode($respuesta);
         } catch (Exception $e) {
@@ -83,9 +82,17 @@ class AspiranteController extends Controller
     public function create()
     {
         try {
-
-            $Datos = sspcnayAspirantes::where('id', '=', Auth::user()->user)->first();
-
+            if (sspcnayAspirantes::where('id', '=', Auth::user()->user)->exists()) { // si existen datos en la base de CIPE
+                $Datos = sspcnayAspirantes::where('id', '=', Auth::user()->user)->first();    // Traer el Dato
+            } else {
+                $Datos = new sspcnayAspirantes();
+                $Datos->NomAsp = "";
+                $Datos->ApePatAsp = "";
+                $Datos->ApeMatAsp = "";
+                $Datos->FecNac = "";
+                $Datos->SexAsp = "0";
+                $Datos->Curp = "";
+            }
             return view('InfGenAsp', compact('Datos')); // enviar el formulario de informacion general del aspirante
         } catch (Exception $e) {
             return $e;
@@ -107,7 +114,9 @@ class AspiranteController extends Controller
 
                 $extension = $archivoaguardar->getClientOriginalExtension();
                 $file = "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension; //nombre de archivo
-                Storage::putFileAs('FotoUser', $request->img_usuario, "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension);
+                $nombreArch = "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension;
+                Storage::putFileAs('FotoUser', $request->img_usuario, $nombreArch);
+                Storage::copy('FotoUser/' . $nombreArch, '../../../Plantilla_Base_Laravel10_V0/storage/app/pruebaCopia/' . $nombreArch);
             }
             $aspirante = new Aspirante();
             $aspirante->nombre = $request->name;
@@ -131,7 +140,7 @@ class AspiranteController extends Controller
             $aspirante->foto = $file;
             $aspirante->created_at = Carbon::now()->locale('es')->format('Y-m-d');
             $aspirante->save();
-
+            /*
             $RegistroPersonal = new sspcnayPersonals();
             $RegistroPersonal->Nom = $request->name;
             $RegistroPersonal->ApePat = $request->apellido_materno;
@@ -152,7 +161,7 @@ class AspiranteController extends Controller
             $RegistroPersonal->statusPer = 0;
             $RegistroPersonal->ideAspi = Auth::user()->user;
             $RegistroPersonal->save();
-
+*/
             // cambiar rol al usuario para avanzar al siguiente menu
             $id = Auth::user()->id;
             $user = User::find($id);
@@ -162,8 +171,6 @@ class AspiranteController extends Controller
         } catch (Exception $e) {
             return $e;
         }
-
-
     }
 
     /**
