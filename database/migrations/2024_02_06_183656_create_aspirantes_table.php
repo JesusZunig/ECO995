@@ -32,6 +32,7 @@ return new class extends Migration
             $table->string('indigena');
             $table->string('estatus')->nullable();
             $table->string('foto')->nullable();
+            $table->string('CapAlmPer')->nullable()->comment('Carpeta de almacenamiento Personal');
             $table->timestamps();
         });
     }

@@ -14,6 +14,7 @@ use App\Models\User;
 use Illuminate\Contracts\Session\Session;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 use Illuminate\Validation\Validator;
 
 class AspiranteController extends Controller
@@ -106,20 +107,16 @@ class AspiranteController extends Controller
     {
         try {
             $dif = Carbon::now()->locale('es')->format('YmdHi');
+
             if ($request->img_usuario == "") {
                 $file = "SinUser.png";
             } else {
                 //almacenar la imagen
                 $archivoaguardar = $request->file('img_usuario');
-
                 $extension = $archivoaguardar->getClientOriginalExtension();
-                $file = "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension; //nombre de archivo
-                $nombreArch = "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension;
-                Storage::putFileAs('FotoUser', $request->img_usuario, $nombreArch);
-                Storage::disk('shared')->putFileAs('FotoUser', $request->img_usuario,  $nombreArch);
-
-               // Storage::copy('FotoUser/' . $nombreArch, '../../../Plantilla_Base_Laravel10_V0/storage/app/pruebaCopia/' . $nombreArch);
+                $file = "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension; //nombre de archivo                 
             }
+            // almacenar al aspirante localmente
             $aspirante = new Aspirante();
             $aspirante->nombre = $request->name;
             $aspirante->id_usuarios = Auth::user()->id;
@@ -142,7 +139,8 @@ class AspiranteController extends Controller
             $aspirante->foto = $file;
             $aspirante->created_at = Carbon::now()->locale('es')->format('Y-m-d');
             $aspirante->save();
-            /*
+
+            // almacenar al aspirante Remotamente
             $RegistroPersonal = new sspcnayPersonals();
             $RegistroPersonal->Nom = $request->name;
             $RegistroPersonal->ApePat = $request->apellido_materno;
@@ -163,7 +161,36 @@ class AspiranteController extends Controller
             $RegistroPersonal->statusPer = 0;
             $RegistroPersonal->ideAspi = Auth::user()->user;
             $RegistroPersonal->save();
-*/
+
+            //almacenar la imagen localmente
+            if (sspcnayAspirantes::where('id', '=', Auth::user()->user)->exists()) { // si existen datos en la base de CIPE
+                $Datos = sspcnayAspirantes::where('id', '=', Auth::user()->user)->first();    // Traer el Dato
+            } else {
+                $Datos = new sspcnayAspirantes();
+                $Datos->Curp = "Prueba";
+            }
+            $cadena = $Datos->Curp . "_" . $request->name . "_" . $request->apellido_materno . "_" . $request->apellido_paterno;
+            $cadena = trim($cadena); // quitar espacios vacios
+            $nomCompleto = str_replace(" ", "_", $cadena);
+            $nombreCarpeta = $RegistroPersonal->id . "_" . $nomCompleto;
+            if (!File::isDirectory('File/' . $nombreCarpeta)) { // sino existe la carpeta en la ruta 
+                Storage::makeDirectory('File/' . $nombreCarpeta); // crear la carpeta del Aspirante   
+            }
+            //almacenar el nombre de la carpeta de almacenamiento Personal
+            $aspirante->update([
+                'CapAlmPer' => $nombreCarpeta
+            ]);
+            if ($request->img_usuario == "") {
+                $file = "SinUser.png";
+            } else {
+                //almacenar la imagen
+                $archivoaguardar = $request->file('img_usuario');
+                $extension = $archivoaguardar->getClientOriginalExtension();
+                $file = "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension; //nombre de archivo
+                Storage::putFileAs('File/' . $nombreCarpeta . '/ImagenPersonal', $request->img_usuario, $file);
+                Storage::disk('shared')->putFileAs($nombreCarpeta . '/ImagenPersonal', $request->img_usuario,  $file); // nombre de carpeta en File de CIPE, el archivo, El nombre con el que se almacenara
+            }
+
             // cambiar rol al usuario para avanzar al siguiente menu
             $id = Auth::user()->id;
             $user = User::find($id);
