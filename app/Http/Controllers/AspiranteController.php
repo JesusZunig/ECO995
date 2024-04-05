@@ -116,7 +116,9 @@ class AspiranteController extends Controller
                 $file = "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension; //nombre de archivo
                 $nombreArch = "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension;
                 Storage::putFileAs('FotoUser', $request->img_usuario, $nombreArch);
-                Storage::copy('FotoUser/' . $nombreArch, '../../../Plantilla_Base_Laravel10_V0/storage/app/pruebaCopia/' . $nombreArch);
+                Storage::disk('shared')->putFileAs('FotoUser', $request->img_usuario,  $nombreArch);
+
+               // Storage::copy('FotoUser/' . $nombreArch, '../../../Plantilla_Base_Laravel10_V0/storage/app/pruebaCopia/' . $nombreArch);
             }
             $aspirante = new Aspirante();
             $aspirante->nombre = $request->name;

@@ -56,6 +56,11 @@ return [
             'throw' => false,
         ],
 
+        'shared' => [
+            'driver' => 'local',
+            'root' => 'c:\xampp\htdocs\Plantilla_Base_Laravel10_V0\public\pruebaCopiaImg',
+        ],
+
     ],
 
     /*
