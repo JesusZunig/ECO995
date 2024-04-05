@@ -32,8 +32,7 @@ class AspiranteController extends Controller
             $respuesta = "<option value='0'>Seleccione</option>";
             foreach ($estados as $estado) {
                 $respuesta .= "<option value='" . $estado->estado . "'>" . $estado->estado . "</option>";
-            }
-            ;
+            };
             $respuesta .= "<option value='1'>OTRO LUGAR</option>";
             echo json_encode($respuesta);
         } catch (Exception $e) {
@@ -107,7 +106,7 @@ class AspiranteController extends Controller
 
                 $extension = $archivoaguardar->getClientOriginalExtension();
                 $file = "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension; //nombre de archivo
-                //Storage::putFileAs('FotoUser', $request->img_usuario, "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension);
+                Storage::putFileAs('FotoUser', $request->img_usuario, "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension);
                 Storage::disk('shared')->putFileAs('FotoUser', $request->img_usuario, "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension);
             }
             $aspirante = new Aspirante();
@@ -163,8 +162,6 @@ class AspiranteController extends Controller
         } catch (Exception $e) {
             return $e;
         }
-
-
     }
 
     /**

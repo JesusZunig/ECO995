@@ -58,7 +58,7 @@ return [
 
         'shared' => [
             'driver' => 'local',
-            'root' => 'C:\xampp\htdocs\compartido',
+            'root' => 'c:\xampp\htdocs\Plantilla_Base_Laravel10_V0\public\pruebaCopiaImg',
         ],
 
     ],
