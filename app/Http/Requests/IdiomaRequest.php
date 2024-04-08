@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\selectVacio;
 use Illuminate\Foundation\Http\FormRequest;
 
 class IdiomaRequest extends FormRequest
@@ -22,14 +23,22 @@ class IdiomaRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'estado_idioma_maneja'=>'required',
+            'estado_idioma_maneja' => new selectVacio,
+            'nivel_idioma' => 'nullable|numeric|between:1,100',
+            'nivel_idioma_l' => 'nullable|numeric|between:1,100',
+            'nivel_idioma_e' => 'nullable|numeric|between:1,100',
         ];
     }
     public function messages()
     {
-        return[
-            'estado_idioma_maneja'=>'Debe de poner si usted habla otro idioma',
+        return [
+            'nivel_idioma.numeric' => 'Ingrese solo numeros',
+            'nivel_idioma.between' => 'Ingrese solo numeros del 1 al 100',
+            'nivel_idioma_l.numeric' => 'Ingrese solo numeros',
+            'nivel_idioma_l.between' => 'Ingrese solo numeros del 1 al 100',
+            'nivel_idioma_e.numeric' => 'Ingrese solo numeros',
+            'nivel_idioma_e.between' => 'Ingrese solo numeros del 1 al 100'
         ];
-        
+
     }
 }

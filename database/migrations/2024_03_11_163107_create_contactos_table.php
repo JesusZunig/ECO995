@@ -15,13 +15,16 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('id_usuarios');
             $table->foreign('id_usuarios')->references('id')->on('users')->onDelete('cascade');
-            $table->string('celular');
-            $table->string('t_casa');
-            $table->string('t_alterno');
-            $table->string('email');
-            $table->string('facebook');
+            $table->string('celular')->comment('Telefono celular');
+            $table->string('t_casa')->nullable()->comment('Telefono de casa');
+            $table->string('t_alterno')->nullable()->comment('Telefono alterno');
+            $table->string('email')->nullable()->comment('Correo electronico');
+            $table->string('facebook')->nullable();
             $table->string('instagram')->nullable();
-            $table->string('twiter')->nullable();
+            $table->string('twitter')->nullable();
+            $table->string('relacion', 50)->comment('Si es personal o familiar');
+            $table->integer('statusCon')->default(1)->nullable();
+            $table->timestamps();
         });
     }
 

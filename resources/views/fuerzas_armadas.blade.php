@@ -1,45 +1,131 @@
 @extends('layouts.app')
-@section ('contenedor') 
-<form action="{{route('fuerzasarmadas.guardar')}}" method="POST" encty>
+
+@section('head')
+    <!-- CSS solo para este archivo -->
+    <link rel="stylesheet" href="{{ asset('css/obliga.css') }}">
+@endsection
+
+@section('contenedor')
+    <form  action="{{ route('Fuerzas.store') }}" method="POST">
+        @csrf
+        <div class="card">
+            <div class="card-header">
+                <h3>Fuerzas Armadas</h3> 
+            </div>
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-sm-12 col-md-4 col-lg-2">
+                        <label for="Institucion" class="form-label">Institucion:<span class="red">***</span></label>
+                        <select class="form-select @error('Institucion') is-invalid @enderror" name="Institucion"
+                            id="Institucion">
+                            <option value="0">SELECCIONE</option>
+                            @foreach ($institucion as $arm)
+                                <option value="{{ $arm->InstitucionArmada }}">{{ $arm->InstitucionArmada }}</option>
+                            @endforeach
+                        </select>
+
+                        @error('Institucion')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
+                    </div>
+
+                    <div class="col-sm-12 col-md-4 col-lg-2">
+                        <label for="Grado" class="form-label">Grado:<span class="red">***</span></label>
+                        <select class="form-select @error('Grado') is-invalid @enderror" name="Grado" id="Grado">
+
+                        </select>
+
+                        @error('Grado')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-4 col-lg-2">
+                        <label for="Antig" class="form-label">Antiguedad:<span class="red">***</span></label>
+                        <input class="form-control @error('Antig') is-invalid @enderror" type="number" id="Antig"
+                            name="Antig" placeholder="2" value="{{ old('Antig') }}">
+
+                        @error('Antig')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-4 col-lg-3">
+                        <label for="Arm_Serv" class="form-label">Armas/Servicio:</label>
+                        <input class="form-control @error('Arm_Serv') is-invalid @enderror" type="text" id="Arm_Serv"
+                            name="Arm_Serv" placeholder="Armas/Servicio" value="{{ old('Arm_Serv') }}"
+                            onchange="acento(this,'Arm_Serv')" oninput="mayusculas(this);">
+
+                        @error('Arm_Serv')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-4 col-lg-3">
+                        <label for="motivBaja" class="form-label">Motivo de baja:<span class="red">***</span></label>
+                        <textarea name="motivBaja" id="motivBaja" cols="30" rows="2"
+                            class="form-control @error('motivBaja') is-invalid @enderror" onchange="acento(this,'motivBaja')"
+                            oninput="mayusculas(this);" placeholder="Baja">{{ old('motivBaja') }}</textarea>
+                        @error('motivBaja')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card-footer d-flex justify-content-between">
+                    <button type="submit" class="mb-2 mr-2 btn btn-success">Almacenar Informacion</button>
+                    <a href="{{ route('Fuerzas.index2') }}" class="mb-2 btn btn-warning" id="noaplica">No a pertenecido a las Fuerza Armada</a>
+                    <a href="{{ route('dashboard.index2') }}" class="btn btn-outline-danger" id="salirT">Cancelar y
+                        Salir</a>
+                </div>
+        </div>
+     </form> 
+
+    <br>
     <div class="card">
         <div class="card-header">
-            <h3>Fuerzas Armadas</h3>
+            <h3>Informacion de Llenado <span class="red">***</span></h3>
         </div>
         <div class="card-body">
-            <div class="col-sm-12 col-md-4 col-lg-4" id="otroCampo1" style="display: none;">
-                <label for="institucion">Institución:</label>
-                <input type="text" id="instituciom" name="institucion">
-            </div>
-            <div class="col-sm-12 col-md-3 col-lg-3">
-                <label for="nivel_de_estudio" class="form-label">Grado:</label><br>
-                <select name="nivel_de_estudio" id="nivel_de_estudio" class="form-select" >
-                    <option value="sargento">Sargento Primero(Agente Mayor)</option>
-                    <option value="soldado">Soldado</option>  
-                    <option value="cabo">Cabo</option>
-                    <option value="hermanos">Sagento 2/o</option>
-                    <option value="hijos">Subteniente</option>
-                    <option value="tios">Teniente</option>
-                    <option value="abuelos">Capitán 2/o</option>
-                    <option value="sobrinos">Capitán 1/o</option>
-                    <option value="bisabuelos">Mayor</option>
-                    <option value="otro">Teniente Coronel</option>   
-                    <option value="otro">Coronel</option>  
-                    <option value="otro">Teniente Coronel</option>                  
-                </select><br>
-            </div>
-            <div class="col-sm-12 col-md-4 col-lg-4" id="otroCampo1" style="display: none;">
-                <label for="antiguedad">Antiguedad:</label>
-                <input type="text" id="antiguedad" name="antiguedad">
-            </div>
-            <div class="col-sm-12 col-md-4 col-lg-4" id="otroCampo1" style="display: none;">
-                <label for="armas_servicio">Armas/Servicio:</label>
-                <input type="text" id="armas_servicios" name="institucion">
-            </div>
-            <div class="col-sm-12 col-md-4 col-lg-4" id="otroCampo1" style="display: none;">
-                <label for="motivo_baja">Motivo de baja:</label>
-                <input type="text" id="motivo_baja" name="motivo_baja">
-            </div>
+            <ul class="list-group">
+                <li class="list-group-item list-group-item-danger">INSTITUCIÓN: Institución armada a la cual perteneció
+                </li>
+                <li class="list-group-item list-group-item-danger">GRADO: Nivel máximo que alcanzo dentro de la institución
+                </li>
+                <li class="list-group-item list-group-item-danger">ANTIGUEDAD: Años que estuvo dentro de la institución,
+                    Rango: 1 a 50 años </li>
+                <li class="list-group-item list-group-item-info">ARMAS/SERVICIOS: En que grupo pertenecio, en caso de haber
+                    pertenecido </li>
+                <li class="list-group-item list-group-item-danger">MOTIVO DE BAJA: Motivo por lo cual se dio de baja de la
+                    institución a la cual perteneció</li>
+            </ul>
+
+        </div>
+        <div class="card-footer">
+
         </div>
     </div>
-</form>
+@endsection
+@section('scriptPropios')
+    <script src="{{ asset('js/InstitucionesArmadas.js') }}"></script>
+    <script src=" {{ asset('/js/texto.js') }}"></script>
 @endsection

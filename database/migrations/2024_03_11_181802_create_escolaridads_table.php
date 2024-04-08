@@ -16,13 +16,14 @@ return new class extends Migration
             $table->unsignedBigInteger('id_usuarios');
             $table->foreign('id_usuarios')->references('id')->on('users')->onDelete('cascade');
             $table->string('nivel_de_estudio');
-            $table->string('proceso');
-            $table->string('nombre_escuela');
-            $table->string('direccion_escuela');
-            $table->date('fecha_inicio_escuela');
+            $table->string('proceso')->comment('Si concluyo, esta en proceso o no concluyo sus estudios');
+            $table->string('nombre_escuela')->nullable();
+            $table->string('direccion_escuela')->nullable();
+            $table->date('fecha_inicio_escuela')->nullable();
             $table->date('fecha_terminacion')->nullable();
             $table->string('titulo')->nullable();
             $table->string('documento_recibido')->nullable();
+            $table->timestamps();
         });
     }
 

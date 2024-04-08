@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Requests;
-
+use App\Rules\ValidarSelect;
 use Illuminate\Foundation\Http\FormRequest;
 
 class SaludRequest extends FormRequest
@@ -22,23 +22,23 @@ class SaludRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'estado_salud'=>'required',
-            'tipo_de_enfermedad'=>'required',
-            'cual_enfermedad'=>'|max:40',
-            'dep_practica'=>'required',
-            'pasatiempo'=>'required|max:100',
-            'meta_de_vida'=>'required|max:100',
+            'estado_salud' => ['required', new ValidarSelect],
+            'tipo_de_enfermedad' => ['required', new ValidarSelect],
+            'cual_enfermedad' => '|max:100',
+            'dep_practica' =>  ['required', new ValidarSelect],
+            'pasatiempo' => 'required|max:100',
+            'meta_de_vida' => 'required|max:100',
         ];
     }
     public function messages()
     {
-        return[
-        'estado_salud.required' => 'Cual es su estado de salud.',
-        'tipo_de_enfermedad.required' => 'Tiene alguna enfermedad.',
-        'cual_enfermedad.max' => 'Máximo 40 cararteres.',
-        'dep_practica.required' => 'que deporte practica.',
-        'pasatiempo.required' => 'Cual es su pasatiempo',
-        'meta_de_vida.required' => 'Meta de vida requerida',
+        return [
+            'estado_salud.required' => 'Campo Obligatorio.',
+            'tipo_de_enfermedad.required' => 'Campo Obligatorio.',
+            'cual_enfermedad.max' => 'Máximo 100 cararteres.',
+            'dep_practica.required' => 'Campo Obligatorio.',
+            'pasatiempo.required' => 'Campo Obligatorio.',
+            'meta_de_vida.required' => 'Campo Obligatorio.',
         ];
     }
 }

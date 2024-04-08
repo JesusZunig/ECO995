@@ -36,5 +36,6 @@ class DatabaseSeeder extends Seeder
         $this->call(ReferenciasPersonalesSeeder::class);
         $this->call(SaludSeeder::class);
         $this->call(AspiranteSeeder::class);
+        $this->call(NivelEstudioSeeder::class);
     }
 }

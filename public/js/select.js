@@ -26,7 +26,7 @@ function entidadNac(valor) {
             dataType: "JSON",
         }).done(function (res) {
             var crear =
-                '<label for="MunNac" class="form-label">Municipio de Nacimiento:<span class="red"></span></label><select name="MunNac" id="MunNac" class="form-select GrisMun"><option value="0">Seleccione</option>';
+                '<label for="MunNac" class="form-label">Municipio de Nacimiento:<span class="red"></span></label><select name="MunNac" id="MunNac" class="form-select"><option value="0">Seleccione</option>';
             for (let x = 0; x < res.length; x++) {
                 crear += `<option value="${res[x].municipio}">${res[x].municipio}</option>`;
             }
@@ -42,13 +42,13 @@ function entidadNac(valor) {
         });
     } else {
         $("#MuNa").show();
-        var crear =
-            '<label for="MunNac" class="form-label">Municipio de Nacimiento:<span class="red">***</span></label><input class="form-control" type="text" id="MunNac" name=MunNac>';
         $("#MuNa").html("");
+        var crear =
+            '<label for="MunNac" class="form-label">Municipio de Nacimiento:<span class="red">***</span></label><input class="form-control" type="text" id="MunNac" name="MunNac"  onchange="acento(this,"MunNac")" oninput="mayusculas(this);">';        
         $("#MuNa").append(crear);
         $("#MunNac").val($("#M").val());
         var crear2 =
-            '<label for="Loc" class="form-label">Localidad de Nacimiento:<span class="red">***</span></label><input class="form-control" type="text" id="MunNac" name=MunNac>';
+            '<label for="LocNac" class="form-label">Localidad de Nacimiento:<span class="red">***</span></label><input class="form-control" type="text" id="LocNac" name="LocNac" onchange="acento(this,"LocNac")" oninput="mayusculas(this);">';
         $("#localidad_de_nacimientos").html("");
         $("#localidad_de_nacimientos").append(crear2);
     }
@@ -70,7 +70,7 @@ function Municipio(valor) {
         dataType: "JSON",
     }).done(function (res) {
         var options =
-            '<label for="MunNac" class="form-label">Localidad de Nacimiento:<span class="red"></span></label><select name="MunNac" id="MunNac" class="form-select GrisMun"><option value="0">Seleccione</option>';
+            '<label for="LocNac" class="form-label">Localidad de Nacimiento:<span class="red"></span></label><select name="LocNac" id="LocNac" class="form-select GrisMun"><option value="0">Seleccione</option>';
         for (var i = 0; i < res.length; i++) {
             options += `<option value="${res[i].localidad}">${res[i].localidad}</option>`;
         }

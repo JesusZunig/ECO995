@@ -1,63 +1,115 @@
 @extends('layouts.app')
+
+@section('head')
+    <!-- CSS solo para este archivo -->
+    <link rel="stylesheet" href="{{ asset('css/obliga.css') }}">
+@endsection
+
 @section('contenedor')
-<form action="{{route('registro.guardar')}}" method="POST" encty>
-<div class="card">
-    <div class="card-header">
-        <h3>Habilidades</h3>
+    <form action="{{ route('Habilidades.store') }}" method="POST">
+        @csrf
+        <div class="card">
+            <div class="card-header">
+                <h3>Habilidades</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+
+                    <div class="col-sm-12 col-md-12 col-lg-6">
+                        <label for="funcion_que_domina" class="form-label">Que funciones de oficina domina:</label>
+                        <textarea name="funcion_que_domina" id="funcion_que_domina" cols="30" rows="3"
+                            class="form-control @error('funcion_que_domina') is-invalid @enderror" onchange="acento(this,'funcion_que_domina')"
+                            oninput="mayusculas(this);"
+                            placeholder="Gestión de documentos, gestión de datos, atención telefónica, redacción de informes y otros documentos"></textarea>
+
+                        @error('funcion_que_domina')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12 col-lg-6">
+                        <label for="equipo_que_maneja" class="form-label">Máquinas de oficina o taller que sepa
+                            manejar:</label>
+                        <textarea name="equipo_que_maneja" id="equipo_que_maneja" cols="30" rows="3"
+                            class="form-control @error('equipo_que_maneja') is-invalid @enderror" onchange="acento(this,'equipo_que_maneja')"
+                            oninput="mayusculas(this);" placeholder="Equipos de proyección, computadora, impresoras, fotocopiadoras"></textarea>
+                        @error('equipo_que_maneja')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12 col-lg-6">
+                        <label for="software_que_maneja" class="form-label">Software que conoce:</label>
+                        <textarea name="software_que_maneja" id="software_que_maneja" cols="30" rows="3"
+                            class="form-control @error('software_que_maneja') is-invalid @enderror"
+                            onchange="acento(this,'software_que_maneja')" oninput="mayusculas(this);"
+                            placeholder="Microsoft Office (Word, Excel, PowerPoint), suites de Google (Google Docs, Google Sheets), Visual Studio."></textarea>
+                        @error('software_que_maneja')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12 col-lg-6">
+                        <label for="Habilidad_que_maneja" class="form-label">Otros trabajos o funciones que domina:<span
+                                class="red">***</span></label>
+                        <textarea name="Habilidad_que_maneja" id="Habilidad_que_maneja" cols="30" rows="5"
+                            class="form-control @error('Habilidad_que_maneja') is-invalid @enderror"
+                            onchange="acento(this,'Habilidad_que_maneja')" oninput="mayusculas(this);"
+                            placeholder="Manejo maquinaria pesada como la excavadora. Sé manejar el cautín, estaciones de calor y otras herramientas para soldar. Tengo conocimientos en como conducir tráiler's. Sé cosas de albañilería además de conocimientos de como reparar electrodomésticos como lavadoras, refrigeradores, etc."></textarea>
+                        @error('Habilidad_que_maneja')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="card-footer d-flex bd-highlight">
+                <div class="col-sm-12 col-md-6 col-lg-6">
+                    <button type="submit" class="mb-2 mr-2 btn btn-success">Almacenar Informacion</button>
+                </div>
+                <div class="col-sm-12 col-md-6 col-lg-6 text-end">
+                    <a href="{{ route('dashboard.index2') }}" class="btn btn-outline-danger" id="salirT">Cancelar y
+                        Salir</a>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <br>
+    <div class="card">
+        <div class="card-header">
+            <h3>Informacion de Llenado <span class="red">***</span></h3>
+        </div>
+        <div class="card-body">
+            <ul class="list-group">
+                <li class="list-group-item list-group-item-info">FUNCIONES DE OFICINA: Relacionado a la atencion al
+                    cliente, gestión de informacion, etc.</li>
+                <li class="list-group-item list-group-item-info">MÁQUINAS DE OFICINA QUE MANEJA: Se refiere al manejo de
+                    equipo que se encontraria normalmente en la oficina (computadoras, impresoras, etc) </li>
+                <li class="list-group-item list-group-item-info">SOFTWARE QUE MAJENA: Son todos los programas que domina
+                    como la paqueteria de office, programas de diseño, programación, etc. </li>
+                <li class="list-group-item list-group-item-danger">OTROS TRABAJOS O FUNCIONES: Son todas aquellas
+                    habilidades que no entran en ninguna de las anteriores o manejo de equipo que no sean de oficina</li>
+            </ul>
+
+        </div>
+        <div class="card-footer">
+
+        </div>
     </div>
-<div class="card-body">
-    <div class="row">
-        <div class="col-sm-12 col-md-4 col-lg-4">
-            <label for="funcion_que_domina" class="form-label"> Función que Domina:</label><br>
-            <input type="checkbox"> Paquetería de oficina<br>
-            <input type="checkbox"> Atención telefónica<br>
-            <input type="checkbox"> Clasificación y organización de documentos <br>
-            <input type="checkbox"> Redacción de informes y otros documentos <br>
-            <input type="checkbox" id="otro" name="otro"> Otros <br>
-        </div>
-        <div class="col-sm-12 col-md-4 col-lg-4">
-            <label for="equipo_que_maneja" class="form-label"> Equipos de Oficina que Maneja:</label><br>
-            <input type="checkbox"> Computadora <br>
-            <input type="checkbox"> Impresora <br>
-            <input type="checkbox"> Teléfono <br>
-            <input type="checkbox" id="otro1" name="otro1"> Otros <br>
-            <br>
-        </div>
-        <div class="col-sm-12 col-md-4 col-lg-4">
-            <label for="software_que_maneja" class="form-label"> Software que Maneja:</label><br>
-            <input type="checkbox" > Microsoft (Word, Excel y Power point)<br>
-            <input type="checkbox"> Visual Studio<br>
-            <input type="checkbox" id="otro2" name="otro2" > Otros <br>
-        </div>
-        <div class="row">
-            <div class="col-sm-12 col-md-4 col-lg-4">
-                <input type="hidden">
-            </div>
-          {{--   <div class="col-sm-12 col-md-4 col-lg-4" id="otroCampo" style="display: none;">
-                <label for="campoTexto">Escribe algo:</label>
-                <input type="text" id="campoTexto" name="campoTexto">
-            </div> --}}
-            <div class="col-sm-12 col-md-4 col-lg-4" id="otroCampo1" style="display: none;">
-                <label for="campoTexto">¿Cuál Equipo?:</label>
-                <input type="text" id="equipo" name="equipo">
-            </div>
-            <div class="col-sm-12 col-md-4 col-lg-4" id="otroCampo2" style="display: none;">
-                <label for="campoTexto">Cuál Software?:</label>
-                <input type="text" id="c_software" name="c_software">
-            </div>
-        </div>
-        <br>    
-        <div class="row">
-            <div class="col-sm-12 col-md-4 col-lg-4">
-                <label for="meta_de_vida" class="form-label">¿Otras Funciones?</label>
-                <textarea name="meta_de_vida" id="meta_de_vida" cols="60" rows="3"></textarea>
-            </div>
-        </div>
-    </div>
-</div>
-</div>
-</form>
 @endsection
 @section('scriptPropios')
-<script src="{{asset('js/otro.js')}}"></script>
+    <script src=" {{ asset('/js/texto.js') }}"></script>
 @endsection

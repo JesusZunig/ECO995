@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Salud extends Model
 {
     use HasFactory;
-    public $timestamps=false;  
-    protected $fillable =[
+    public $timestamps = true;
+    protected $fillable = [
         'estado_salud',
         'tipo_de_enfermedad',
         'cual_enfermedad',

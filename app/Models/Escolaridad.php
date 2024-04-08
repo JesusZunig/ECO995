@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Escolaridad extends Model
 {
     use HasFactory;
-    public $timestamps=false;  
+    //public $timestamps=false;  
     protected $fillable =[
         'nivel_de_estudio',
         'proceso',

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\selectVacio;
 use Illuminate\Foundation\Http\FormRequest;
 
 class EscolaridadRequest extends FormRequest
@@ -22,22 +23,14 @@ class EscolaridadRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nivel_de_estudio'=>'required',
-            'proceso'=>'required',
-            'nombre_escuela'=>'required',
-            'direccion_escuela'=>'required',
-            'fecha_inicio_escuela'=>'required',
-            //
+            'nivel_de_estudio' => new selectVacio,
+            'proceso' => new selectVacio,
         ];
     }
     public function messages()
     {
-        return[
-        'nivel_de_estudio.required' => 'Nivel de estudios requerido',
-        'proceso.required' => 'Proceso en que se encuentra requerido',
-        'nombre_escuela.required' => 'Nombre de la escuela requerido',
-        'direccion_escuela.required' => 'Dirección de la escuela requerido',
-        'fecha_inicio_escuela.required' => 'Fecha de Inicio requerida',
+        return [
+            
         ];
     }
 }
