@@ -235,55 +235,55 @@
             </div> 
             @break
         @case("iniciado")
-            <div class="card">
-                        <form >
-                            @csrf
-                           {{--  <div class="card-header">
-                                <h3><center> Hola  {{$usuario->name}}  a tu izquierda esta el menu inicia en la opcion "DATOS PERSONALES", si es celular presiona "" para mostrar el menu.</center></h3>
+        <div class="card">
+            <form >
+                @csrf
+               {{--  <div class="card-header">
+                    <h3><center> Hola  {{$usuario->name}}  a tu izquierda esta el menu inicia en la opcion "DATOS PERSONALES", si es celular presiona "" para mostrar el menu.</center></h3>
+                </div>
+     --}}
+                <div class="card-body ">
+                        <h3><center> <b>Ahora, considera estos puntos para el siguiente formulario:</b></center></h3>
+                        <h5><center>En esta sección, requerimos la siguiente información de personas que conozca : <b>parentesco, nombre completo de la persona, domicilio, télefono de la persona, ocupación y tiempo de conocerlo.</b></center></h5>
+                        <p class="texto-rojo-fondo">Es tener la informacionde 3 distintas personas.</p>
+                        <h4><center><strong>Seguir:</strong></center></h4>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12">
+                                <h5><center>A tu lado izquierdo se encuentra el  menú  da click en "Solicitud de empleo". Aparecerá un apartado llamado "Referencias Personales". Selecciona esta opción y estarás listo para comenzar a completar la información requerida</center></h5>
+                                <div class="contenedor4">
+                                    <figure>
+                                        <img src="{{asset('imagenes/muestra/inicio.png')}}" alt="">
+                                    </figure>
+                                    </div>
                             </div>
-                 --}}
-                            <div class="card-body ">
-                                    <h3><center> <b>Ahora, considera estos puntos para el siguiente formulario:</b></center></h3>
-                                    <h5><center>En esta sección, requerimos la siguiente información: <b>Nivel educativo alcanzado hasta la fecha, nombre de la última escuela donde estás o te graduaste, dirección de la escuela, fecha de inicio de tu último nivel de estudio, título obtenido y documento recibido.</b></center></h5>
-                                    <p class="texto-rojo-fondo">Es necesario conocer su historial académico hasta la fecha actual..</p>
-                                    <h4><center><strong>Seguir:</strong></center></h4>
-                                    <div class="row">
-                                        <div class="col-sm-12 col-md-12 col-lg-12">
-                                            <h5><center>A tu lado izquierdo se encuentra el  menú  da click en "Solicitud de empleo". Aparecerá un apartado llamado "Escolaridad". Selecciona esta opción y estarás listo para comenzar a completar la información requerida</center></h5>
-                                            <div class="contenedor4">
-                                                <figure>
-                                                    <img src="{{asset('imagenes/muestra/inicio.png')}}" alt="">
-                                                </figure>
-                                                </div>
+                        </div>        
+                        <br>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12">
+                                <h4><center><b>Información de llenado:</b></center></h4>
+                            </div>
+                            <div class="col-sm-12 col-md-12 col-lg-12">
+                                <h6><center>Imagen de los Campos que se requieren</center></h6>
+                                <div class="contenedor4">
+                                    <figure>
+                                        <img src="{{asset('imagenes/muestra/llenado.png')}}" alt="">
+                                        <div class="capa">
+                                        <h3>INE</h3>
+                                        <p>Documento oficial que su identificación</p>
                                         </div>
-                                    </div>        
-                                    <br>
-                                    <div class="row">
-                                        <div class="col-sm-12 col-md-12 col-lg-12">
-                                            <h4><center><b>Información de llenado:</b></center></h4>
-                                        </div>
-                                        <div class="col-sm-12 col-md-12 col-lg-12">
-                                            <h6><center>Imagen de los Campos que se requieren</center></h6>
-                                            <div class="contenedor4">
-                                                <figure>
-                                                    <img src="{{asset('imagenes/muestra/llenado.png')}}" alt="">
-                                                    <div class="capa">
-                                                    <h3>INE</h3>
-                                                    <p>Documento oficial que su identificación</p>
-                                                    </div>
-                                                </figure>
-                                                </div>
-                                        </div>
+                                    </figure>
                                     </div>
-                                    
-                                    <div class="row">
-                                        <div class="col-12 texto-izquierda">
-                                            <h6 class="dudas">Si presenta una duda sobre la informacion anterior o requiere ayuda llamar al: <b>311-234-24-34 </b>
-                                            </h6>
-                                        </div>
-                                    </div>
-                        </form>
-                    </div> 
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-12 texto-izquierda">
+                                <h6 class="dudas">Si presenta una duda sobre la informacion anterior o requiere ayuda llamar al: <b>311-234-24-34 </b>
+                                </h6>
+                            </div>
+                        </div>
+            </form>
+        </div> 
             @break
         @case("alto")
             <h1>Hola {{$usuario->name}} puedes Continuar cuando Gustes</h1>
