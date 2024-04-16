@@ -17,7 +17,17 @@
     transition: all 400ms ease-out;
     will-change: transform;
 }
-
+.imagen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.imagen img {
+    width: 40%;
+    height: 40%;
+    transition: all 300ms ease-out;
+    will-change: transform;
+}
 .contenedor1 {
     display: flex;
     justify-content: center;
