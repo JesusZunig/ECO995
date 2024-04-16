@@ -243,51 +243,38 @@
                             </div>
                  --}}
                             <div class="card-body ">
-                                    <h3><center> <b>Ahora, considera estos puntos para el último formulario:</b></center></h3>
-                                    <br>
-                                    <h5><center>En este apartado, es necesario detallar la información relacionada con el servicio en las fuerzas armadas, incluyendo la<b> institución a la que perteneció y el grado alcanzado, la antigüedad o años de servicio en ese poder, las armas o servicios que manejó y el motivo de su baja, si es que aplicara </b>. Esto proporcionará un contexto completo sobre su experiencia militar y sus responsabilidades durante su servicio.</center></h5>
-                                    <br>
-                                    <p class="texto-rojo-fondo">Si <b>"No"</b> a pertenecido a Fuerzas Armadas seleccione el botón amarillo.</p>
-                                <h4><center><b>Botón para gaurdar información si no a pertenecido a Fuerzas Armadas:</b></center></h4>   
-                                <p><center>Al hacer clic en este botón, el usuario que no haya pertenecido a fuerzas armadas completará todos los campos requeridos.</center></p>
-                                <div class="row">
-                                    <div class="col-sm-12 col-md-4 col-lg-4">
-                                        <h6><center>Botón para guardar:</center></h6>
-                                        <div class="contenedor1">
-                                            <figure>
-                                                <img src="{{asset('imagenes/muestra/boton.png')}}" alt="">
-                                                <div class="capa1">
-                                                <h3>Informacion Guardada</h3>
-                                                <p>Si oprime este botón sim usted pertenecio a las fuerzas armadas y quiere guardar la información.</p>
-                                                </div>
-                                            </figure>
-                                            </div>
-                                    </div>
-                                    <div class="col-sm-12 col-md-4 col-lg-4">
-                                        <h6><center>Botón que debe seléccionar si no a pertenecido a Fuerzas Armadas:</center></h6>
-                                            <div class="contenedor1">
+                                    <h3><center> <b>Ahora, considera estos puntos para el siguiente formulario:</b></center></h3>
+                                    <h5><center>En esta sección, requerimos la siguiente información: <b>Nivel educativo alcanzado hasta la fecha, nombre de la última escuela donde estás o te graduaste, dirección de la escuela, fecha de inicio de tu último nivel de estudio, título obtenido y documento recibido.</b></center></h5>
+                                    <p class="texto-rojo-fondo">Es necesario conocer su historial académico hasta la fecha actual..</p>
+                                    <h4><center><strong>Seguir:</strong></center></h4>
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <h5><center>A tu lado izquierdo se encuentra el  menú  da click en "Solicitud de empleo". Aparecerá un apartado llamado "Escolaridad". Selecciona esta opción y estarás listo para comenzar a completar la información requerida</center></h5>
+                                            <div class="contenedor4">
                                                 <figure>
-                                                    <img src="{{asset('imagenes/muestra/fuerzas.png')}}" alt="">
-                                                    <div class="capa2">
-                                                        <h3>No pertenece a Fuerzas Armadas</h3>
-                                                     <p>Si presionas el botón sabra que no a pertenecido a fuerzas armadas.</p>
-                                                    </div>
+                                                    <img src="{{asset('imagenes/muestra/inicio.png')}}" alt="">
                                                 </figure>
                                                 </div>
-                                    </div>
-                                    <div class="col-sm-12 col-md-4 col-lg-4">
-                                        <h6><center>Botón para salir y cancelar:</center></h6>
-                                            <div class="contenedor1">
+                                        </div>
+                                    </div>        
+                                    <br>
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <h4><center><b>Información de llenado:</b></center></h4>
+                                        </div>
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <h6><center>Imagen de los Campos que se requieren</center></h6>
+                                            <div class="contenedor4">
                                                 <figure>
-                                                    <img src="{{asset('imagenes/muestra/boton1.png')}}" alt="">
+                                                    <img src="{{asset('imagenes/muestra/llenado.png')}}" alt="">
                                                     <div class="capa">
-                                                    <h3>Informacion No Guardada</h3>
-                                                     <p>Si presionas el botón "Cancelar y Salir" se sladra y no guardara nada</p>
+                                                    <h3>INE</h3>
+                                                    <p>Documento oficial que su identificación</p>
                                                     </div>
                                                 </figure>
                                                 </div>
+                                        </div>
                                     </div>
-                                </div>              
                                     
                                     <div class="row">
                                         <div class="col-12 texto-izquierda">
