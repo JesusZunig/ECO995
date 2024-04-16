@@ -235,76 +235,80 @@
             </div> 
             @break
         @case("iniciado")
-        <<<<<<Familiares >>>
-
-            <div class="card">
-                        <form >
-                            @csrf
-                           {{--  <div class="card-header">
-                                <h3><center> Hola  {{$usuario->name}}  a tu izquierda esta el menu inicia en la opcion "DATOS PERSONALES", si es celular presiona "" para mostrar el menu.</center></h3>
-                            </div>
-                 --}}
-                            <div class="card-body ">
-                                    <h3><center> <b>Ahora, considera estos puntos para el siguiente formulario:</b></center></h3>
-                                    <p class="texto-rojo-fondo">Es Necasario la información de 3 diferentes Familiares.</p>
-                                    <br>
-                                    <h4><b>Datos Familiares:</b></h4> 
-                                    <br>
-                                    <h5><center>En este apartado, es necesario proporcionar la siguiente información sobre el Parentesco con tu familiar: <b>Parentesco, si la persona depende de usted economicamente, si esta vivo o finado(muerto), sexo, nombres del familiar, apellido paterno, apellido materno, fecha de nacimineto del familiar, ocupacion y si tiene antecedenste penales </b></center></h5> 
-                                    <br>
-                                    <h4><b>Domicilio Familiar:</b></h4>
-                                    <h5><center>En este apartado, es necesario proporcionar el domicilio acual sobre el Parentesco con tu familiar: <b>Estado actual de residencia , Municipio de residencia, Localidad y Colonia de residencia, Calle y número exterior e interior (si aplica), Referencias o descripción de la zona o vivienda, y la obtención de las coordenadas exactas de su domicilio mediante Google Maps, además del código postal correspondiente a su área de residencia.</b></center></h5> 
-                                    <br>
-                                    <h4><b>Contacto Familiar:</b></h4>
-                                    <h5><center>En este apartado, es necesario proporcionar la siguiente información de contato del familiar: <b> número de teléfono celular del familiar, número de teléfono de su casa, número de teléfono alterno, correo electrónico del familiar, enlace al perfil personal de Facebook, perfil personal de Twitter e Instagram.  </b></center></h5>
-                                <br>
-                                <br>
-                                    <h4><center><strong>Seguir:</strong></center></h4>
-                                    <div class="row">
-                                        <div class="col-sm-12 col-md-12 col-lg-12">
-                                            <h5><center>A tu lado izquierdo se encuentra el  menú  da click en "Solicitud de empleo". Aparecerá un apartado llamado "Familiares". Selecciona esta opción y estarás listo para comenzar a completar la información requerida</center></h5>
-                                            <div class="contenedor4">
-                                                <figure>
-                                                    <img src="{{asset('imagenes/muestra/inicio.png')}}" alt="">
-                                                </figure>
-                                                </div>
-                                        </div>
-                                    </div>        
-                                    <br>
-                                    <h4><center><b>Campos Requeridos:</b></center></h4> 
-                                    <div class="row">
-                                        <div class="col-sm-12 col-md-6 col-lg-6">
-                                            <h6><center>Campo requerido:</center></h6>
-                                            <div class="contenedor1">
-                                                <figure>
-                                                    <img src="{{asset('imagenes/muestra/llenada.png')}}" alt="">
-                                                    <div class="capa1">
-                                                    <p>Si el campo tiene tres puntos rojos en la parte superior, significa que es obligatorio completarlo.</p>
-                                                    </div>
-                                                </figure>
-                                                </div>
-                                        </div>
-                                        <div class="col-sm-12 col-md-6 col-lg-6">
-                                            <h6><center>Campo no requerido:</center></h6>
-                                            <div class="contenedor1">
-                                                <figure>
-                                                    <img src="{{asset('imagenes/muestra/no.png')}}" alt="">
-                                                    <div class="capa">
-                                                    <p>Si el campo no tiene tres puntos rojos en la parte superior, significa que es volunario llenar.</p>
-                                                    </div>
-                                                </figure>
-                                                </div>
-                                        </div>
-                                    </div>  
-                                    
-                                    <div class="row">
-                                        <div class="col-12 texto-izquierda">
-                                            <h6 class="dudas">Si presenta una duda sobre la informacion anterior o requiere ayuda llamar al: <b>311-234-24-34 </b>
-                                            </h6>
-                                        </div>
+        <div class="card">
+            <form >
+                @csrf
+               {{--  <div class="card-header">
+                    <h3><center> Hola  {{$usuario->name}}  a tu izquierda esta el menu inicia en la opcion "DATOS PERSONALES", si es celular presiona "" para mostrar el menu.</center></h3>
+                </div>
+     --}}
+                <div class="card-body ">
+                        <h3><center> <b>Ahora, considera estos puntos para el siguiente formulario:</b></center></h3>
+                        <br>
+                        <h5><center>En este apartado, es necesario proporcionar la siguiente información detallada: <b> Usted habla otro idioma,  si la respuesta es si cual, nivel que lo domina al hablar , escribir y leer, si tiene una Certificación y cual es , el año de acreditación de la certificación y el año en que vence.  </b></center></h5>
+                        <br>
+                        <p class="texto-rojo-fondo">Si Cuenta con un Certificación es necasaria tenerla   a la mano.</p>
+                    <h4><center><b>Botón para agregar más de un idioma:</b></center></h4>   
+                    <p>Al seleccionar este botón el usuario podra agregar otro idioma que domine.</p>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <h6><center>Botón para guardar:</center></h6>
+                            <div class="contenedor1">
+                                <figure>
+                                    <img src="{{asset('imagenes/muestra/boton.png')}}" alt="">
+                                    <div class="capa1">
+                                    <h3>Informacion Guardada</h3>
+                                    <p>Si oprime este botón la información se guardara correctamente</p>
                                     </div>
-                        </form>
+                                </figure>
+                                </div>
+                        </div>
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <h6><center>Botón para Agregar otro Idioma:</center></h6>
+                                <div class="contenedor1">
+                                    <figure>
+                                        <img src="{{asset('imagenes/muestra/boton2.png')}}" alt="">
+                                        <div class="capa2">
+                                        <h3>Agregar Otro Idioma</h3>
+                                         <h5>Con este botón, puedes agregar el registro de más idiomas si hablas más de uno.</h5>
+                                        </div>
+                                    </figure>
+                                    </div>
+                        </div>
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <h6><center>Botón para salir y cancelar:</center></h6>
+                                <div class="contenedor1">
+                                    <figure>
+                                        <img src="{{asset('imagenes/muestra/boton1.png')}}" alt="">
+                                        <div class="capa">
+                                        <h3>Informacion No Guardada</h3>
+                                         <h5>Si presionas el botón "Cancelar y Salir" se sladra y no guardara nada</h5>
+                                        </div>
+                                    </figure>
+                                    </div>
+                        </div>
                     </div> 
+                        <br>
+                        <h4><center><strong>Seguir:</strong></center></h4>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12">
+                                <h5><center>A tu lado izquierdo se encuentra el  menú  da click en "Solicitud de empleo". Aparecerá un apartado llamado "Idiomas". Selecciona esta opción y estarás listo para comenzar a completar la información requerida</center></h5>
+                                <div class="contenedor4">
+                                    <figure>
+                                        <img src="{{asset('imagenes/muestra/inicio.png')}}" alt="">
+                                    </figure>
+                                    </div>
+                            </div>
+                        </div>        
+                        <br>
+                        <div class="row">
+                            <div class="col-12 texto-izquierda">
+                                <h6 class="dudas">Si presenta una duda sobre la informacion anterior o requiere ayuda llamar al: <b>311-234-24-34 </b>
+                                </h6>
+                            </div>
+                        </div>
+            </form>
+        </div> 
             @break
         @case("alto")
             <h1>Hola {{$usuario->name}} puedes Continuar cuando Gustes</h1>
