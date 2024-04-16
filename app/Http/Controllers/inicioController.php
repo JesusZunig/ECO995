@@ -15,16 +15,17 @@ class InicioController extends Controller
     {
         $id = Auth::user()->id;
         $usuario = User::find($id); //SELECCIONA LOS ASPIRANTES DE STATUS 1
-        $ubicacion = "inicio";
+        //$ubicacion = "inicio";
         $roles = $usuario->getRoleNames();
-        return view('dashboard', compact('usuario', 'ubicacion', 'roles')); // regresar la informacion al escritorio para identificarlo
+        return view('dashboard', compact('usuario', 'roles')); // regresar la informacion al escritorio para identificarlo
     }
     public function index2()
     {
         $id = Auth::user()->id;
         $usuario = User::find($id);
-        $ubicacion = "alto";
-        return view('dashboard', compact('usuario', 'ubicacion'));
+        //$ubicacion = "alto";
+        $roles = $usuario->getRoleNames();
+        return view('dashboard', compact('usuario', 'roles'));
     }
 
     /**
@@ -32,12 +33,13 @@ class InicioController extends Controller
      */
     public function cambiarPermiso($id)
     {
-        $ubicacion = "iniciado";
+        //$ubicacion = "iniciado";
         $user = User::find($id);
         $user->removeRole('SinPrivilegios');
         $user->assignRole('Datos Personales');
         $usuario = User::find($id);
-        return view('dashboard', compact('usuario', 'ubicacion'));
+        $roles = $usuario->getRoleNames();
+        return view('dashboard', compact('usuario', 'roles'));
     }
 
     /**
