@@ -243,204 +243,23 @@
                            </div>
                 --}}
                            <div class="card-body ">
-                                   <h3><center> <b>Ahora, considera estos puntos para el siguiente formulario:</b></center></h3> 
+                                   <h3><center> <b>Ahora, considera estos puntos para el siguiente formulario:</b></center></h3>
+                                   <h5><center>En esta sección, necesitamos la siguiente información: <b>Estado actual de salud, presencia de enfermedades crónicas (en caso afirmativo, especificar cuáles), práctica de deportes actualmente (y si es así, indicar el club o lugar donde lo practica), pasatiempos favoritos y sus metas personales en la vida.</b></center></h5>
+                                  {{--  <p class="texto-rojo-fondo">Si Cuenta con un Certificación es necasaria tenerla   a la mano.</p> --}}
                                    <br>
-                                   <h5><center>En este apartado, se requiere la siguiente información detallada: <b>Folio del INE en la parte posterior, número identificador ciudadano del INE, número de AFORE, CURP, RFC, número de seguro social, indicar si posee cartilla del servicio militar, número de pasaporte si lo tiene, y en caso de contar con licencia de conducir, especificar tipo y fecha de expiración.</b></center></h5> 
-                                   <br>
-                                   <p class="texto-rojo-fondo">Se necesitan los siguientes documentos en formato de imagen PNG, PDF o JPG para completar la solicitud. Asegúrese de que sean claros y legibles.</p>
-                                   <br>
-                                   <div class="row">
-                                       <div class="col-sm-12 col-md-4 col-lg-4">
-                                           <div class="contenedor">
-                                               <figure>
-                                                   <img src="{{asset('imagenes/muestra/MuestraIne.jpg')}}" alt="">
-                                                   <div class="capa">
-                                                   <h3>INE</h3>
-                                                   <p>Documento oficial que su identificación</p>
-                                                   </div>
-                                               </figure>
-                                               </div>
-                                       </div>
-                                       <div class="col-sm-12 col-md-4 col-lg-4">
-                                           <div class="contenedor">
-                                               <figure>
-                                                   <img src="{{asset('imagenes/muestra/CurpMuestra.jpg')}}" alt="">
-           
-                                                   <div class="capa">                                        <h3>INE</h3>
-                                                   <p>Documento oficial que su identificación</p>
-                                                   </div>
-                                               </figure>
-                                               </div>
-                                       </div>
-                                       <div class="col-sm-12 col-md-4 col-lg-4">
-                                           <div class="contenedor">
-                                               <figure>
-                                                   <img src="{{asset('imagenes/muestra/CartillaServicioMilitarMuestra.jpg')}}" alt="">
-                                                   <div class="capa">
-                                                   <h3>INE</h3>
-                                                   <p>Documento oficial que su identificación</p>
-                                                   </div>
-                                               </figure>
-                                               </div>
-                                       </div>
-                                   </div> 
-                                   <div class="row">
-                                       <div class="col-sm-12 col-md-4 col-lg-4">
-                                           <h5><center>INE</center></h5>
-                                       </div>
-                                       <div class="col-sm-12 col-md-4 col-lg-4">
-                                           <H5><center>CURP</center></H5>
-                                       </div>
-                                       <div class="col-sm-12 col-md-4 col-lg-4">
-                                           <h5><center>CARTILLA MILITAR</center></h5>
-                                       </div>
-                                   </div>
-                                   <br> 
                                    <h4><center><strong>Seguir:</strong></center></h4>
                                    <div class="row">
                                        <div class="col-sm-12 col-md-12 col-lg-12">
-                                           <h5><center>A tu lado izquierdo se encuentra el  menú  da click en "Solicitud de empleo". Aparecerá un apartado llamado "Documentación". Selecciona esta opción y estarás listo para comenzar a completar la información requerida</center></h5>
+                                           <h5><center>A tu lado izquierdo se encuentra el  menú  da click en "Solicitud de empleo". Aparecerá un apartado llamado "Estado de Slud y Hábitos Personales ". Selecciona esta opción y estarás listo para comenzar a completar la información requerida</center></h5>
                                            <div class="contenedor4">
                                                <figure>
                                                    <img src="{{asset('imagenes/muestra/inicio.png')}}" alt="">
-                                                   <div class="capa">
-                                                   <h3>INE</h3>
-                                                   <p>Documento oficial que su identificación</p>
-                                                   </div>
                                                </figure>
                                                </div>
                                        </div>
-                                   </div>
+                                   </div>        
                                    <br>
-                                   <h4><center> <b>Formularios</b></center></h4>   
-                                   <div class="row">
-                                       <div class="col-sm-12 col-md-4 col-lg-4">
-                                           <h6><center>Formulario vacío:</center></h6>
-                                           <div class="contenedor2">
-                                               <figure>
-                                                   <img src="{{asset('imagenes/muestra/formulario.png')}}" alt="">
-                                                   <div class="capa">
-                                                   <h3>Formulario Vacío</h3>
-                                                   <p>En esta imagen se muestra un formulario bacio </p>
-                                                   </div>
-                                               </figure>
-                                               </div>
-                                           </div>
-                                     
-                                       <div class="col-sm-12 col-md-4 col-lg-4">
-                                           <h6><center>Formulario Inclompleto:</center></h6>
-                                           <div class="contenedor2">
-                                               <figure>
-                                                   <img src="{{asset('imagenes/muestra/fomulario_incompleto.png')}}" alt="">
-                                                   <div class="capa">
-                                                   <h3>Formulario con poca información</h3>
-                                                   <p>Este Formulario no es aceptado hasta que esté completado.</p>
-                                                   </div>
-                                               </figure>
-                                               </div>
-                                       </div>
-                                       <div class="col-sm-12 col-md-4 col-lg-4">
-                                           <h6><center>Formulario completo:</center></h6>
-                                           <div class="contenedor2">
-                                               <figure>
-                                                   <img src="{{asset('imagenes/muestra/formulario_lleno.png')}}" alt="">
-                                                   <div class="capa">
-                                                   <h3>Formulario bien llenado</h3>
-                                                   <p>
-                                                       Este formulario ha sido completado y llenado correctamente para su envío.</p>
-                                                   </div>
-                                               </figure>
-                                               </div>
-                                       </div>
-                                       
-                                   </div>
-                                   <br>
-                                   <h5><center> <b>Campos</b></center></h5>   
-                                   <div class="row">
-                                       <div class="col-sm-12 col-md-6 col-lg-6">
-                                           <h6><center>Campo Vacío</center></h6>
-                                           <div class="contenedor1">
-                                               <figure>
-                                                   <img src="{{asset('imagenes/muestra/llenada.png')}}" alt="">
-                                                   <div class="capa">
-                                                       <h3>No tiene texto</h3>
-                                                   <p>Se debe escribir en el campo cuando esté en esta condición.</p>
-                                                   </div>
-                                               </figure>
-                                               </div>
-                                       </div>
-                                       <div class="col-sm-12 col-md-6 col-lg-6">
-                                           <h6><center>Campo Completado:</center></h6>
-                                           <div class="contenedor1">
-                                               <figure>
-                                                   <img src="{{asset('imagenes/muestra/bien.png')}}" alt="">
-                                                   <div class="capa1">
-                                                   <h3>Campo con texto</h3>
-                                                   <p>El campo está listo para ser enviado.</p>
-                                                   </div>
-                                               </figure>
-                                               </div>
-                                       </div>
-                                   </div>
-                                   </div> 
-                                   <br>
-                                   <div class="row">
-                                       <div class="col-sm-12 col-md-12 col-lg-12">
-                                           <h5><center><b>Información de llenado:</b></center></h5>
-                                       </div>
-                                       <div class="col-sm-12 col-md-12 col-lg-12">
-                                           <h6><center>Esta información se encuentra en la parte inferior para que la lea detenidamente</center></h6>
-                                           <div class="contenedor4">
-                                               <figure>
-                                                   <img src="{{asset('imagenes/muestra/llenado.png')}}" alt="">
-                                                   <div class="capa">
-                                                   <h3>INE</h3>
-                                                   <p>Documento oficial que su identificación</p>
-                                                   </div>
-                                               </figure>
-                                               </div>
-                                       </div>
-                                   </div>
-                                   <br>
-                                   <div class="row">
-                                       <div class="col-sm-12 col-md-12 col-lg-12">
-                                           <h5><center><b>Como guardar información:</b></center></h5>
-                                       </div>
-                                   </div>  
-                                   <br>
-                                   <div class="row">
-                                       <div class="col-sm-12 col-md-6 col-lg-6">
-                                           <h6><center>Botón para guardar:</center></h6>
-                                           <div class="contenedor1">
-                                               <figure>
-                                                   <img src="{{asset('imagenes/muestra/boton.png')}}" alt="">
-                                                   <div class="capa1">
-                                                   <h3>Informacion Guardada</h3>
-                                                   <p>Si oprime este botón la información se guardara correctamente</p>
-                                                   </div>
-                                               </figure>
-                                               </div>
-                                       </div>
-                                       <div class="col-sm-12 col-md-6 col-lg-6">
-                                           <h6><center>Botón para salir y cancelar:</center></h6>
-                                               <div class="contenedor1">
-                                                   <figure>
-                                                       <img src="{{asset('imagenes/muestra/boton1.png')}}" alt="">
-                                                       <div class="capa">
-                                                       <h3>Informacion No Guardada</h3>
-                                                        <h5>Si presionas el botón "Cancelar y Salir" se sladra y no guardara nada</h5>
-                                                       </div>
-                                                   </figure>
-                                                   </div>
-                                       </div>
-                                      
-                                   </div> 
-                                   <br> 
-                                   <div class="row">
-                                       <div class="col-sm-12 col-md-12 col-lg-12">
-                                           <h5><center><b>Campos Requeridos:</b></center></h5>
-                                       </div>
-                                   </div> 
+                                   <h4><center><b>Campos Requeridos:</b></center></h4> 
                                    <div class="row">
                                        <div class="col-sm-12 col-md-6 col-lg-6">
                                            <h6><center>Campo requerido:</center></h6>
@@ -464,8 +283,8 @@
                                                </figure>
                                                </div>
                                        </div>
-                                   </div> 
-                                   <br>
+                                   </div>  
+                                   
                                    <div class="row">
                                        <div class="col-12 texto-izquierda">
                                            <h6 class="dudas">Si presenta una duda sobre la informacion anterior o requiere ayuda llamar al: <b>311-234-24-34 </b>
@@ -474,7 +293,6 @@
                                    </div>
                        </form>
                    </div> 
-           
             @break
         @case("alto")
             <h1>Hola {{$usuario->name}} puedes Continuar cuando Gustes</h1>
