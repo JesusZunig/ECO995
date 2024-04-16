@@ -243,47 +243,37 @@
                            </div>
                 --}}
                            <div class="card-body ">
-                                   <h3><center> <b>Ahora, considera estos puntos para el siguiente formulario:</b></center></h3>
-                                   <h5><center>En esta sección, necesitamos la siguiente información: <b>Estado actual de salud, presencia de enfermedades crónicas (en caso afirmativo, especificar cuáles), práctica de deportes actualmente (y si es así, indicar el club o lugar donde lo practica), pasatiempos favoritos y sus metas personales en la vida.</b></center></h5>
-                                  {{--  <p class="texto-rojo-fondo">Si Cuenta con un Certificación es necasaria tenerla   a la mano.</p> --}}
+                                   <h3><center> <b>Ahora, considera estos puntos para el siguiente formulario:</b></center></h3> 
                                    <br>
-                                   <h4><center><strong>Seguir:</strong></center></h4>
+                                   <h5><center>En este apartado, se requiere la siguiente información detallada: <b>Estado actual de residencia, Municipio de residencia, Localidad y Colonia de residencia, Calle y número exterior e interior (si aplica), Referencias o descripción de la zona o vivienda, y la obtención de las coordenadas exactas de su domicilio mediante Google Maps, además del código postal correspondiente a su área de residencia.</b></center></h5> 
+                                   <br>
+                                   <p class="texto-rojo-fondo">Es necesario que ya tenga las Coordenadas buscadas.</p>
+                               <br>
+                                   <h5><center> <b>Como Buscar Coordenadas en Google:</b></center></h5>
+                                   <br>
                                    <div class="row">
                                        <div class="col-sm-12 col-md-12 col-lg-12">
-                                           <h5><center>A tu lado izquierdo se encuentra el  menú  da click en "Solicitud de empleo". Aparecerá un apartado llamado "Estado de Slud y Hábitos Personales ". Selecciona esta opción y estarás listo para comenzar a completar la información requerida</center></h5>
+                                           <div class="contenedor5">
+                                               <figure>
+                                                   <img src="{{asset('imagenes/muestra/coordenadas.png')}}" alt="">
+                                               </figure>
+                                               </div>
+                                       </div>
+                                   </div>
+                                   <br>
+                                   <h4><center><strong>Seguir:</strong></center></h4>
+                                   <br>
+                                   <div class="row">
+                                       <div class="col-sm-12 col-md-12 col-lg-12">
+                                           <h5><center>A tu lado izquierdo se encuentra el  menú  da click en "Solicitud de empleo". Aparecerá un apartado llamado "Domicilio". Selecciona esta opción y estarás listo para comenzar a completar la información requerida</center></h5>
                                            <div class="contenedor4">
                                                <figure>
                                                    <img src="{{asset('imagenes/muestra/inicio.png')}}" alt="">
                                                </figure>
                                                </div>
                                        </div>
-                                   </div>        
-                                   <br>
-                                   <h4><center><b>Campos Requeridos:</b></center></h4> 
-                                   <div class="row">
-                                       <div class="col-sm-12 col-md-6 col-lg-6">
-                                           <h6><center>Campo requerido:</center></h6>
-                                           <div class="contenedor1">
-                                               <figure>
-                                                   <img src="{{asset('imagenes/muestra/llenada.png')}}" alt="">
-                                                   <div class="capa1">
-                                                   <p>Si el campo tiene tres puntos rojos en la parte superior, significa que es obligatorio completarlo.</p>
-                                                   </div>
-                                               </figure>
-                                               </div>
-                                       </div>
-                                       <div class="col-sm-12 col-md-6 col-lg-6">
-                                           <h6><center>Campo no requerido:</center></h6>
-                                           <div class="contenedor1">
-                                               <figure>
-                                                   <img src="{{asset('imagenes/muestra/no.png')}}" alt="">
-                                                   <div class="capa">
-                                                   <p>Si el campo no tiene tres puntos rojos en la parte superior, significa que es volunario llenar.</p>
-                                                   </div>
-                                               </figure>
-                                               </div>
-                                       </div>
                                    </div>  
+                                   <br>
                                    
                                    <div class="row">
                                        <div class="col-12 texto-izquierda">
