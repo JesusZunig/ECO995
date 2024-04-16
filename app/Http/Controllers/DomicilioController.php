@@ -26,8 +26,8 @@ class DomicilioController extends Controller
     public function create()
     {
         try {
-            $estados = DB::table('catalogoestados')->select('*')->get();
-            $municipios = DB::table('catalogomunicipios')->select('*')->get();
+            $estados = DB::table('CatalogoEstados')->select('*')->get();
+            $municipios = DB::table('CatalogoMunicipios')->select('*')->get();
             return view('domicilio', compact('estados', 'municipios')); // enviar el formulario del domicilio personal
         } catch (Exception $e) {
             return $e;
@@ -38,8 +38,8 @@ class DomicilioController extends Controller
     {
 
         try {
-            $estados = DB::table('catalogoestados')->select('*')->get();
-            $municipios = DB::table('catalogomunicipios')->select('*')->get();
+            $estados = DB::table('CatalogoEstados')->select('*')->get();
+            $municipios = DB::table('CatalogoMunicipios')->select('*')->get();
             $user = Auth::user()->id;
             $domFiscal = DB::table('domicilios')->select('id')->where('id_usuarios', '=', $user)->where('relacion', '=', 'PERSONAL')->first();
             if ($domFiscal == null) {
@@ -50,8 +50,6 @@ class DomicilioController extends Controller
         } catch (Exception $e) {
             return $e;
         }
-
-
     }
 
     /**
@@ -113,8 +111,6 @@ class DomicilioController extends Controller
         } catch (Exception $e) {
             return $e;
         }
-
-
     }
 
     public function store2(DomicilioRequest $request)
@@ -167,11 +163,9 @@ class DomicilioController extends Controller
             $user->removeRole('Domicilio Fiscal');
             $user->assignRole('Contacto');
             return redirect()->action('App\Http\Controllers\InicioController@index2');
-
         } catch (Exception $e) {
             return $e;
         }
-
     }
 
     /**

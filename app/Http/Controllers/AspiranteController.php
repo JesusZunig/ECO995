@@ -29,7 +29,7 @@ class AspiranteController extends Controller
     public function estado()
     {
         try {
-            $estados = DB::table('catalogoestados')->get();
+            $estados = DB::table('CatalogoEstados')->get();
             $respuesta = "<option value='0'>Seleccione</option>";
             foreach ($estados as $estado) {
                 $respuesta .= "<option value='" . $estado->estado . "'>" . $estado->estado . "</option>";
@@ -43,7 +43,7 @@ class AspiranteController extends Controller
     public function municipio()
     {
         try {
-            $municipios = DB::table('catalogomunicipios')->select('municipio')->get();
+            $municipios = DB::table('CatalogoMunicipios')->select('municipio')->get();
             return response()->json($municipios);
         } catch (Exception $e) {
             return $e;
@@ -54,7 +54,7 @@ class AspiranteController extends Controller
         $municipio = $_POST['municipio'];
 
         try {
-            $localidades = DB::table('catalogolocalidades')
+            $localidades = DB::table('Catalogolocalidades')
                 ->select('localidad')
                 ->where('municipio', $municipio)
                 ->get();

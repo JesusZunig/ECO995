@@ -33,7 +33,7 @@ class FamiliaresController extends Controller
     public function create()
     {
         $numFamiliares = Familiares::where('id_usuarios', '=', Auth::user()->id)->count();
-        $estados = DB::table('catalogoestados')->select('*')->get();
+        $estados = DB::table('CatalogoEstados')->select('*')->get();
         return view('familiares', compact('estados', 'numFamiliares')); // enviar el formulario de los familiares, domicilio y contacto de los mismos. NO del Aspirante
     }
 
@@ -155,7 +155,7 @@ class FamiliaresController extends Controller
             $numFamiliares = Familiares::where('id_usuarios', '=', Auth::user()->id)->count();
 
             if ($numFamiliares < 3) {
-                $estados = DB::table('catalogoestados')->select('*')->get();
+                $estados = DB::table('CatalogoEstados')->select('*')->get();
                 return view('familiares', compact('estados', 'numFamiliares'));
             } else {
                 $user->removeRole('Familiares');
