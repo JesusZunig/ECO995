@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class aspirante extends Model
 {
     use HasFactory;
-    
-    public $timestamps=false;  
+
+    public $timestamps = false;
     protected $fillable = [
         'nombre',
         'apellido_materno',
@@ -27,5 +27,6 @@ class aspirante extends Model
         'estado_civil',
         'estatus',
         'foto',
+        'CapAlmPer',
     ];
 }

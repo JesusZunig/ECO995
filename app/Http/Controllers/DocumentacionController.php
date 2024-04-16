@@ -14,6 +14,8 @@ use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 use App\Models\sspcnayPersonals;
 use App\Models\sspcnayAspirantes;
+use Illuminate\Support\Facades\File;
+
 
 class DocumentacionController extends Controller
 {
@@ -54,17 +56,47 @@ class DocumentacionController extends Controller
     {
         try {
             $dif = Carbon::now()->locale('es')->format('YmdHi');
-            // informacion del Aspirante, para almacenar la foto        
-            $aspirante = Aspirante::where('id_usuarios', '=', Auth::user()->id)->first();
-            $nombre = $aspirante->id_usuarios . "_" . $aspirante->nombre . "_" . $aspirante->apellido_parterno . "_" . $aspirante->apellido_materno . "_" . $request->curp;
+            // obtener el id de CIPE para almacenar nombre de fotos
+
+            if (sspcnayAspirantes::where('id', '=', Auth::user()->user)->exists()) { // obtener el id del aspirante en CIpe
+                $DatosASP = sspcnayAspirantes::where('id', '=', Auth::user()->user)->first();    // Traer el Dato
+            } else {
+                $DatosASP = new sspcnayAspirantes();
+                $DatosASP->id = "0";
+            }
+            //  dd($DatosASP->id);
+            if (sspcnayPersonals::where('ideAspi', '=', $DatosASP->id)->exists()) { // Obtener el id de personal en Cipe                                
+                $Datos = sspcnayPersonals::where('ideAspi', '=', $DatosASP->id)->first();    // Traer el Dato                
+            } else {
+                $Datos = new sspcnayPersonals();
+                $Datos->id = "00";
+                $Datos->NomAsp = "Nombre";
+                $Datos->ApePatAsp = "ApellidoPat";
+                $Datos->ApeMatAsp = "ApellidoMat";
+                $Datos->Curp = "Curp";
+            }
+
+            // nombre de aspirante quitando espacios
+            $cadena =  $Datos->Nom . "_" . $Datos->ApePat . "_" . $Datos->ApeMat;
+            $cadena = trim($cadena); // quitar espacios vacios
+            $nombre = str_replace(" ", "_", $cadena);
+
+            // verificar la carpeta del Aspiranbte
+            $aspirLocal = aspirante::where('id_usuarios', '=', Auth::user()->id)->first();
+            $nombreCarpeta = $aspirLocal->CapAlmPer;
+            if (!File::isDirectory('File/' . $nombreCarpeta)) { // sino existe la carpeta en la ruta 
+                Storage::makeDirectory('File/' . $nombreCarpeta); // crear la carpeta del Aspirante   
+            }
+
             // INE Frontal
             if ($request->img_ine == "") {
                 $ineFrente = "SinINEFrontal.jpg";
             } else {
                 $archivoaguardar = $request->file('img_ine');
                 $extension = $archivoaguardar->getClientOriginalExtension();
-                $ineFrente = "INE_FRE_USER_" . Auth::user()->id . "_ASPI_" . $nombre . "_" . $dif . "." . $extension; //nombre de archivo
-                Storage::putFileAs('DocumentacionAsp', $request->img_ine, "INE_FRE_USER_" . Auth::user()->id . "_ASPI_" . $nombre . "_" . $dif . "." . $extension);
+                $ineFrente = "INE_FRE_USER_" . $Datos->id . "_ASPI_" . $nombre . "_" . $dif . "." . $extension; //nombre de archivo
+                Storage::putFileAs('File/' . $nombreCarpeta . '/DocumentosPersonales', $request->img_ine, $ineFrente);
+                Storage::disk('shared')->putFileAs($nombreCarpeta . '/DocumentosPersonales', $request->img_ine,  $ineFrente);
             }
 
             // INE Reverso
@@ -73,8 +105,9 @@ class DocumentacionController extends Controller
             } else {
                 $archivoaguardar = $request->file('img_ine_rev');
                 $extension = $archivoaguardar->getClientOriginalExtension();
-                $ineReverso = "INE_REV_USER_" . Auth::user()->id . "_ASPI_" . $nombre . "_" . $dif . "." . $extension; //nombre de archivo
-                Storage::putFileAs('DocumentacionAsp', $request->img_ine_rev, "INE_REV_USER_" . Auth::user()->id . "_ASPI_" . $nombre . "_" . $dif . "." . $extension);
+                $ineReverso = "INE_REV_USER_" . $Datos->id . "_ASPI_" . $nombre . "_" . $dif . "." . $extension; //nombre de archivo
+                Storage::putFileAs('File/' . $nombreCarpeta . '/DocumentosPersonales', $request->img_ine_rev,  $ineReverso);
+                Storage::disk('shared')->putFileAs($nombreCarpeta . '/DocumentosPersonales', $request->img_ine_rev,  $ineReverso);
             }
 
             // CURP
@@ -83,8 +116,9 @@ class DocumentacionController extends Controller
             } else {
                 $archivoaguardar = $request->file('img_curp');
                 $extension = $archivoaguardar->getClientOriginalExtension();
-                $curps = "CURP_USER_" . Auth::user()->id . "_ASPI_" . $nombre . "_" . $dif . "." . $extension; //nombre de archivo
-                Storage::putFileAs('DocumentacionAsp', $request->img_curp, "CURP_USER_" . Auth::user()->id . "_ASPI_" . $nombre . "_" . $dif . "." . $extension);
+                $curps = "CURP_USER_" . $Datos->id . "_ASPI_" . $nombre . "_" . $dif . "." . $extension; //nombre de archivo
+                Storage::putFileAs('File/' . $nombreCarpeta . '/DocumentosPersonales', $request->img_curp,  $curps);
+                Storage::disk('shared')->putFileAs($nombreCarpeta . '/DocumentosPersonales', $request->img_curp,  $curps);
             }
 
             // Cartilla servicio Militar
@@ -93,8 +127,9 @@ class DocumentacionController extends Controller
             } else {
                 $archivoaguardar = $request->file('img_cartilla_militar');
                 $extension = $archivoaguardar->getClientOriginalExtension();
-                $csmn = "CSM_USER_" . Auth::user()->id . "_ASPI_" . $nombre . "_" . $dif . "." . $extension; //nombre de archivo
-                Storage::putFileAs('DocumentacionAsp', $request->img_cartilla_militar, "CSM_USER_" . Auth::user()->id . "_ASPI_" . $nombre . "_" . $dif . "." . $extension);
+                $csmn = "CSM_USER_" . $Datos->id . "_ASPI_" . $nombre . "_" . $dif . "." . $extension; //nombre de archivo
+                Storage::putFileAs('File/' . $nombreCarpeta . '/DocumentosPersonales', $request->img_cartilla_militar, $csmn);
+                Storage::disk('shared')->putFileAs($nombreCarpeta . '/DocumentosPersonales', $request->img_cartilla_militar,  $csmn);
             }
 
             $documentacions = new documentacion();
