@@ -235,35 +235,68 @@
             </div> 
             @break
         @case("iniciado")
-        <div class="card">
-            <form >
-                @csrf
-                <div class="card-body ">
-                        <h3><center> <b>Ahora, considera estos puntos para el siguiente formulario:</b></center></h3>
-                        <br>
-                        <h5><center>En este apartado, es crucial detallar las funciones de oficina que domina, así como <b>mencionar las máquinas o aparatos electrónicos que sabe utilizar. También es importante mencionar si tiene conocimiento de algún software específico y cualquier otro trabajo o función en el que tenga experiencia y dominio</b>, ya que esto proporcionará una visión completa de sus habilidades y capacidades. </b></center></h5>
-                        <br>
-                       {{--  <p class="texto-rojo-fondo">Si Cuenta con un Certificación es necasaria tenerla   a la mano.</p> --}}
-                        <h4><center><strong>Seguir:</strong></center></h4>
-                        <div class="row">
-                            <div class="col-sm-12 col-md-12 col-lg-12">
-                                <h5><center>A tu lado izquierdo se encuentra el  menú  da click en "Solicitud de empleo". Aparecerá un apartado llamado "Habilidades". Selecciona esta opción y estarás listo para comenzar a completar la información requerida</center></h5>
-                                <div class="contenedor4">
-                                    <figure>
-                                        <img src="{{asset('imagenes/muestra/inicio.png')}}" alt="">
-                                    </figure>
+            <div class="card">
+                        <form >
+                            @csrf
+                           {{--  <div class="card-header">
+                                <h3><center> Hola  {{$usuario->name}}  a tu izquierda esta el menu inicia en la opcion "DATOS PERSONALES", si es celular presiona "" para mostrar el menu.</center></h3>
+                            </div>
+                 --}}
+                            <div class="card-body ">
+                                    <h3><center> <b>Ahora, considera estos puntos para el último formulario:</b></center></h3>
+                                    <br>
+                                    <h5><center>En este apartado, es necesario detallar la información relacionada con el servicio en las fuerzas armadas, incluyendo la<b> institución a la que perteneció y el grado alcanzado, la antigüedad o años de servicio en ese poder, las armas o servicios que manejó y el motivo de su baja, si es que aplicara </b>. Esto proporcionará un contexto completo sobre su experiencia militar y sus responsabilidades durante su servicio.</center></h5>
+                                    <br>
+                                    <p class="texto-rojo-fondo">Si <b>"No"</b> a pertenecido a Fuerzas Armadas seleccione el botón amarillo.</p>
+                                <h4><center><b>Botón para gaurdar información si no a pertenecido a Fuerzas Armadas:</b></center></h4>   
+                                <p><center>Al hacer clic en este botón, el usuario que no haya pertenecido a fuerzas armadas completará todos los campos requeridos.</center></p>
+                                <div class="row">
+                                    <div class="col-sm-12 col-md-4 col-lg-4">
+                                        <h6><center>Botón para guardar:</center></h6>
+                                        <div class="contenedor1">
+                                            <figure>
+                                                <img src="{{asset('imagenes/muestra/boton.png')}}" alt="">
+                                                <div class="capa1">
+                                                <h3>Informacion Guardada</h3>
+                                                <p>Si oprime este botón sim usted pertenecio a las fuerzas armadas y quiere guardar la información.</p>
+                                                </div>
+                                            </figure>
+                                            </div>
                                     </div>
-                            </div>
-                        </div>        
-                        <br>
-                        <div class="row">
-                            <div class="col-12 texto-izquierda">
-                                <h6 class="dudas">Si presenta una duda sobre la informacion anterior o requiere ayuda llamar al: <b>311-234-24-34 </b>
-                                </h6>
-                            </div>
-                        </div>
-            </form>
-        </div>
+                                    <div class="col-sm-12 col-md-4 col-lg-4">
+                                        <h6><center>Botón que debe seléccionar si no a pertenecido a Fuerzas Armadas:</center></h6>
+                                            <div class="contenedor1">
+                                                <figure>
+                                                    <img src="{{asset('imagenes/muestra/fuerzas.png')}}" alt="">
+                                                    <div class="capa2">
+                                                        <h3>No pertenece a Fuerzas Armadas</h3>
+                                                     <p>Si presionas el botón sabra que no a pertenecido a fuerzas armadas.</p>
+                                                    </div>
+                                                </figure>
+                                                </div>
+                                    </div>
+                                    <div class="col-sm-12 col-md-4 col-lg-4">
+                                        <h6><center>Botón para salir y cancelar:</center></h6>
+                                            <div class="contenedor1">
+                                                <figure>
+                                                    <img src="{{asset('imagenes/muestra/boton1.png')}}" alt="">
+                                                    <div class="capa">
+                                                    <h3>Informacion No Guardada</h3>
+                                                     <p>Si presionas el botón "Cancelar y Salir" se sladra y no guardara nada</p>
+                                                    </div>
+                                                </figure>
+                                                </div>
+                                    </div>
+                                </div>              
+                                    
+                                    <div class="row">
+                                        <div class="col-12 texto-izquierda">
+                                            <h6 class="dudas">Si presenta una duda sobre la informacion anterior o requiere ayuda llamar al: <b>311-234-24-34 </b>
+                                            </h6>
+                                        </div>
+                                    </div>
+                        </form>
+                    </div> 
             @break
         @case("alto")
             <h1>Hola {{$usuario->name}} puedes Continuar cuando Gustes</h1>
