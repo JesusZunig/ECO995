@@ -235,41 +235,76 @@
             </div> 
             @break
         @case("iniciado")
+        <<<<<<Familiares >>>
+
             <div class="card">
-                       <form >
-                           @csrf
-                          {{--  <div class="card-header">
-                               <h3><center> Hola  {{$usuario->name}}  a tu izquierda esta el menu inicia en la opcion "DATOS PERSONALES", si es celular presiona "" para mostrar el menu.</center></h3>
-                           </div>
-                --}}
-                           <div class="card-body ">
-                                   <h3><center> <b>Ahora, considera estos puntos para el siguiente formulario:</b></center></h3> 
-                                   <br>
-                                   <h5><center>En este apartado, es necesario proporcionar la siguiente información detallada: <b>Proporciona tu número de teléfono celular personal, teléfono de casa, número alterno, correo electrónico, enlace a tu perfil de Facebook, y perfiles en Twitter e Instagram.</b></center></h5> 
-                                   <br>
-                                   <p class="texto-rojo-fondo">Es Necesario tener su número teléfonico Actual</p>
-                               <br>
-                                   <h4><center><strong>Seguir:</strong></center></h4>
-                                   <br>
-                                   <div class="row">
-                                       <div class="col-sm-12 col-md-12 col-lg-12">
-                                           <h5><center>A tu lado izquierdo se encuentra el  menú  da click en "Solicitud de empleo". Aparecerá un apartado llamado "Contacto". Selecciona esta opción y estarás listo para comenzar a completar la información requerida</center></h5>
-                                           <div class="contenedor4">
-                                               <figure>
-                                                   <img src="{{asset('imagenes/muestra/inicio.png')}}" alt="">
-                                               </figure>
-                                               </div>
-                                       </div>
-                                   </div>  
-                                   
-                                   <div class="row">
-                                       <div class="col-12 texto-izquierda">
-                                           <h6 class="dudas">Si presenta una duda sobre la informacion anterior o requiere ayuda llamar al: <b>311-234-24-34 </b>
-                                           </h6>
-                                       </div>
-                                   </div>
-                       </form>
-                   </div> 
+                        <form >
+                            @csrf
+                           {{--  <div class="card-header">
+                                <h3><center> Hola  {{$usuario->name}}  a tu izquierda esta el menu inicia en la opcion "DATOS PERSONALES", si es celular presiona "" para mostrar el menu.</center></h3>
+                            </div>
+                 --}}
+                            <div class="card-body ">
+                                    <h3><center> <b>Ahora, considera estos puntos para el siguiente formulario:</b></center></h3>
+                                    <p class="texto-rojo-fondo">Es Necasario la información de 3 diferentes Familiares.</p>
+                                    <br>
+                                    <h4><b>Datos Familiares:</b></h4> 
+                                    <br>
+                                    <h5><center>En este apartado, es necesario proporcionar la siguiente información sobre el Parentesco con tu familiar: <b>Parentesco, si la persona depende de usted economicamente, si esta vivo o finado(muerto), sexo, nombres del familiar, apellido paterno, apellido materno, fecha de nacimineto del familiar, ocupacion y si tiene antecedenste penales </b></center></h5> 
+                                    <br>
+                                    <h4><b>Domicilio Familiar:</b></h4>
+                                    <h5><center>En este apartado, es necesario proporcionar el domicilio acual sobre el Parentesco con tu familiar: <b>Estado actual de residencia , Municipio de residencia, Localidad y Colonia de residencia, Calle y número exterior e interior (si aplica), Referencias o descripción de la zona o vivienda, y la obtención de las coordenadas exactas de su domicilio mediante Google Maps, además del código postal correspondiente a su área de residencia.</b></center></h5> 
+                                    <br>
+                                    <h4><b>Contacto Familiar:</b></h4>
+                                    <h5><center>En este apartado, es necesario proporcionar la siguiente información de contato del familiar: <b> número de teléfono celular del familiar, número de teléfono de su casa, número de teléfono alterno, correo electrónico del familiar, enlace al perfil personal de Facebook, perfil personal de Twitter e Instagram.  </b></center></h5>
+                                <br>
+                                <br>
+                                    <h4><center><strong>Seguir:</strong></center></h4>
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                            <h5><center>A tu lado izquierdo se encuentra el  menú  da click en "Solicitud de empleo". Aparecerá un apartado llamado "Familiares". Selecciona esta opción y estarás listo para comenzar a completar la información requerida</center></h5>
+                                            <div class="contenedor4">
+                                                <figure>
+                                                    <img src="{{asset('imagenes/muestra/inicio.png')}}" alt="">
+                                                </figure>
+                                                </div>
+                                        </div>
+                                    </div>        
+                                    <br>
+                                    <h4><center><b>Campos Requeridos:</b></center></h4> 
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-6 col-lg-6">
+                                            <h6><center>Campo requerido:</center></h6>
+                                            <div class="contenedor1">
+                                                <figure>
+                                                    <img src="{{asset('imagenes/muestra/llenada.png')}}" alt="">
+                                                    <div class="capa1">
+                                                    <p>Si el campo tiene tres puntos rojos en la parte superior, significa que es obligatorio completarlo.</p>
+                                                    </div>
+                                                </figure>
+                                                </div>
+                                        </div>
+                                        <div class="col-sm-12 col-md-6 col-lg-6">
+                                            <h6><center>Campo no requerido:</center></h6>
+                                            <div class="contenedor1">
+                                                <figure>
+                                                    <img src="{{asset('imagenes/muestra/no.png')}}" alt="">
+                                                    <div class="capa">
+                                                    <p>Si el campo no tiene tres puntos rojos en la parte superior, significa que es volunario llenar.</p>
+                                                    </div>
+                                                </figure>
+                                                </div>
+                                        </div>
+                                    </div>  
+                                    
+                                    <div class="row">
+                                        <div class="col-12 texto-izquierda">
+                                            <h6 class="dudas">Si presenta una duda sobre la informacion anterior o requiere ayuda llamar al: <b>311-234-24-34 </b>
+                                            </h6>
+                                        </div>
+                                    </div>
+                        </form>
+                    </div> 
             @break
         @case("alto")
             <h1>Hola {{$usuario->name}} puedes Continuar cuando Gustes</h1>
