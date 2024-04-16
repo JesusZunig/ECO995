@@ -238,61 +238,16 @@
         <div class="card">
             <form >
                 @csrf
-               {{--  <div class="card-header">
-                    <h3><center> Hola  {{$usuario->name}}  a tu izquierda esta el menu inicia en la opcion "DATOS PERSONALES", si es celular presiona "" para mostrar el menu.</center></h3>
-                </div>
-     --}}
                 <div class="card-body ">
                         <h3><center> <b>Ahora, considera estos puntos para el siguiente formulario:</b></center></h3>
                         <br>
-                        <h5><center>En este apartado, es necesario proporcionar la siguiente información detallada: <b> Usted habla otro idioma,  si la respuesta es si cual, nivel que lo domina al hablar , escribir y leer, si tiene una Certificación y cual es , el año de acreditación de la certificación y el año en que vence.  </b></center></h5>
+                        <h5><center>En este apartado, es crucial detallar las funciones de oficina que domina, así como <b>mencionar las máquinas o aparatos electrónicos que sabe utilizar. También es importante mencionar si tiene conocimiento de algún software específico y cualquier otro trabajo o función en el que tenga experiencia y dominio</b>, ya que esto proporcionará una visión completa de sus habilidades y capacidades. </b></center></h5>
                         <br>
-                        <p class="texto-rojo-fondo">Si Cuenta con un Certificación es necasaria tenerla   a la mano.</p>
-                    <h4><center><b>Botón para agregar más de un idioma:</b></center></h4>   
-                    <p>Al seleccionar este botón el usuario podra agregar otro idioma que domine.</p>
-                    <div class="row">
-                        <div class="col-sm-12 col-md-4 col-lg-4">
-                            <h6><center>Botón para guardar:</center></h6>
-                            <div class="contenedor1">
-                                <figure>
-                                    <img src="{{asset('imagenes/muestra/boton.png')}}" alt="">
-                                    <div class="capa1">
-                                    <h3>Informacion Guardada</h3>
-                                    <p>Si oprime este botón la información se guardara correctamente</p>
-                                    </div>
-                                </figure>
-                                </div>
-                        </div>
-                        <div class="col-sm-12 col-md-4 col-lg-4">
-                            <h6><center>Botón para Agregar otro Idioma:</center></h6>
-                                <div class="contenedor1">
-                                    <figure>
-                                        <img src="{{asset('imagenes/muestra/boton2.png')}}" alt="">
-                                        <div class="capa2">
-                                        <h3>Agregar Otro Idioma</h3>
-                                         <h5>Con este botón, puedes agregar el registro de más idiomas si hablas más de uno.</h5>
-                                        </div>
-                                    </figure>
-                                    </div>
-                        </div>
-                        <div class="col-sm-12 col-md-4 col-lg-4">
-                            <h6><center>Botón para salir y cancelar:</center></h6>
-                                <div class="contenedor1">
-                                    <figure>
-                                        <img src="{{asset('imagenes/muestra/boton1.png')}}" alt="">
-                                        <div class="capa">
-                                        <h3>Informacion No Guardada</h3>
-                                         <h5>Si presionas el botón "Cancelar y Salir" se sladra y no guardara nada</h5>
-                                        </div>
-                                    </figure>
-                                    </div>
-                        </div>
-                    </div> 
-                        <br>
+                       {{--  <p class="texto-rojo-fondo">Si Cuenta con un Certificación es necasaria tenerla   a la mano.</p> --}}
                         <h4><center><strong>Seguir:</strong></center></h4>
                         <div class="row">
                             <div class="col-sm-12 col-md-12 col-lg-12">
-                                <h5><center>A tu lado izquierdo se encuentra el  menú  da click en "Solicitud de empleo". Aparecerá un apartado llamado "Idiomas". Selecciona esta opción y estarás listo para comenzar a completar la información requerida</center></h5>
+                                <h5><center>A tu lado izquierdo se encuentra el  menú  da click en "Solicitud de empleo". Aparecerá un apartado llamado "Habilidades". Selecciona esta opción y estarás listo para comenzar a completar la información requerida</center></h5>
                                 <div class="contenedor4">
                                     <figure>
                                         <img src="{{asset('imagenes/muestra/inicio.png')}}" alt="">
@@ -308,7 +263,7 @@
                             </div>
                         </div>
             </form>
-        </div> 
+        </div>
             @break
         @case("alto")
             <h1>Hola {{$usuario->name}} puedes Continuar cuando Gustes</h1>
