@@ -245,34 +245,15 @@
                            <div class="card-body ">
                                    <h3><center> <b>Ahora, considera estos puntos para el siguiente formulario:</b></center></h3> 
                                    <br>
-                                   <h5><center>En este apartado, se requiere la siguiente información detallada: <b>Estado actual de residencia, Municipio de residencia, Localidad y Colonia de residencia, Calle y número exterior e interior (si aplica), Referencias o descripción de la zona o vivienda, y la obtención de las coordenadas exactas de su domicilio mediante Google Maps, además del código postal correspondiente a su área de residencia.</b></center></h5> 
+                                   <h5><center>En este apartado, es necesario proporcionar la siguiente información detallada: <b>Proporciona tu número de teléfono celular personal, teléfono de casa, número alterno, correo electrónico, enlace a tu perfil de Facebook, y perfiles en Twitter e Instagram.</b></center></h5> 
                                    <br>
-                                   <p class="texto-rojo-fondo">Es esencial que tu dirección fiscal coincida con la que proporcionaste al registrarte en el SAT.</p>
-                               <br>
-                               <h5><center> <b>Domicilio Fiscal :</b></center></h5>
-                               <br>
-                               <div class="row">
-                                   <div class="col-sm-12 col-md-12 col-lg-12">
-                                       <h5><center>Aquí se pone el lugar donde se está establecido como persona física o jurídica y desde el cual se tiene que hacer frente a las obligaciones fiscales con Hacienda.</center></h5>
-                                       <div class="contenedor5">
-                                           <figure>
-                                               <img src="{{asset('imagenes/muestra/domicilio_fiscal.png')}}" alt="">
-                                           </figure>
-                                           </div>
-                                   </div>
-                               </div>
-                               <br>
-                               <h4><center><strong>Seleccionar botón "Domicilio Fiscal si es el mismo que el domicilio personal":</strong></center></h4>
-                               <h5><center>Al seleccionar este botón, se traerá automáticamente la información del domicilio que proporcionaste anteriormente en la sección "Domicilio". Sin embargo, esto depende de si tu domicilio fiscal coincide con la dirección que ingresaste en la sección de domicilio. De no ser así, es necesario que ingreses el domicilio con el que te registraste en el SAT.</center></h5>
-                               <div class="imagen">
-                                <img src="{{asset('imagenes/muestra/boton_fiscal.png')}}" alt="">
-                               </div>
+                                   <p class="texto-rojo-fondo">Es Necesario tener su número teléfonico Actual</p>
                                <br>
                                    <h4><center><strong>Seguir:</strong></center></h4>
                                    <br>
                                    <div class="row">
                                        <div class="col-sm-12 col-md-12 col-lg-12">
-                                           <h5><center>A tu lado izquierdo se encuentra el  menú  da click en "Solicitud de empleo". Aparecerá un apartado llamado "Domicilio Fiscal". Selecciona esta opción y estarás listo para comenzar a completar la información requerida</center></h5>
+                                           <h5><center>A tu lado izquierdo se encuentra el  menú  da click en "Solicitud de empleo". Aparecerá un apartado llamado "Contacto". Selecciona esta opción y estarás listo para comenzar a completar la información requerida</center></h5>
                                            <div class="contenedor4">
                                                <figure>
                                                    <img src="{{asset('imagenes/muestra/inicio.png')}}" alt="">
@@ -280,19 +261,6 @@
                                                </div>
                                        </div>
                                    </div>  
-                                   <br>
-                                   <h5><center> <b>Como Buscar Coordenadas en Google:</b></center></h5>
-                                   <br>
-                                   <div class="row">
-                                       <div class="col-sm-12 col-md-12 col-lg-12">
-                                           <div class="contenedor5">
-                                               <figure>
-                                                   <img src="{{asset('imagenes/muestra/coordenadas.png')}}" alt="">
-                                               </figure>
-                                               </div>
-                                       </div>
-                                   </div>
-                                   <br>
                                    
                                    <div class="row">
                                        <div class="col-12 texto-izquierda">
