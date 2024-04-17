@@ -11,5 +11,44 @@ class sspcnayPersonals extends Connection2
 
     protected $table = 'personals';
 
-    protected $fillable = ['Nom', 'ApePat', 'ApeMat', 'FecNacPol', 'Nacionalidad', 'EntNac', 'MunNac', 'LocNac', 'Peso', 'Estatura', 'Sexo', 'TipSan', 'ViveCon', 'EstCiv', 'GrpInd', 'FolINE', 'CURP', 'AFORE', 'RFC', 'Homoclave', 'NSS', 'CSMNum', 'Pasaporte', 'ClaseLinMan', 'NoLinMan', 'Vigencia', 'DocExt', 'EstSalud', 'EC', 'PracDep', 'ClubSD', 'Pasatiempo', 'MetaVida', 'foto', 'statusPer', 'ideAspi'];
+    protected $fillable = [
+        'Nom',
+        'ApePat',
+        'ApeMat',
+        'FecNacPol',
+        'Nacionalidad',
+        'EntNac',
+        'MunNac',
+        'LocNac',
+        'Peso',
+        'Estatura',
+        'Sexo',
+        'TipSan',
+        'ViveCon',
+        'EstCiv',
+        'GrpInd',
+        'FolINE',
+        'Idciu_ine',
+        'CURP',
+        'AFORE',
+        'RFC',
+        'Homoclave',
+        'NSS',
+        'CSMNum',
+        'Pasaporte',
+        'ExiLic',
+        'ClaseLinMan',
+        'NoLinMan',
+        'Vigencia',
+        'DocExt',
+        'EstSalud',
+        'EC',
+        'PracDep',
+        'ClubSD',
+        'Pasatiempo',
+        'MetaVida',
+        'foto',
+        'statusPer',
+        'ideAspi'
+    ];
 }

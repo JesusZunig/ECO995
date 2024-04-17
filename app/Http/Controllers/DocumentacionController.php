@@ -14,6 +14,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 use App\Models\sspcnayPersonals;
 use App\Models\sspcnayAspirantes;
+use App\Models\sspcnayDocumentacion;
 use Illuminate\Support\Facades\File;
 
 
@@ -84,6 +85,7 @@ class DocumentacionController extends Controller
             // verificar la carpeta del Aspiranbte
             $aspirLocal = aspirante::where('id_usuarios', '=', Auth::user()->id)->first();
             $nombreCarpeta = $aspirLocal->CapAlmPer;
+            $ruta = 'File/' . $nombreCarpeta . '/DocumentosPersonales';
             if (!File::isDirectory('File/' . $nombreCarpeta)) { // sino existe la carpeta en la ruta 
                 Storage::makeDirectory('File/' . $nombreCarpeta); // crear la carpeta del Aspirante   
             }
@@ -162,9 +164,10 @@ class DocumentacionController extends Controller
 
             $ide = sspcnayPersonals::where('ideAspi', '=', $ideUser)->first();
 
-
+            // actualizar  registro
             $ide->update([
                 'FolINE' => $request->folio_ine,
+                'Idciu_ine' => $request->Idciu_ine,
                 'CURP' => $request->curp,
                 'AFORE' => $request->afore,
                 'RFC' => $request->rfc_sin_homoclave,
@@ -172,12 +175,17 @@ class DocumentacionController extends Controller
                 'NSS' => $request->seguro_social,
                 'CSMNum' => $request->cartilla_militar,
                 'Pasaporte' => $request->no_pasaporte,
+                'ExiLic' => $request->tiene_licencia,
                 'ClaseLinMan' => $request->tipo_licencia,
                 'NoLinMan' => 'NULO',
                 'Vigencia' => $request->FecVenLic,
                 'DocExt' => $request->extranjero_documento,
             ]);
-
+            // almacenar los documentos  en la tabla de documentos de cipe
+            almacenaDocumentos($Datos->id, "INE_FRONTAL", $ineFrente, 'DocumentosPersonales', $ruta);
+            almacenaDocumentos($Datos->id, "INE_POSTERIOR", $ineReverso, 'DocumentosPersonales', $ruta);
+            almacenaDocumentos($Datos->id, "CURP", $curps, 'DocumentosPersonales', $ruta);
+            almacenaDocumentos($Datos->id, "Cartilla Militar", $csmn, 'DocumentosPersonales', $ruta);
             // cambiar rol al usuario para avanzar al siguiente menu
             $id = Auth::user()->id;
             $user = User::find($id);
@@ -188,6 +196,7 @@ class DocumentacionController extends Controller
             return $e;
         }
     }
+
 
     /**
      * Display the specified resource.
@@ -217,4 +226,16 @@ class DocumentacionController extends Controller
     {
         //
     }
+}
+function almacenaDocumentos($id, $tipo, $nombre, $carpeta, $ruta)
+{
+    $sspcDocumentos = new sspcnayDocumentacion();
+    $sspcDocumentos->id_personal = $id;
+    $sspcDocumentos->TipDoc = $tipo;
+    $sspcDocumentos->fotoDoc =  $nombre;
+    $sspcDocumentos->CarAlmPer = $carpeta;
+    $sspcDocumentos->Ruta = $ruta;
+    $sspcDocumentos->status = 1;
+    $sspcDocumentos->aux = "";
+    $sspcDocumentos->save();
 }

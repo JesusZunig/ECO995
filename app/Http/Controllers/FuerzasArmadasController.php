@@ -99,12 +99,6 @@ class FuerzasArmadasController extends Controller
             $user = User::find($id);
             $user->removeRole('Fuerzas Armadas');
             $user->assignRole('FIN');
-            return redirect()->action('App\Http\Controllers\InicioController@index2');
-
-            $id = Auth::user()->id;
-            $user = User::find($id);
-            $user->removeRole('Fuerzas Armadas');
-            $user->assignRole('FIN');
             $roles = $user->getRoleNames();
             if ($roles != 'NoExisteRol') {
                 $user->status = 0;
