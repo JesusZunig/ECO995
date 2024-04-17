@@ -335,26 +335,7 @@
     </form>
 
     <br>
-<div class="card">
-    <div class="card-header">
-        <h3>Informacion de Llenado <span class="red">***</span></h3>
-    </div>
-    <div class="card-body">
-        <ul class="list-group">            
-            <li class="list-group-item list-group-item-danger">FOLIO INE (CIC): Se localiza en la Parte posterior de la INE son 9 digitos despues de: IDMEX"123456789"X<<</li>
-            <li class="list-group-item list-group-item-danger">INE IDENTIFICADOR CIUDADANO: Sel localiza en la parte posterior de la INE, son los ultimos  digitos en la fila de IDMEX... despues de "<<"</li>
-            <li class="list-group-item list-group-item-info">AFORE: si cuenta con el identificador de su afere agregarlo, sino DEJAR EN BLANCO </li>
-            <li class="list-group-item list-group-item-info">RFC (SIN HOMOCLAVE): solo el RFC EXCLUIR la homoclave EJEMPLO ABCD112233 </li>
-            <li class="list-group-item list-group-item-info">HOMOCLAVE DEL RFC: SON LOS ULTIMOS 3 DIGITOS DEL RFC DESPUES DE ABCD1122"33" el dia de nacimiento</li>
-            <li class="list-group-item list-group-item-info">NUMERO DE SEGURIDAD SOCIAL:sino cuenta con el  "DEJAR  EN BLANCO"</li>                        
-            <li class="list-group-item list-group-item-danger">CARTILLA DEL SERVICIO MILITAR: En caso de ser mujer agregar "NO APLICA"</li>            
-          </ul>
-       
-    </div>
-    <div class="card-footer">                                    
-                                       
-    </div>  
-</div>
+
     <div class="card">
         <div class="card-header">
             <h3>Informacion de Llenado <span class="red">***</span></h3>
