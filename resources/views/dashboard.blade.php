@@ -416,7 +416,9 @@
                                             <img src="{{asset('imagenes/muestra/boton1.png')}}" alt="">
                                             <div class="capa">
                                             <h3>Informacion No Guardada</h3>
+
                                              <h5>Si presionas el botón "Cancelar y Salir" se saldra y no guardara nada</h5>
+
                                             </div>
                                         </figure>
                                         </div>
