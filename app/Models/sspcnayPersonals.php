@@ -49,6 +49,7 @@ class sspcnayPersonals extends Connection2
         'MetaVida',
         'foto',
         'statusPer',
+        'CapAlmPer',
         'ideAspi'
     ];
 }

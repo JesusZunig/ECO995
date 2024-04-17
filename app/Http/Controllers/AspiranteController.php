@@ -180,6 +180,9 @@ class AspiranteController extends Controller
             $aspirante->update([
                 'CapAlmPer' => $nombreCarpeta
             ]);
+            $RegistroPersonal->update([
+                'CapAlmPer' => $nombreCarpeta
+            ]);
             if ($request->img_usuario == "") {
                 $file = "SinUser.png";
             } else {
