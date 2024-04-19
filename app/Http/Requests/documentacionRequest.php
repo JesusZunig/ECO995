@@ -23,7 +23,8 @@ class documentacionRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+
+        $reglas = [
             'folio_ine' => 'required|max:10',
             'Idciu_ine' => 'required|max:13',
             'afore' => 'max:11',
@@ -31,15 +32,28 @@ class documentacionRequest extends FormRequest
             'rfc_sin_homoclave' => 'required|max:10',
             'homoclave_rfc' => 'max:3',
             'seguro_social' => 'max:20',
-            'cartilla_militar' => 'required|max:10',
             'no_pasaporte' => 'max:15',
             'tiene_licencia' => ['required', new ValidarSelect],
-            'tipo_licencia' => new ValidarSelect,
             'img_ine' => ['required', File::types(['jpeg', 'png', 'jpg'])],
             'img_ine_rev' => 'required|image|mimes:jpeg,png,jpg',
             'img_curp' => 'required|image|mimes:jpeg,png,jpg',
-            'img_cartilla_militar' => 'required|image|mimes:jpeg,png,jpg',
         ];
+        $tiene = $this->input('sexo'); // si hombre
+        if ($tiene == "Masculino") {
+            $reglas['cartilla_militar'] = 'required|max:10';
+            $reglas['img_cartilla_militar'] = 'required|image|mimes:jpeg,png,jpg';
+        } else {
+            $this->merge(['cartilla_militar' => '', 'img_cartilla_militar' => '']);
+        }
+
+        $licencia = $this->input('tiene_licencia'); // si tiene licencia
+        if ($licencia == "Si") {
+            $reglas['tipo_licencia'] = new ValidarSelect;
+            $reglas['FecVenLic'] = 'required';
+        } else {
+            $this->merge(['tipo_licencia' => '', 'FecVenLic' => NULL]);
+        }
+        return  $reglas;
     }
     public function messages()
     {
@@ -68,6 +82,7 @@ class documentacionRequest extends FormRequest
             'no_pasaporte.max' => 'El Numero de Pasaporte no puede ser mayor a 20 caracteres',
 
             'tiene_licencia.required' => 'Se requiere saber si cuenta con licencia de Manejo',
+            'FecVenLic.required' => 'Se requiere saber la fecha de vencimiento de la licencia',
 
             'img_ine.required' => 'Se requiere la imagen de su INE en archivo jpeg, png o jpg',
             'img_ine_rev.required' => 'Se requiere la imagen del Reverso de su INE en archivo jpeg, png o jpg',

@@ -15,7 +15,7 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col-sm-12 col-md-3 col-lg-3">
-                        <label for="parentesco" class="form-label">Parentesco<span class="red">***</span></label><br>
+                        <label for="parentesco" class="form-label">Relacion<span class="red">***</span></label><br>
                         <select name="parentesco" id="parentesco"
                             class="form-select @error('parentesco') is-invalid @enderror">
                             <option value="0">SELECCIONE</option>

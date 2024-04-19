@@ -4,14 +4,17 @@ $(document).ready(function () {
         {
             _token: $("meta[name=csrf-token]").attr("content"),
         },
-        function (res) {
-            console.log(res);
+        function (res) {            
             let estado = JSON.parse(res);
             $("#estado_de_nacimiento").html(estado);
+            $('#estado_de_nacimiento').select2({
+                theme: 'bootstrap-5'
+            });
         }
     );
+   
     $("#estado_de_nacimiento").change(function () {
-        valor = $("#estado_de_nacimiento").val();
+        valor = $("#estado_de_nacimiento").val();        
         entidadNac(valor);
     });
 });
@@ -33,14 +36,17 @@ function entidadNac(valor) {
             crear += "</select>";
             $("#MuNa").html("");
             $("#MuNa").append(crear);
-            /* valor = $("#M").val();
-            $("#MunNac option[value=" + valor + "]").attr("selected", true); */
+            $('#MunNac').select2({
+                theme: 'bootstrap-5'
+            });
             $("#MunNac").on("change", function () {
                 var opcion = $(this).val();
                 Municipio(opcion);
             });
         });
     } else {
+        $('#MunNac').select2('destroy');
+        $('#LocNac').select2('destroy');
         $("#MuNa").show();
         $("#MuNa").html("");
         var crear =
@@ -70,11 +76,14 @@ function Municipio(valor) {
         dataType: "JSON",
     }).done(function (res) {
         var options =
-            '<label for="LocNac" class="form-label">Localidad de Nacimiento:<span class="red"></span></label><select name="LocNac" id="LocNac" class="form-select GrisMun"><option value="0">Seleccione</option>';
+            '<label for="LocNac" class="form-label">Localidad de Nacimiento:<span class="red"></span></label><select name="LocNac" id="LocNac" class="form-select"><option value="0">Seleccione</option>';
         for (var i = 0; i < res.length; i++) {
             options += `<option value="${res[i].localidad}">${res[i].localidad}</option>`;
         }
         $("#localidad_de_nacimientos").html(options);
+        $('#LocNac').select2({
+            theme: 'bootstrap-5'
+        });
     });
 }
 function colonia(valor) {
@@ -89,10 +98,13 @@ function colonia(valor) {
         dataType: "JSON",
     }).done(function (res) {
         var option =
-            '<label for="col" class="form-label">Colonia:<span class="red"></span></label><select name="col" id="col" class="form-select GrisMun"><option value="0">Seleccione</option>';
+            '<label for="col" class="form-label">Colonia:<span class="red"></span></label><select name="col" id="col" class="form-select"><option value="0">Seleccione</option>';
         for (var i = 0; i < res.length; i++) {
             option += `<option value="${res[i].colonia}">${res[i].colonia}</option>`;
         }
         $("#colonia").html(option);
+        $('#col').select2({
+            theme: 'bootstrap-5'
+        });
     });
 }

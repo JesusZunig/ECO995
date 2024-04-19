@@ -23,7 +23,7 @@
                             <option value="MADRE" @selected(old('parentesco') == 'MADRE')>MADRE</option>
                             <option value="ESPOSO(A)" @selected(old('parentesco') == 'ESPOSO(A)')>ESPOSO(A)</option>
                             <option value="HERMANO(A)" @selected(old('parentesco') == 'HERMANO(A)')>HERMANO(A)</option>
-                            <option value="HIJO(A)<" @selected(old('parentesco') == 'HIJO(A)<')>HIJO(A)</option>
+                            <option value="HIJO(A)" @selected(old('parentesco') == 'HIJO(A)')>HIJO(A)</option>
                             <option value="TIO(A)" @selected(old('parentesco') == 'TIO(A)')>TIO(A)</option>
                             <option value="ABUELO(A)" @selected(old('parentesco') == 'ABUELO(A)')>ABUELO(A)</option>
                             <option value="SOBRINO(A)" @selected(old('parentesco') == 'SOBRINO(A)')>SOBRINO(A)</option>
@@ -385,5 +385,6 @@
 @endsection
 @section('scriptPropios')
     <script src="{{ asset('js/domicilio.js') }}"></script>
+    <script src="{{ asset('js/scripts_Generales/select2.js') }}"></script>
     <script src="{{ asset('js/scripts_Generales/texto.js') }}"></script>
 @endsection

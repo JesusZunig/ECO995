@@ -3,6 +3,7 @@
 @section('head')
     <!-- CSS solo para este archivo -->
     <link rel="stylesheet" href="{{ asset('css/obliga.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/select2.css') }}">
 @endsection
 
 @section('contenedor')
@@ -209,5 +210,6 @@
 
 @section('scriptPropios')
     <script src="{{ asset('js/domicilio.js') }}"></script>
+    <script src="{{ asset('js/scripts_Generales/select2.js') }}"></script>
     <script src="{{ asset('js/texto.js') }}"></script>
 @endsection

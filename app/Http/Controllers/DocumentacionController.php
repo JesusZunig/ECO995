@@ -41,7 +41,7 @@ class DocumentacionController extends Controller
                 $Datos->ApePatAsp = "";
                 $Datos->ApeMatAsp = "";
                 $Datos->FecNac = "";
-                $Datos->SexAsp = "0";
+                $Datos->SexAsp = "Femenino";
                 $Datos->Curp = "";
             }
             return view('documentacion', compact('Datos')); // enviar el formulario de Documentacion

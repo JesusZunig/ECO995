@@ -1,27 +1,29 @@
-$(document).ready(function () {
-    
+$(document).ready(function () {    
     SelectOrInput();
 });
 
 function SelectOrInput() {
-  
     $("#estado").on("change", function () {
         var estado = $("#estado").val();        
         if (estado == "NAYARIT") {            
             var SelectMunicipio =
-                '<select id="municipio" name="municipio" class="form-select">' +
+                '<select id="municipio" name="municipio" class="form-select nuevoSelect2">' +
                 "</select>";
             $("#municipio").replaceWith(SelectMunicipio); //REEMPLAZA EL INPUT POR UN SELECT
 
             var SelectLocalidad =
-                '<select id="local" name="local" class="form-select">' +
+                '<select id="local" name="local" class="form-select nuevoSelect2">' +
                 "</select>";
             $("#local").replaceWith(SelectLocalidad); //REEMPLAZA EL INPUT POR UN SELECT
 
             var SelectColonia =
-                '<select id="colonia" name="colonia" class="form-select">' +
+                '<select id="colonia" name="colonia" class="form-select nuevoSelect2">' +
                 "</select>";
             $("#colonia").replaceWith(SelectColonia); //REEMPLAZA EL INPUT POR UN SELECT
+            // select2
+            $('.nuevoSelect2').select2({
+                theme: 'bootstrap-5'
+            });
             // traer los municipios de nayarit
             $.ajax({
                 method: "POST",
@@ -41,9 +43,8 @@ function SelectOrInput() {
             });
 
             //SINO ES NAYARIT HAZ ESTO
-        } else {
-            console.log("Estado diferente: "+estado);
-            //$('.nuevoSelect2').select2('destroy');
+        } else {            
+            $('.nuevoSelect2').select2('destroy');
 
             var inputMunicipio = `<input class="form-control" type="text" id="municipio" name="municipio" placeholder="Municipio" onchange="acento(this,'municipio')" oninput="mayusculas(this);">`;
             $("#municipio").replaceWith(inputMunicipio); //REEMPLAZA EL SELECT POR UN INPUT

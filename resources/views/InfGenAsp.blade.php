@@ -3,6 +3,7 @@
 @section('head')
     <!-- CSS solo para este archivo -->
     <link rel="stylesheet" href="{{ asset('css/obliga.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/select2.css') }}">
 @endsection
 
 @section('contenedor')
@@ -62,7 +63,7 @@
                                         class="red">***</span></label><br>
                                 <select name="estado_de_nacimiento" id="estado_de_nacimiento"
                                     value="{{ old('estado_de_nacimiento') }}"
-                                    class="form-control @error('estado_de_nacimiento') is-invalid @enderror">
+                                    class="form-select @error('estado_de_nacimiento') is-invalid @enderror">
                                 </select>
                                 @error('estado_de_nacimiento')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -90,7 +91,7 @@
                                 <select name="sexo" id="sexo" value="{{ old('sexo') }}"
                                     class="form-select @error('sexo') is-invalid @enderror">
                                     <option value="0">Seleccione</option>
-                                    <option value="Maculino" {{ $Datos->SexAsp == 'Maculino' ? 'selected' : '' }}>Masculino
+                                    <option value="Masculino" {{ $Datos->SexAsp == 'Masculino' ? 'selected' : '' }}>Masculino
                                     </option>
                                     <option value="Femenino" {{ $Datos->SexAsp == 'Femenino' ? 'selected' : '' }}>Femenino
                                     </option>
@@ -242,8 +243,9 @@
         </div>
     </div>
 @endsection
-@section('scriptPropios')
+@section('scriptPropios')    
     <script src="{{ asset('js/select.js') }}"></script>
+    <script src="{{ asset('js/scripts_Generales/select2.js') }}"></script>
     <script src="{{ asset('js/imagen.js') }}"></script>
     <script src="{{ asset('js/texto.js') }}"></script>
 @endsection

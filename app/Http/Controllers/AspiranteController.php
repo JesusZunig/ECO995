@@ -197,6 +197,11 @@ class AspiranteController extends Controller
             // cambiar rol al usuario para avanzar al siguiente menu
             $id = Auth::user()->id;
             $user = User::find($id);
+            // cambiar el status al aspirante Cipe para  registro
+            $CambioStatusAspiranteSSPC = sspcnayAspirantes::where('id', '=', Auth::user()->user)->first();
+            $CambioStatusAspiranteSSPC->update([
+                'status' => 3
+            ]);
             $user->removeRole('Datos Personales');
             $user->assignRole('Documentacion');
             return redirect()->action('App\Http\Controllers\InicioController@index2');

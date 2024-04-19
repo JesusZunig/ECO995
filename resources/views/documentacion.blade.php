@@ -87,12 +87,17 @@
                                 @enderror
                             </div>
                             <div class="col-sm-12 col-md-3 col-lg-3">
-                                <label for="cartilla_militar" class="form-label">Cartilla Servicio Militar No.:<span
-                                        class="red">***</span></label><br>
+                                <label for="cartilla_militar" class="form-label">Cartilla Servicio Militar No.:
+                                    @if ($Datos->SexAsp=="Masculino")
+                                        <span class="red">***</span>    
+                                    @endif                                    
+                                </label><br>
                                 <input type="text" name="cartilla_militar" id="cartilla_militar"
                                     class="form-control  @error('cartilla_militar') is-invalid @enderror"
                                     value="{{ old('cartilla_militar') }}" onchange="acento(this,'cartilla_militar')"
                                     oninput="mayusculas(this);" placeholder="X-1234567">
+                                <input type="text" name="sexo" id="sexo" hidden
+                                    class="form-control" value="{{ old('sexo', $Datos->SexAsp) }}">
                                 @error('cartilla_militar')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
