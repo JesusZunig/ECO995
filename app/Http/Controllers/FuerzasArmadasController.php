@@ -65,6 +65,8 @@ class FuerzasArmadasController extends Controller
             if ($roles != 'NoExisteRol') {
                 $user->status = 0;
                 $user->save();
+                //cambiar el estatus de cipe->personal a 1
+                $idPersonal->update(['statusPer' => 1]);
                 return redirect()->route('login');
             }
             //  $user->update(['status' => 0]);
@@ -103,6 +105,8 @@ class FuerzasArmadasController extends Controller
             if ($roles != 'NoExisteRol') {
                 $user->status = 0;
                 $user->save();
+                // cambiar status a 1 en cipes->personal
+                $idPersonal->update(['statusPer' => 1]);
                 return redirect()->route('login');
             }
             //  $user->update(['status' => 0]);
