@@ -34,7 +34,14 @@ class FamiliaresController extends Controller
     {
         $numFamiliares = Familiares::where('id_usuarios', '=', Auth::user()->id)->count();
         $estados = DB::table('CatalogoEstados')->select('*')->get();
-        return view('familiares', compact('estados', 'numFamiliares')); // enviar el formulario de los familiares, domicilio y contacto de los mismos. NO del Aspirante
+        $user = Auth::user()->id;
+        $domFam = DB::table('domicilios')->select('id')->where('id_usuarios', '=', $user)->where('relacion', '=', 'PERSONAL')->first();
+        if ($domFam == null) {
+            $domFam = new domicilio();
+            $domFam->id = 0;
+        }
+
+        return view('familiares', compact('estados', 'numFamiliares', 'domFam')); // enviar el formulario de los familiares, domicilio y contacto de los mismos. NO del Aspirante
     }
 
     /**
@@ -156,7 +163,13 @@ class FamiliaresController extends Controller
 
             if ($numFamiliares < 3) {
                 $estados = DB::table('CatalogoEstados')->select('*')->get();
-                return view('familiares', compact('estados', 'numFamiliares'));
+                $user = Auth::user()->id;
+                $domFam = DB::table('domicilios')->select('id')->where('id_usuarios', '=', $user)->where('relacion', '=', 'PERSONAL')->first();
+                if ($domFam == null) {
+                    $domFam = new domicilio();
+                    $domFam->id = 0;
+                }
+                return view('familiares', compact('estados', 'numFamiliares', 'domFam'));
             } else {
                 $user->removeRole('Familiares');
                 $user->assignRole('Escolaridad');

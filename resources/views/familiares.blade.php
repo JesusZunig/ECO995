@@ -3,14 +3,15 @@
 @section('head')
     <!-- CSS solo para este archivo -->
     <link rel="stylesheet" href="{{ asset('css/obliga.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/select2.css') }}">
 @endsection
 
 @section('contenedor')
     <form action="{{ route('Familiares.store') }}" method="POST">
         @csrf
-        <div class="card">           
+        <div class="card">
             <div class="card-header">
-                <h3>Datos Familiares <span class="red">{{$numFamiliares}}</span>, deben ser 3</h3>
+                <h3>Datos Familiares <span class="red">{{ $numFamiliares }}</span>, deben ser 3</h3>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -116,15 +117,17 @@
                 </div>
             </div>
             <div class="card-header">
-                <h4>Domicilio Familiar</h4>
+                <h4>Domicilio Familiar</h4> <button value="{{ $domFam->id }}" id="info"
+                    class="ms-3 pt-0 pb-0 mt-2 mb-2 mr-2 btn-transition btn btn-outline-info">Domicilio Fiscal si es el
+                    mismo
+                    que el domicilio personal</button>
             </div>
             <div class="card-body">
                 <div class="row">
                     <div class="col-sm-12 col-md-6 col-lg-3">
                         <label for="Entidad_de_nacimiento" class="form-label">Estado:<span
                                 class="red">***</span></label><br>
-                        <select name="estado" id="estado" class="form-select @error('estado') is-invalid @enderror"
-                            value="{{ old('estado') }}">
+                        <select name="estado" id="estado" class="form-select @error('estado') is-invalid @enderror">
                             <option value="0">Seleccione</option>
                             @foreach ($estados as $estado)
                                 <option value="{{ $estado->estado }}">{{ $estado->estado }}</option>
@@ -134,6 +137,7 @@
                         @error('estado')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
+                        <input id="estadoPasado" value="{{ old('estado') }}" hidden>
                     </div>
                     <div class="col-sm-12 col-md-6 col-lg-3">
                         <label for="municipio" class="form-label">Municipio:<span class="red">***</span></label>
@@ -145,7 +149,7 @@
                                 {{ $message }}
                             </div>
                         @enderror
-                        <label id="municipioPasado" hidden>{{ old('municipio') }}</label>
+                        <input id="municipioPasado" value="{{ old('municipio') }}" hidden>
                     </div>
                     <div class="col-sm-12 col-md-6 col-lg-3">
                         <label for="local" class="form-label">Localidad:<span class="red">***</span></label>
@@ -157,19 +161,19 @@
                                 {{ $message }}
                             </div>
                         @enderror
-                        <label id="localPasado" hidden>{{ old('local') }}</label>
+                        <input id="localPasado" value="{{ old('local') }}" hidden>
                     </div>
                     <div class="col-sm-12 col-md-6 col-lg-3">
                         <label for="colonia" class="form-label">Colonia:</label>
                         <input class="form-control @error('colonia') is-invalid @enderror" type="text" id="colonia"
                             name="colonia" placeholder="Colonia" onchange="acento(this,'colonia')"
                             oninput="mayusculas(this);">
-                        <label id="coloniaPasado" hidden>{{ old('colonia') }}</label>
                         @error('colonia')
                             <div class="invalid-feedback">
                                 {{ $message }}
                             </div>
                         @enderror
+                        <input id="coloniaPasado" value="{{ old('colonia') }}" hidden>
                     </div>
                     <div class="col-sm-12 col-md-6 col-lg-4">
                         <label for="calle" class="form-label">Calle:<span class="red">***</span></label>
@@ -264,7 +268,9 @@
                 </div>
             </div>
             <div class="card-header">
-                <h4>Contacto Familiar</h4>
+                <h4>Contacto Familiar </h4><button id="SinTelefono"
+                    class="ms-3 pt-0 pb-0 mt-2 mb-2 mr-2 btn-transition btn btn-outline-info">No tiene
+                    contacto</button>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -335,10 +341,13 @@
         </div>
         <div class="card-body">
             <ul class="list-group">
-                <li class="list-group-item list-group-item-danger">PARENTESCO: Tipo de relacion que tiene con su familiar</li>
-                <li class="list-group-item list-group-item-info">FECHA DE NACIMIENTO: Si no lo conoce "SE PUEDE QUEDAR VACIO"</li>
+                <li class="list-group-item list-group-item-danger">PARENTESCO: Tipo de relacion que tiene con su familiar
+                </li>
+                <li class="list-group-item list-group-item-info">FECHA DE NACIMIENTO: Si no lo conoce "SE PUEDE QUEDAR
+                    VACIO"</li>
                 <li class="list-group-item list-group-item-info">ESTADO: Si su familiar vive o no</li>
-                <li class="list-group-item list-group-item-info">ANTECEDENTES PENALES: Si no cuenta con antecedentes "SE PUEDE QUEDAR VACIO"</li>
+                <li class="list-group-item list-group-item-info">ANTECEDENTES PENALES: Si no cuenta con antecedentes "SE
+                    PUEDE QUEDAR VACIO"</li>
                 <li class="list-group-item list-group-item-info">MOTIVO: "SE PUEDE QUEDAR VACIO"</li>
                 <li class="list-group-item list-group-item-info">ANEXO: "SE PUEDE QUEDAR VACIO"</li>
             </ul>
@@ -385,6 +394,9 @@
 @endsection
 @section('scriptPropios')
     <script src="{{ asset('js/domicilio.js') }}"></script>
+    <script src="{{ asset('js/domicilioFiscal.js') }}"></script>
     <script src="{{ asset('js/scripts_Generales/select2.js') }}"></script>
     <script src="{{ asset('js/scripts_Generales/texto.js') }}"></script>
+    <script src="{{ asset('js/ContactoVacioFamiliar.js') }}"></script>
+    <script src="{{ asset('js/recuperardomicilio.js') }}"></script>
 @endsection

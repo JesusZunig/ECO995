@@ -34,26 +34,27 @@ class documentacionRequest extends FormRequest
             'seguro_social' => 'max:20',
             'no_pasaporte' => 'max:15',
             'tiene_licencia' => ['required', new ValidarSelect],
-            'img_ine' => ['required', File::types(['jpeg', 'png', 'jpg'])],
-            'img_ine_rev' => 'required|image|mimes:jpeg,png,jpg',
-            'img_curp' => 'required|image|mimes:jpeg,png,jpg',
+            'img_ine' => ['required', File::types(['jpeg', 'png', 'jpg', 'pdf'])],
+            'img_ine_rev' => ['required', File::types(['jpeg', 'png', 'jpg', 'pdf'])],
+            'img_curp' => ['required', File::types(['jpeg', 'png', 'jpg', 'pdf'])],
+            'extranjero_documento' => 'max:255',
         ];
         $tiene = $this->input('sexo'); // si hombre
         if ($tiene == "Masculino") {
             $reglas['cartilla_militar'] = 'required|max:10';
-            $reglas['img_cartilla_militar'] = 'required|image|mimes:jpeg,png,jpg';
+            $reglas['img_cartilla_militar'] = ['required', File::types(['jpeg', 'png', 'jpg', 'pdf'])];
         } else {
             $this->merge(['cartilla_militar' => '', 'img_cartilla_militar' => '']);
         }
 
         $licencia = $this->input('tiene_licencia'); // si tiene licencia
-        if ($licencia == "Si") {
+        if ($licencia == "SI") {
             $reglas['tipo_licencia'] = new ValidarSelect;
             $reglas['FecVenLic'] = 'required';
         } else {
             $this->merge(['tipo_licencia' => '', 'FecVenLic' => NULL]);
         }
-        return  $reglas;
+        return $reglas;
     }
     public function messages()
     {
@@ -89,6 +90,7 @@ class documentacionRequest extends FormRequest
             'img_curp.required' => 'Se requiere la imagen de su curp en archivo jpeg, png o jpg',
             'img_cartilla_militar.required' => 'Se requiere la imagen de su cartilla militar en archivo jpeg, png 0 jpg',
 
+            'extranjero_documento.max' => 'No puede exceder de 255 caracteres.'
         ];
     }
 }

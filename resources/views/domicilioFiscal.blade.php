@@ -12,7 +12,8 @@
         <div class="card">
             <div class="card-header">
                 <h3>Domicilio Fiscal Actual </h3> <button value="{{ $domFiscal->id }}" id="info"
-                    class="ms-3 pt-0 pb-0 mt-2 mb-2 mr-2 btn-transition btn btn-outline-info">Domicilio Fiscal si es el mismo
+                    class="ms-3 pt-0 pb-0 mt-2 mb-2 mr-2 btn-transition btn btn-outline-info">Domicilio Fiscal si es el
+                    mismo
                     que el domicilio personal</button>
             </div>
             <div class="card-body">
@@ -20,8 +21,7 @@
                     <div class="col-sm-12 col-md-6 col-lg-3">
                         <label for="Entidad_de_nacimiento" class="form-label">Estado:<span
                                 class="red">***</span></label><br>
-                        <select name="estado" id="estado" class="form-select @error('estado') is-invalid @enderror"
-                            value="{{ old('estado') }}">
+                        <select name="estado" id="estado" class="form-select @error('estado') is-invalid @enderror">
                             <option value="0">Seleccione</option>
                             @foreach ($estados as $estado)
                                 <option value="{{ $estado->estado }}">{{ $estado->estado }}</option>
@@ -31,6 +31,7 @@
                         @error('estado')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
+                        <input id="estadoPasado" value="{{ old('estado') }}" hidden>
                     </div>
                     <div class="col-sm-12 col-md-6 col-lg-3">
                         <label for="municipio" class="form-label">Municipio:<span class="red">***</span></label>
@@ -42,7 +43,7 @@
                                 {{ $message }}
                             </div>
                         @enderror
-                        <label id="municipioPasado" hidden>{{ old('municipio') }}</label>
+                        <input id="municipioPasado" value="{{ old('municipio') }}" hidden>
                     </div>
                     <div class="col-sm-12 col-md-6 col-lg-3">
                         <label for="local" class="form-label">Localidad:<span class="red">***</span></label>
@@ -54,19 +55,20 @@
                                 {{ $message }}
                             </div>
                         @enderror
-                        <label id="localPasado" hidden>{{ old('local') }}</label>
+                        <input id="localPasado" value="{{ old('local') }}" hidden>
                     </div>
                     <div class="col-sm-12 col-md-6 col-lg-3">
                         <label for="colonia" class="form-label">Colonia:</label>
                         <input class="form-control @error('colonia') is-invalid @enderror" type="text" id="colonia"
                             name="colonia" placeholder="Colonia" onchange="acento(this,'colonia')"
                             oninput="mayusculas(this);">
-                        <label id="coloniaPasado" hidden>{{ old('colonia') }}</label>
+
                         @error('colonia')
                             <div class="invalid-feedback">
                                 {{ $message }}
                             </div>
                         @enderror
+                        <input id="coloniaPasado" value="{{ old('colonia') }}" hidden>
                     </div>
                     <div class="col-sm-12 col-md-6 col-lg-4">
                         <label for="calle" class="form-label">Calle:<span class="red">***</span></label>
@@ -130,7 +132,7 @@
                     <div class="col-sm-12 col-md-6 col-lg-4">
                         <label for="coordenadas_x" class="form-label">Coordenada X:<span
                                 class="red">***</span></label>
-                        <input type="text" name="coordenadas_x" id="coordenadas_x" 
+                        <input type="text" name="coordenadas_x" id="coordenadas_x"
                             class="form-control @error('coordenadas_x') is-invalid @enderror"
                             value="{{ old('coordenadas_x') }}" placeholder="Ejemplo: 21.123456">
                         @error('coordenadas_x')
@@ -140,7 +142,7 @@
                     <div class="col-sm-12 col-md-6 col-lg-4">
                         <label for="coordenadas_y" class="form-label">Coordenada Y:<span
                                 class="red">***</span></label>
-                        <input type="text" name="coordenadas_y" id="coordenadas_y" 
+                        <input type="text" name="coordenadas_y" id="coordenadas_y"
                             class="form-control @error('coordenadas_y') is-invalid @enderror"
                             value="{{ old('coordenadas_y') }}" placeholder="Ejemplo -104.123456">
                         @error('coordenadas_y')
@@ -213,6 +215,7 @@
 @section('scriptPropios')
     <script src="{{ asset('js/domicilio.js') }}"></script>
     <script src="{{ asset('js/domicilioFiscal.js') }}"></script>
+    <script src="{{ asset('js/recuperardomicilio.js') }}"></script>
     <script src="{{ asset('js/scripts_Generales/select2.js') }}"></script>
     <script src="{{ asset('js/texto.js') }}"></script>
 @endsection
