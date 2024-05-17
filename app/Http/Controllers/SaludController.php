@@ -36,6 +36,7 @@ class SaludController extends Controller
      */
     public function store(SaludRequest $request)
     {
+
         try {
             $salud = new Salud();
             $salud->id_usuarios = Auth::user()->id;

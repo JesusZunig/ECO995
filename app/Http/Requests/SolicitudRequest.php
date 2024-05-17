@@ -60,9 +60,13 @@ class SolicitudRequest extends FormRequest
             'sexo.required' => 'El sexo es requerido',
 
             'peso.required' => 'El Peso es requerido',
+            'peso.numeric' => 'El Peso debe ser númerico',
+            'peso.between' => 'El peso debe estar entre 30 y 200',
+
 
             'estatura.required' => 'la Estatura es requerido',
             'estatura.numeric' => 'la Estatura debe ser numerica',
+            'estatura.regex' => 'La estatura debe estar entre 1.00 y 2.99',
 
             'tipo_de_sangre.required' => 'El Tipo de Sangre es requerido',
 

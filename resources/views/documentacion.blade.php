@@ -88,16 +88,16 @@
                             </div>
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label for="cartilla_militar" class="form-label">Cartilla Servicio Militar No.:
-                                    @if ($Datos->SexAsp=="Masculino")
-                                        <span class="red">***</span>    
-                                    @endif                                    
+                                    @if ($Datos->SexAsp == 'Masculino')
+                                        <span class="red">***</span>
+                                    @endif
                                 </label><br>
                                 <input type="text" name="cartilla_militar" id="cartilla_militar"
                                     class="form-control  @error('cartilla_militar') is-invalid @enderror"
                                     value="{{ old('cartilla_militar') }}" onchange="acento(this,'cartilla_militar')"
                                     oninput="mayusculas(this);" placeholder="X-1234567">
-                                <input type="text" name="sexo" id="sexo" hidden
-                                    class="form-control" value="{{ old('sexo', $Datos->SexAsp) }}">
+                                <input type="text" name="sexo" id="sexo" hidden class="form-control"
+                                    value="{{ old('sexo', $Datos->SexAsp) }}">
                                 @error('cartilla_militar')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -118,9 +118,12 @@
                                 <select name="tiene_licencia" id="tiene_licencia"
                                     class="form-select @error('tiene_licencia') is-invalid @enderror"
                                     value="{{ old('tiene_licencia') }}">
-                                    <option value="0">Seleccione</option>
-                                    <option value="Si">Si</option>
-                                    <option value="No">No</option>
+                                    <option value="0" {{ old('tiene_licencia') == '0' ? 'selected' : '' }}>Seleccione
+                                    </option>
+                                    <option value="SI" {{ old('tiene_licencia') == 'SI' ? 'selected' : '' }}>Si
+                                    </option>
+                                    <option value="NO" {{ old('tiene_licencia') == 'NO' ? 'selected' : '' }}>No
+                                    </option>
                                 </select><br>
                                 @error('tiene_licencia')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -128,20 +131,32 @@
                             </div>
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label for="tipo_licencia" class="form-label">Tipo de Licencia que tiene:</label><br>
-                                <select name="tipo_licencia" id="tipo_licencia" class="form-select">
-                                    <option value="0">Seleccione</option>
-                                    <option value="Chofer en general">A) Chofer en general</option>
-                                    <option value="Vehiculos particulares">B) Vehículos particulares,livianos y sin
+                                <select name="tipo_licencia" id="tipo_licencia"
+                                    class="form-select @error('tipo_licencia') is-invalid @enderror">
+                                    <option value="0" {{ old('tipo_licencia') == '0' ? 'selected' : '' }}>Seleccione
+                                    </option>
+                                    <option value="Chofer en general"
+                                        {{ old('tipo_licencia') == 'Chofer en general' ? 'selected' : '' }}>A) Chofer en
+                                        general</option>
+                                    <option value="Vehiculos particulares"
+                                        {{ old('tipo_licencia') == 'Vehiculos particulares' ? 'selected' : '' }}>B)
+                                        Vehículos particulares,livianos y sin
                                         actividad comercial</option>
-                                    <option value="Motociclita">C) Motociclistas</option>
-                                    <option value="1">D) Otro</option>
-                                </select><br>
+                                    <option value="Motociclita"
+                                        {{ old('tipo_licencia') == 'Motociclita' ? 'selected' : '' }}>C) Motociclistas
+                                    </option>
+                                    <option value="1" {{ old('tipo_licencia') == '1' ? 'selected' : '' }}>D) Otro
+                                    </option>
+                                </select>
+                                @error('tipo_licencia')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label for="FecVenLic" class="form-label">Fecha de Vencimiento:</label><br>
                                 <input type="date" name="FecVenLic" id="FecVenLic"
                                     class="form-control @error('FecVenLic') is-invalid @enderror"
-                                    value="{{ old('FecVenLic') }}"><br>
+                                    value="{{ old('FecVenLic') }}">
                                 @error('FecVenLic')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
@@ -150,8 +165,13 @@
                                 <label for="extranjero_documento" class="form-label">Si es extranjero que documento le
                                     permite trabajar en México:</label><br>
                                 <input type="text" name="extranjero_documento" id="extranjero_documento"
-                                    class="form-control" onchange="acento(this,'extranjero_documento')"
-                                    oninput="mayusculas(this);">
+                                    class="form-control  @error('extranjero_documento') is-invalid @enderror"
+                                    onchange="acento(this,'extranjero_documento')" oninput="mayusculas(this);"
+                                    value="{{ old('extranjero_documento') }}">
+
+                                @error('extranjero_documento')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
                         </div>
                     </div>

@@ -33,7 +33,8 @@ class AspiranteController extends Controller
             $respuesta = "<option value='0'>Seleccione</option>";
             foreach ($estados as $estado) {
                 $respuesta .= "<option value='" . $estado->estado . "'>" . $estado->estado . "</option>";
-            };
+            }
+            ;
             $respuesta .= "<option value='1'>OTRO LUGAR</option>";
             echo json_encode($respuesta);
         } catch (Exception $e) {
@@ -143,8 +144,8 @@ class AspiranteController extends Controller
             // almacenar al aspirante Remotamente
             $RegistroPersonal = new sspcnayPersonals();
             $RegistroPersonal->Nom = $request->name;
-            $RegistroPersonal->ApePat = $request->apellido_materno;
-            $RegistroPersonal->ApeMat = $request->apellido_paterno;
+            $RegistroPersonal->ApePat = $request->apellido_paterno;
+            $RegistroPersonal->ApeMat = $request->apellido_materno;
             $RegistroPersonal->FecNacPol = $request->fecha_de_nacimiento;
             $RegistroPersonal->EntNac = $request->estado_de_nacimiento;
             $RegistroPersonal->MunNac = $request->MunNac;
@@ -191,7 +192,7 @@ class AspiranteController extends Controller
                 $extension = $archivoaguardar->getClientOriginalExtension();
                 $file = "User_" . Auth::user()->id . "_" . $request->name . "_" . $dif . "." . $extension; //nombre de archivo
                 Storage::putFileAs('File/' . $nombreCarpeta . '/ImagenPersonal', $request->img_usuario, $file);
-                Storage::disk('shared')->putFileAs($nombreCarpeta . '/ImagenPersonal', $request->img_usuario,  $file); // nombre de carpeta en File de CIPE, el archivo, El nombre con el que se almacenara
+                Storage::disk('shared')->putFileAs($nombreCarpeta . '/ImagenPersonal', $request->img_usuario, $file); // nombre de carpeta en File de CIPE, el archivo, El nombre con el que se almacenara
             }
 
             // cambiar rol al usuario para avanzar al siguiente menu

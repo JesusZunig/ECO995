@@ -43,26 +43,39 @@
                     </div>
                     <div class="col-sm-12 col-md-3 col-lg-3">
                         <label for="email" class="form-label">Correo Eléctronico:</label>
-                        <input type="email" name="email" id="email" class="form-control" value="{{ old('email') }}"
+                        <input type="email" name="email" id="email"
+                            class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}"
                             placeholder="Ejem: usuario@gmail.com">
+                        @error('email')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
-                </div>
-                <p></p>
-                <div class="row">
+
                     <div class="col-sm-12 col-md-3 col-lg-3">
                         <label for="facebook" class="form-label">Facebook:</label>
-                        <input type="text" name="facebook" id="facebook" class="form-control"
-                            value="{{ old('facebook') }}">
+                        <input type="text" name="facebook" id="facebook"
+                            class="form-control @error('facebook') is-invalid @enderror" value="{{ old('facebook') }}">
+                        @error('facebook')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
+
                     <div class="col-sm-12 col-md-3 col-lg-3">
                         <label for="instagram" class="form-label">Instagram:</label>
-                        <input type="text" name="instagram" id="instagram" class="form-control"
-                            value="{{ old('instagram') }}">
+                        <input type="text" name="instagram" id="instagram"
+                            class="form-control @error('instagram') is-invalid @enderror" value="{{ old('instagram') }}">
+                        @error('instagram')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
+
                     <div class="col-sm-12 col-md-3 col-lg-3">
-                        <label for="twitter" class="form-label">Twitter:</label>
-                        <input type="text" name="twitter" id="twitter" class="form-control"
-                            value="{{ old('twitter') }}">
+                        <label for="twitter" class="form-label">X:</label>
+                        <input type="text" name="twitter" id="twitter"
+                            class="form-control @error('twitter') is-invalid @enderror" value="{{ old('twitter') }}">
+                        @error('twitter')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
                 </div>
             </div>
@@ -87,7 +100,8 @@
                 <li class="list-group-item list-group-item-danger">TELEFONO CELULAR: 10 digitos</li>
                 <li class="list-group-item list-group-item-info">TELEFONO DE CASA: 10 digitos "SE PUEDE QUEDAR VACIO"</li>
                 <li class="list-group-item list-group-item-info">TELEFONO ALTERNO: 10 digitos "SE PUEDE QUEDAR VACIO"</li>
-                <li class="list-group-item list-group-item-info">CORREO ELECTRONICO, FACEBOOK, INSTAGRAM, TWITTER: "SE PUEDE QUEDAR VACIO"</li>
+                <li class="list-group-item list-group-item-info">CORREO ELECTRONICO, FACEBOOK, INSTAGRAM, TWITTER: "SE PUEDE
+                    QUEDAR VACIO"</li>
             </ul>
         </div>
         <div class="card-footer">

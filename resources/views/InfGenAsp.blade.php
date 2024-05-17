@@ -62,7 +62,6 @@
                                 <label for="estado_de_nacimiento" class="form-label">Entidad de Nacimiento:<span
                                         class="red">***</span></label><br>
                                 <select name="estado_de_nacimiento" id="estado_de_nacimiento"
-                                    value="{{ old('estado_de_nacimiento') }}"
                                     class="form-select @error('estado_de_nacimiento') is-invalid @enderror">
                                 </select>
                                 @error('estado_de_nacimiento')
@@ -73,14 +72,22 @@
                             </div>
                             <div class="col-sm-12 col-md-3 col-lg-3" id="localidad_de_nacimientos">
                             </div>
+
+                            <input id="estado" type="text" value="{{ old('estado_de_nacimiento') }}" hidden>
+                            <input id="municipio" type="text" value="{{ old('MunNac') }}" hidden>
+                            <input id="localidad" type="text" value="{{ old('LocNac') }}" hidden>
+
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label for="nacionalidad" class="form-label">Nacionalidad:</label><br>
-                                <select name="nacionalidad" id="nacionalidad" value="{{ old('nacionalidad') }}"
+                                <select name="nacionalidad" id="nacionalidad"
                                     class="form-select @error('nacionalidad') is-invalid @enderror">
-                                    <option value="0">Seleccione</option>
-                                    <option value="Mexicana">Mexicana</option>
-                                    <option value="Estaunidense">Estaunidense</option>
-                                    <option value="1">Otra</option>
+                                    <option value="0" {{ old('nacionalidad') == '0' ? 'selected' : '' }}>Seleccione
+                                    </option>
+                                    <option value="Mexicana" {{ old('nacionalidad') == 'Mexicana' ? 'selected' : '' }}>
+                                        Mexicana</option>
+                                    <option value="Estaunidense"
+                                        {{ old('nacionalidad') == 'Estaunidense' ? 'selected' : '' }}>Estaunidense</option>
+                                    <option value="1" {{ old('nacionalidad') == '1' ? 'selected' : '' }}>Otra</option>
                                 </select>
                                 @error('nacionalidad')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -90,51 +97,63 @@
                                 <label for="sexo" class="form-label">Sexo:<span class="red">***</span></label><br>
                                 <select name="sexo" id="sexo" value="{{ old('sexo') }}"
                                     class="form-select @error('sexo') is-invalid @enderror">
-                                    <option value="0">Seleccione</option>
-                                    <option value="Masculino" {{ $Datos->SexAsp == 'Masculino' ? 'selected' : '' }}>Masculino
+                                    <option value="0" {{ $Datos->SexAsp == '0' ? 'selected' : '' }}>Seleccione
+                                    </option>
+                                    <option value="Masculino" {{ $Datos->SexAsp == 'Masculino' ? 'selected' : '' }}>
+                                        Masculino
                                     </option>
                                     <option value="Femenino" {{ $Datos->SexAsp == 'Femenino' ? 'selected' : '' }}>Femenino
                                     </option>
-                                    <option value="1">Otro</option>
+                                    <option value="1" {{ $Datos->SexAsp == '1' ? 'selected' : '' }}>Otro</option>
                                 </select>
                                 @error('sexo')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="col-sm-12 col-md-3 col-lg-3">
-                                <label for="peso" class="form-label">Peso(kg):<span
-                                        class="red">***</span></label><br>
+                                <label for="peso" class="form-label">Peso(kg):<span class="red">***</span></label>
                                 <input type="number" name="peso" id="peso" value="{{ old('peso') }}"
                                     class="form-control @error('peso') is-invalid @enderror"
-                                    placeholder="KG. completos Eje.: 80"><br>
+                                    placeholder="KG. completos Eje.: 80">
                                 @error('peso')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label for="estatura" class="form-label">Estatura(metros):<span
-                                        class="red">***</span></label><br>
+                                        class="red">***</span></label>
                                 <input type="text" name="estatura" id="estatura" value="{{ old('estatura') }}"
                                     class="form-control @error('estatura') is-invalid @enderror"
-                                    placeholder="Ejemplo: 1.70"><br>
-                                @error('name')
+                                    placeholder="Ejemplo: 1.70">
+                                @error('estatura')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label for="tipo_de_sangre" class="form-label">Tipo de sangre:</label>
-                                <select name="tipo_de_sangre" id="tipo_de_sangre" value="{{ old('tipo_de_sangre') }}"
+                                <select name="tipo_de_sangre" id="tipo_de_sangre"
                                     class="form-select @error('tipo_de_sangre') is-invalid @enderror">
-                                    <option value="0">Seleccione</option>
-                                    <option value="A+">A+</option>
-                                    <option value="A-">A-</option>
-                                    <option value="B+">B+</option>
-                                    <option value="B-">B-</option>
-                                    <option value="AB+">AB+</option>
-                                    <option value="AB-">AB-</option>
-                                    <option value="O+">O+</option>
-                                    <option value="O-">O-</option>
-                                    <option value="DESCONOCIDA">DESCONOCIDA</option>
+                                    <option value="0" {{ old('tipo_de_sangre') == '0' ? 'selected' : '' }}>Seleccione
+                                    </option>
+                                    <option value="A+" {{ old('tipo_de_sangre') == 'A+' ? 'selected' : '' }}>A+
+                                    </option>
+                                    <option value="A-" {{ old('tipo_de_sangre') == 'A-' ? 'selected' : '' }}>A-
+                                    </option>
+                                    <option value="B+" {{ old('tipo_de_sangre') == 'B+' ? 'selected' : '' }}>B+
+                                    </option>
+                                    <option value="B-" {{ old('tipo_de_sangre') == 'B-' ? 'selected' : '' }}>B-
+                                    </option>
+                                    <option value="AB+" {{ old('tipo_de_sangre') == 'AB+' ? 'selected' : '' }}>AB+
+                                    </option>
+                                    <option value="AB-" {{ old('tipo_de_sangre') == 'AB-' ? 'selected' : '' }}>AB-
+                                    </option>
+                                    <option value="O+" {{ old('tipo_de_sangre') == 'O+' ? 'selected' : '' }}>O+
+                                    </option>
+                                    <option value="O-" {{ old('tipo_de_sangre') == 'O-' ? 'selected' : '' }}>O-
+                                    </option>
+                                    <option value="DESCONOCIDA"
+                                        {{ old('tipo_de_sangre') == 'DESCONOCIDA' ? 'selected' : '' }}>
+                                        DESCONOCIDA</option>
                                 </select>
                                 @error('tipo_de_sangre')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -142,14 +161,20 @@
                             </div>
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label for="vive_estado" class="form-label">Vive con:</label>
-                                <select name="vive_estado" id="vive_estado" value="{{ old('vive_estado') }}"
+                                <select name="vive_estado" id="vive_estado"
                                     class="form-select @error('vive_estado') is-invalid @enderror">
-                                    <option value="0">Seleccione</option>
-                                    <option value="SUS PADRES">Sus Padres</option>
-                                    <option value="SU FAMILIA">Su Familia</option>
-                                    <option value="PARIENTES">Parientes</option>
-                                    <option value="SOLO">Solo</option>
-                                    <option value="1">Otros</option>
+                                    <option value="0" {{ old('vive_estado') == '0' ? 'selected' : '' }}>Seleccione
+                                    </option>
+                                    <option value="SUS PADRES" {{ old('vive_estado') == 'SUS PADRES' ? 'selected' : '' }}>
+                                        Sus Padres</option>
+                                    <option value="SU FAMILIA" {{ old('vive_estado') == 'SU FAMILIA' ? 'selected' : '' }}>
+                                        Su Familia</option>
+                                    <option value="PARIENTES" {{ old('vive_estado') == 'PARIENTES' ? 'selected' : '' }}>
+                                        Parientes</option>
+                                    <option value="SOLO" {{ old('vive_estado') == 'SOLO' ? 'selected' : '' }}>Solo
+                                    </option>
+                                    <option value="1" {{ old('vive_estado') == '1' ? 'selected' : '' }}>Otros
+                                    </option>
                                 </select>
                                 @error('vive_estado')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -158,17 +183,28 @@
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label for="estado_civil" class="form-label">Estado civil:<span
                                         class="red">***</span></label>
-                                <select name="estado_civil" id="estado_civil" value="{{ old('estado_civil') }}"
+                                <select name="estado_civil" id="estado_civil"
                                     class="form-select @error('estado_civil') is-invalid @enderror">
-                                    <option value="0">Seleccione</option>
-                                    <option value="SOLTERO(A)">Soltero(a)</option>
-                                    <option value="CASADO(A)">Casado(a)</option>
-                                    <option value="DIVORCIADO(A)">Divorciado(a)</option>
-                                    <option value="SEPARADO(A) O EN PROCESO JUDICIAL">Separado(a) o en Proceso Judicial
+                                    <option value="0" {{ old('estado_civil') == '0' ? 'selected' : '' }}>Seleccione
                                     </option>
-                                    <option value="VIUDO(A)">Viudo(a)</option>
-                                    <option value="CONCUBINATO O UNIÓN LIBRE">Concubinato o Unión Libre</option>
-                                    <option value="1">Otro</option>
+                                    <option value="SOLTERO(A)"
+                                        {{ old('estado_civil') == 'SOLTERO(A)' ? 'selected' : '' }}>Soltero(a)</option>
+                                    <option value="CASADO(A)" {{ old('estado_civil') == 'CASADO(A)' ? 'selected' : '' }}>
+                                        Casado(a)</option>
+                                    <option value="DIVORCIADO(A)"
+                                        {{ old('estado_civil') == 'DIVORCIADO(A)' ? 'selected' : '' }}>Divorciado(a)
+                                    </option>
+                                    <option value="SEPARADO(A) O EN PROCESO JUDICIAL"
+                                        {{ old('estado_civil') == 'SEPARADO(A) O EN PROCESO JUDICIAL' ? 'selected' : '' }}>
+                                        Separado(a) o en Proceso Judicial
+                                    </option>
+                                    <option value="VIUDO(A)" {{ old('estado_civil') == 'VIUDO(A)' ? 'selected' : '' }}>
+                                        Viudo(a)</option>
+                                    <option value="CONCUBINATO O UNIÓN LIBRE"
+                                        {{ old('estado_civil') == 'CONCUBINATO O UNIÓN LIBRE' ? 'selected' : '' }}>
+                                        Concubinato o Unión Libre</option>
+                                    <option value="1" {{ old('estado_civil') == '1' ? 'selected' : '' }}>Otro
+                                    </option>
                                 </select>
                                 @error('estado_civil')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -177,22 +213,26 @@
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label for="indigena" class="form-label">Grupo Indigena:<span
                                         class="red">***</span></label>
-                                <select name="indigena" id="indigena" value="{{ old('indigena') }}"
+                                <select name="indigena" id="indigena"
                                     class="form-select @error('indigena') is-invalid @enderror">
-                                    <option value="0">Seleccione</option>
-                                    <option value="No Aplica">No Aplica</option>
-                                    <option value="Coras">Coras</option>
-                                    <option value="Huichol">Huichol</option>
-                                    <option value="Tepehuanos">Tepehuanos</option>
-                                    <option value="1">Otros</option>
+                                    <option value="0" {{ old('indigena') == '0' ? 'selected' : '' }}>Seleccione
+                                    </option>
+                                    <option value="No Aplica" {{ old('indigena') == 'No Aplica' ? 'selected' : '' }}>No
+                                        Aplica</option>
+                                    <option value="Coras" {{ old('indigena') == 'Coras' ? 'selected' : '' }}>Coras
+                                    </option>
+                                    <option value="Huichol" {{ old('indigena') == 'Huichol' ? 'selected' : '' }}>Huichol
+                                    </option>
+                                    <option value="Tepehuanos" {{ old('indigena') == 'Tepehuanos' ? 'selected' : '' }}>
+                                        Tepehuanos</option>
+                                    <option value="1" {{ old('indigena') == '1' ? 'selected' : '' }}>Otros</option>
                                 </select>
                                 @error('indigena')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="col-sm-12 col-md-6 col-lg-6">
-                                <label for="img_usuario" class="form-label">Foto:<span
-                                        class="red">***</span></label><br>
+                                <label for="img_usuario" class="form-label">Foto:<span class="red">***</span></label>
                                 <input id="img_usuario" name ="img_usuario" type="file"
                                     value="{{ old('img_usuario') }}"
                                     class="form-control @error('indigena') is-invalid @enderror">
@@ -243,9 +283,10 @@
         </div>
     </div>
 @endsection
-@section('scriptPropios')    
+@section('scriptPropios')
     <script src="{{ asset('js/select.js') }}"></script>
     <script src="{{ asset('js/scripts_Generales/select2.js') }}"></script>
     <script src="{{ asset('js/imagen.js') }}"></script>
     <script src="{{ asset('js/texto.js') }}"></script>
+    <script src="{{ asset('js/recuperacionNacimiento.js') }}"></script>
 @endsection
