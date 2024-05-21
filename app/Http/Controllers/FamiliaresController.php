@@ -90,6 +90,7 @@ class FamiliaresController extends Controller
             $RegistroDomicilio->nExterior = $request->n_exterior;
             $RegistroDomicilio->relacion = $request->parentesco;
             $RegistroDomicilio->save();
+            $idDomCipe = $RegistroDomicilio->id;
 
             $contacto = new Contacto();
             $contacto->id_usuarios = Auth::user()->id;
@@ -118,6 +119,7 @@ class FamiliaresController extends Controller
             $RegistroContacto->tipo = 'NO';
             $RegistroContacto->relacion = $request->parentesco;
             $RegistroContacto->save();
+            $idContaCipe = $RegistroContacto->id;
 
             $familiares = new Familiares();
             $familiares->id_usuarios = Auth::user()->id;
@@ -152,8 +154,8 @@ class FamiliaresController extends Controller
             $RegistroFamiliar->AntePena = $request->antecedentes_penales;
             $RegistroFamiliar->Motivo = $request->motivo;
             $RegistroFamiliar->Anexo = $request->anexo;
-            $RegistroFamiliar->id_domicilio = $idDomicilio;
-            $RegistroFamiliar->id_contacto = $idContacto;
+            $RegistroFamiliar->id_domicilio = $idDomCipe;
+            $RegistroFamiliar->id_contacto = $idContaCipe;
             $RegistroFamiliar->save();
 
             // cambiar rol al usuario para avanzar al siguiente menu
