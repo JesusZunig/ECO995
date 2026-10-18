@@ -21,21 +21,5 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(UserSeeder::class);
         $this->call(RoleSeed::class);
-        $this->call(CatalogoLocalidadesSeeder::class);
-        $this->call(CatalogoSeeder::class);
-        $this->call(ColoniasSeeder::class);
-
-        $this->call(ContactoSeeder::class);
-        $this->call(DocumentacionSeeder::class);
-        $this->call(DomicilioSeeder::class);
-        $this->call(EmpleoAnteriorSeeder::class);
-        $this->call(EscolaridadSeeder::class);
-        $this->call(FuerzasArmadasSeeder::class);
-        $this->call(HabilidadesSeeder::class);
-        $this->call(IdiomaSeeder::class);
-        $this->call(ReferenciasPersonalesSeeder::class);
-        $this->call(SaludSeeder::class);
-        $this->call(AspiranteSeeder::class);
-        $this->call(NivelEstudioSeeder::class);
     }
 }

@@ -18,7 +18,7 @@ class RoleSeed extends Seeder
     {
         // creacion de roles 1 por opcion del menu
         $NoExisteRol = Role::create(['name' => 'NoExisteRol']);
-        $RolSinPrivilegios = Role::create(['name' => 'SinPrivilegios']);
+        /* $RolSinPrivilegios = Role::create(['name' => 'SinPrivilegios']);
         $RolDatosPersonales = Role::create(['name' => 'Datos Personales']);
         $RolDocumentacion = Role::create(['name' => 'Documentacion']);
         $RolSaludYHabitos = Role::create(['name' => 'Salud y Habitos']);
@@ -32,12 +32,12 @@ class RoleSeed extends Seeder
         $RolEmpleosanteriores = Role::create(['name' => 'Empleos Anteriores']);
         $RolReferenciasPersonales = Role::create(['name' => 'Referencias Personales']);
         $RolFuerzasArmadas = Role::create(['name' => 'Fuerzas Armadas']);
-        $RolFin = Role::create(['name' => 'FIN']);
+        $RolFin = Role::create(['name' => 'FIN']); */
 
 
 
         // creacion de permisos 1 por opcion de menu
-        $dashboard = Permission::create(['name' => 'dashboard']);
+        /* $dashboard = Permission::create(['name' => 'dashboard']);
         $Permenu = Permission::create(['name' => 'menu']);
         $PerDatosPersonales = Permission::create(['name' => 'Datos Personales']);
         $PerDocumentacion = Permission::create(['name' => 'Documentacion']);
@@ -51,20 +51,20 @@ class RoleSeed extends Seeder
         $PerHabitos = Permission::create(['name' => 'Habilidades']);
         $PerEmpleosAnteriores = Permission::create(['name' => 'Empleos Anteriores']);
         $PerReferenciasPersonales = Permission::create(['name' => 'Referencias Personales']);
-        $PerFuerzasArmadas = Permission::create(['name' => 'Fuerzas Armadas']);
+        $PerFuerzasArmadas = Permission::create(['name' => 'Fuerzas Armadas']); */
 
 
 
 
 
         //asignar los permisos a los roles
-        $arrayPermisos = array($dashboard);
-        $RolSinPrivilegios->syncPermissions($arrayPermisos); // solo puede entrar al escritorio
+        //$arrayPermisos = array($dashboard);
+        //$RolSinPrivilegios->syncPermissions($arrayPermisos); // solo puede entrar al escritorio
 
-        $arrayPermisos = array($dashboard, $Permenu, $PerDatosPersonales);
-        $RolDatosPersonales->syncPermissions($arrayPermisos); // solo puede entrar al escritorio, menu y la primera opcion = DatosPersonales
+        //$arrayPermisos = array($dashboard, $Permenu, $PerDatosPersonales);
+        //$RolDatosPersonales->syncPermissions($arrayPermisos); // solo puede entrar al escritorio, menu y la primera opcion = DatosPersonales
 
-        $arrayPermisos = array($dashboard, $Permenu, $PerDocumentacion);
+        /* $arrayPermisos = array($dashboard, $Permenu, $PerDocumentacion);
         $RolDocumentacion->syncPermissions($arrayPermisos);
 
         $arrayPermisos = array($dashboard, $Permenu, $PerSaludyHabitos);
@@ -102,14 +102,14 @@ class RoleSeed extends Seeder
 
         $arrayPermisos = array($dashboard);
         $RolFin->syncPermissions($arrayPermisos);
-
+ */
 
 
         //asiganr los roles a los usuarios                
-        $captu = User::find(2);
+        /* $captu = User::find(2);
         $captu->assignRole('SinPrivilegios');
-
+*/
         $captu = User::find(1);
-        $captu->assignRole('NoExisteRol');
+        $captu->assignRole('NoExisteRol'); 
     }
 }
