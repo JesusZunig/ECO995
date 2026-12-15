@@ -70,9 +70,4 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [InicioController::class, 'index']);
     Route::get('/dashboard/index2', [InicioController::class, 'index2'])->name('dashboard.index2');
     Route::get('/dashboard/{id}', [InicioController::class, 'cambiarPermiso'])->name('dashboard.cambiarPermiso'); //->can('Inf. General');
-
-    //
-    Route::get('/OneToOne',[PruebasContoller::class, 'OneToOne']);
-    Route::get('/OneToMany',[PruebasContoller::class, 'OneToMany']);
-    Route::get('/ManyToMany',[PruebasContoller::class, 'ManyToMany']);
 });

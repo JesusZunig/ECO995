@@ -29,31 +29,38 @@
         </button>
     </span>
 </div>
-@can('menu')
-    <div class="scrollbar-sidebar">
-        <div class="app-sidebar__inner">
-            <ul class="vertical-nav-menu">
+{{-- @can('menu') --}}
+<div class="scrollbar-sidebar">
+    <div class="app-sidebar__inner">
+        <ul class="vertical-nav-menu">
 
-                <li class="app-sidebar__heading">Solicitud de Empleo</li>
+            <li class="app-sidebar__heading">MENU</li>
 
-                <li>
-                    <a href="#">
-                        <i class="metismenu-icon pe-7s-diamond"></i>
-                        Solicitud de Empleo
-                        <i class="metismenu-state-icon pe-7s-angle-down caret-left"></i>
-                    </a>
+            <li>
+                <a href="{{ route('alumno.vista') }}">
+                    <i class="metismenu-icon pe-7s-diamond"></i>
+                    Alumnos
+                    <i class="metismenu-state-icon pe-7s-angle-down caret-left"></i>
+                </a>
 
-                    <!-- MENU DE 1 OPCION -->
-                    <ul>
-                            <li>
-                                <a href="">
-                                    <i class="metismenu-icon"></i>
-                                    Datos Personales
-                                </a>
-                            </li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
+                <!-- MENU DE 1 OPCION -->
+                {{-- <ul>
+                    <li>
+                        <a href="">
+                            <i class="metismenu-icon"></i>
+                            Datos Personales
+                        </a>
+                    </li>
+                </ul> --}}
+            </li>
+            {{-- <li>
+                <a href="#">
+                    <i class="metismenu-icon pe-7s-diamond"></i>
+                    Solicitud de Empleo
+                    <i class="metismenu-state-icon pe-7s-angle-down caret-left"></i>
+                </a>
+            </li> --}}
+        </ul>
     </div>
-@endcan
+</div>
+{{-- @endcan --}}

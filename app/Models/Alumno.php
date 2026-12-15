@@ -9,6 +9,7 @@ class Alumno extends Model
 {
     use HasFactory;
 
+
     public $table = "alumno";
 
     protected $fillable = [
@@ -19,5 +20,6 @@ class Alumno extends Model
         'Fecha_Inscripcion'
     ];
 
-    
+    public $timestamps = false;
+
 }

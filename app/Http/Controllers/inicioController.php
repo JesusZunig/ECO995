@@ -13,11 +13,11 @@ class InicioController extends Controller
      */
     public function index()
     {
-        $id = Auth::user()->id;
-        $usuario = User::find($id); //SELECCIONA LOS ASPIRANTES DE STATUS 1
+        //$id = Auth::user()->id;
+        //$usuario = User::find($id); //SELECCIONA LOS ASPIRANTES DE STATUS 1
         //$ubicacion = "inicio";
-        $roles = $usuario->getRoleNames();
-        return view('dashboard', compact('usuario', 'roles')); // regresar la informacion al escritorio para identificarlo
+        //$roles = $usuario->getRoleNames();
+        return view('dashboard'); // regresar la informacion al escritorio para identificarlo
     }
     public function index2()
     {

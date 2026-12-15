@@ -61,7 +61,7 @@
     <script src="{{ asset('js/app.js') }}" type="text/javascript"></script>
     <script src="//cdn.jsdelivr.net/npm/sweetalert2@10"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>{{-- select2 --}}
-
+    @yield('scriptPropios')
 
 
 
@@ -96,6 +96,5 @@
         </div>
     </div>
 </body>
-@yield('scriptPropios') <!-- Scripts creados por el desarrollador y utilizados en cada vista -->
 
 </html>

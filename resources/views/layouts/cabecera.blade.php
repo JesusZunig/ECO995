@@ -71,19 +71,19 @@
                                                                 alt="2">
                                                         @endif
                                                     </div>
-                                                   {{--  <div class="widget-content-left">
+                                                    {{--  <div class="widget-content-left">
                                                         <div class="widget-heading">{{ Auth::user()->name }}</div>
                                                         <div class="widget-subheading opacity-8">
                                                             {{ Auth::user()->email }}</div>
                                                     </div> --}}
-                                                    <div class="widget-content-right me-2">
+                                                    {{-- <div class="widget-content-right me-2">
                                                         <form method="POST" action="{{ route('logout') }}">
                                                             @csrf
                                                             <button class="mb-2 mr-2 btn-pill btn btn-danger"
                                                                 id="salirTotal" name="salirTotal" type="submit">CERRAR
                                                                 SESIÓN</button>
                                                         </form>
-                                                    </div>
+                                                    </div> --}}
                                                 </div>
                                             </div>
                                         </div>
@@ -108,7 +108,7 @@
                                                 </div>
                                             </li>
                                             <!-- LISTA CORREO -->
-                                            <li class="list-group-item">
+                                            {{-- <li class="list-group-item">
                                                 <div class="widget-content p-0">
                                                     <div class="widget-content-wrapper">
                                                         <div class="widget-content-left">
@@ -124,17 +124,17 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </li>
+                                            </li> --}}
                                         </ul>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="widget-content-left  ms-3 header-user-info">
+                    {{-- <div class="widget-content-left  ms-3 header-user-info">
                         <div class="widget-heading"> {{ Auth::user()->name }}</div>
                         <div class="widget-subheading"> PLACEHOLDER</div>
-                    </div>
+                    </div> --}}
                 </div>
             </div>
         </div>

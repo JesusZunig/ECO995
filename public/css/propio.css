@@ -46,8 +46,9 @@ y luego descomenta el color que necesites
     /* background-color: #16aaff !important; Azul Cian*/
     /* background-color: #f7b924 !important; Amarillo*/
     /* background-color: #d92550 !important; Rojo*/
-    /* background-color: #343a40 !important; /*Negro*/
+     background-color: #343a40 !important; /*Negro*/
     /*background-color: #fff !important; /* Blanco */
+    color: #fff !important;
 }
 
 .card-footer {
@@ -59,6 +60,6 @@ y luego descomenta el color que necesites
     /* background-color: #16aaff !important; Azul Cian*/
     /* background-color: #f7b924 !important; Amarillo*/
     /* background-color: #d92550 !important; Rojo*/
-    /*  background-color: #343a40 !important; /*Negro*/
+      background-color: #343a40 !important; /*Negro*/
     /*background-color: #fff !important; /* Blanco */
 }
