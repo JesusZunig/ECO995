@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Alumno as AlumnoModel;
+use App\Http\Requests\alumnoRequest;
 
 class Alumno extends Controller
 {
@@ -14,7 +15,7 @@ class Alumno extends Controller
         $alumnos = AlumnoModel::all();
         return view('vista.frmAlumno', compact('alumno', 'alumnos', 'id'));
     }
-    public function guardar(Request $request, $id = 0)
+    public function guardar(alumnoRequest $request, $id = 0)
     {
         $data = $request->all();
 

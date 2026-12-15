@@ -27,19 +27,32 @@
 
                     <div class="col-lg-3 col-md-4 col-sm-12">
                         <label class="form-label">Folio</label>
-                        <input type="text" class="form-control" id="Folio " name="Folio"
-                            value="{{ old('Folio', $pago->Folio) }}">
+                        <input type="text" class="form-control @error('Folio') is-invalid @enderror" id="Folio "
+                            name="Folio" value="{{ old('Folio', $pago->Folio) }}">
+
+                        @error('Folio')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
 
                     <div class="col-lg-3 col-md-4 col-sm-12">
                         <label class="form-label">Fecha de pago</label>
-                        <input type="date" class="form-control" id="fecha_pago" name="fecha_pago"
-                            value="{{ old('fecha_pago', $pago->fecha_pago) }}">
+                        <input type="date" class="form-control @error('fecha_pago') is-invalid @enderror" id="fecha_pago"
+                            name="fecha_pago" value="{{ old('fecha_pago', $pago->fecha_pago) }}">
+
+                        @error('fecha_pago')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
 
                     <div class="col-lg-3 col-md-4 col-sm-12">
                         <label class="form-label">Mes</label>
-                        <select name="Mes_pagado" id="Mes_pagado" class="form-control">
+                        <select name="Mes_pagado" id="Mes_pagado"
+                            class="form-control @error('Mes_pagado') is-invalid @enderror">
                             <option value="">Seleccionar</option>
                             <option value="Enero" {{ old('Mes_pagado', $pago->Mes_pagado) == 'Enero' ? 'selected' : '' }}>
                                 Enero
@@ -84,17 +97,30 @@
                                 Diciembre
                             </option>
                         </select>
+
+                        @error('Mes_pagado')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
 
                     <div class="col-lg-3 col-md-4 col-sm-12">
                         <label class="form-label">Monto</label>
-                        <input type="number" class="form-control" id="Monto" name="Monto"
-                            value="{{ old('Monto', $pago->Monto) }}">
+                        <input type="number" class="form-control @error('Monto') is-invalid @enderror" id="Monto"
+                            name="Monto" value="{{ old('Monto', $pago->Monto) }}">
+
+                        @error('Monto')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
 
                     <div class="col-lg-3 col-md-4 col-sm-12">
                         <label class="form-label">Forma de Pago</label>
-                        <select name="Forma_pago" id="Forma_pago" class="form-control">
+                        <select name="Forma_pago" id="Forma_pago"
+                            class="form-control @error('Forma_pago') is-invalid @enderror">
                             <option value="">Seleccionar</option>
                             <option value="Efectivo"
                                 {{ old('Forma_pago', $pago->Forma_pago) == 'Efectivo' ? 'selected' : '' }}>
@@ -105,12 +131,24 @@
                                 Transferencia
                             </option>
                         </select>
+
+                        @error('Forma_pago')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
 
                     <div class="col-lg-3 col-md-4 col-sm-12">
                         <label class="form-label">¿Quién cobra?</label>
-                        <input type="text" class="form-control" id="Quien_cobra" name="Quien_cobra"
-                            value="{{ old('Quien_cobra', $pago->Quien_cobra) }}">
+                        <input type="text" class="form-control @error('Quien_cobra') is-invalid @enderror"
+                            id="Quien_cobra" name="Quien_cobra" value="{{ old('Quien_cobra', $pago->Quien_cobra) }}">
+
+                        @error('Quien_cobra')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
 
                     <div class="col-lg-12 col-md-12 col-sm-12 d-flex flex-wrap justify-content-between mt-3">

@@ -21,7 +21,7 @@ use App\Http\Controllers\Pagos;
     return redirect('/dashboard');
 })->middleware(['auth']); */
 
-Route::get('/', [InicioController::class, 'index'])->name('escritorio');
+Route::get('/', [Alumno::class, 'vista'])->name('escritorio');
 
 Route::get('/Alumno/vista/{id?}', [Alumno::class, 'vista'])->name('alumno.vista');
 Route::post('/Alumno/guardar/{id?}', [Alumno::class, 'guardar'])->name('alumno.guardar');

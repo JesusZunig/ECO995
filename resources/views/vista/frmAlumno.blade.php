@@ -27,25 +27,44 @@
 
                     <div class="col-lg-3 col-md-4 col-sm-12">
                         <label class="form-label">Nombre del Alumno</label>
-                        <input type="text" class="form-control" id="Nombre_Alumno" name="Nombre_Alumno"
+                        <input type="text" class="form-control @error('Nombre_Alumno') is-invalid @enderror"
+                            id="Nombre_Alumno" name="Nombre_Alumno"
                             value="{{ old('Nombre_Alumno', $alumno->Nombre_Alumno) }}">
+
+                        @error('Nombre_Alumno')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
 
                     <div class="col-lg-3 col-md-4 col-sm-12">
                         <label class="form-label">Teléfono</label>
-                        <input type="text" class="form-control" id="Telefono" name="Telefono"
-                            value="{{ old('Telefono', $alumno->Telefono) }}">
+                        <input type="text" class="form-control @error('Telefono') is-invalid @enderror" id="Telefono"
+                            name="Telefono" value="{{ old('Telefono', $alumno->Telefono) }}">
+
+                        @error('Telefono')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
 
                     <div class="col-lg-3 col-md-4 col-sm-12">
                         <label class="form-label">Correo</label>
-                        <input type="text" class="form-control" id="Correo" name="Correo"
-                            value="{{ old('Correo', $alumno->Correo) }}">
+                        <input type="text" class="form-control @error('Correo') is-invalid @enderror" id="Correo"
+                            name="Correo" value="{{ old('Correo', $alumno->Correo) }}">
+
+                        @error('Correo')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
 
                     <div class="col-lg-3 col-md-4 col-sm-12">
                         <label class="form-label">Nivel</label>
-                        <select name="Nivel" id="Nivel" class="form-control">
+                        <select name="Nivel" id="Nivel" class="form-control @error('Nivel') is-invalid @enderror">
                             <option value="">Seleccionar</option>
                             <option value="Básico" {{ old('Básico', $alumno->Nivel) == 'Básico' ? 'selected' : '' }}>Básico
                             </option>
@@ -56,12 +75,25 @@
                                 Avanzado
                             </option>
                         </select>
+
+                        @error('Nivel')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
 
                     <div class="col-lg-3 col-md-4 col-sm-12">
                         <label class="form-label">Fecha de Inscripción</label>
-                        <input type="date" class="form-control" id="Fecha_Inscripcion" name="Fecha_Inscripcion"
+                        <input type="date" class="form-control @error('Fecha_Inscripcion') is-invalid @enderror"
+                            id="Fecha_Inscripcion" name="Fecha_Inscripcion"
                             value="{{ old('Fecha_Inscripcion', $alumno->Fecha_Inscripcion) }}">
+
+                        @error('Fecha_Inscripcion')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
 
                     <div class="col-lg-12 col-md-12 col-sm-12 d-flex flex-wrap justify-content-between mt-3">
