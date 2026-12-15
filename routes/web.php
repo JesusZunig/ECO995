@@ -27,6 +27,12 @@ Route::get('/Alumno/vista/{id?}', [Alumno::class, 'vista'])->name('alumno.vista'
 Route::post('/Alumno/guardar/{id?}', [Alumno::class, 'guardar'])->name('alumno.guardar');
 Route::delete('/Alumno/delete/{id}', [Alumno::class, 'delete'])->name('alumno.delete');
 
+Route::get('/Pago/vista/{id}/{idpago?}', [Pagos::class, 'vista'])->name('pago.vista');
+Route::post('/Pago/guardar/{id}/{idpago?}', [Pagos::class, 'guardar'])->name('pago.guardar');
+Route::delete('/Pago/delete/{id}/{idpago}', [Pagos::class, 'delete'])->name('pago.delete');
+
+
+
 
 
 

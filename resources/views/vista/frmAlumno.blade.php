@@ -28,19 +28,19 @@
                     <div class="col-lg-3 col-md-4 col-sm-12">
                         <label class="form-label">Nombre del Alumno</label>
                         <input type="text" class="form-control" id="Nombre_Alumno" name="Nombre_Alumno"
-                            {{ old('Nombre_Alumno', $alumno->Nombre_Alumno) }}>
+                            value="{{ old('Nombre_Alumno', $alumno->Nombre_Alumno) }}">
                     </div>
 
                     <div class="col-lg-3 col-md-4 col-sm-12">
                         <label class="form-label">Teléfono</label>
                         <input type="text" class="form-control" id="Telefono" name="Telefono"
-                            {{ old('Telefono', $alumno->Telefono) }}>
+                            value="{{ old('Telefono', $alumno->Telefono) }}">
                     </div>
 
                     <div class="col-lg-3 col-md-4 col-sm-12">
                         <label class="form-label">Correo</label>
                         <input type="text" class="form-control" id="Correo" name="Correo"
-                            {{ old('Correo', $alumno->Correo) }}>
+                            value="{{ old('Correo', $alumno->Correo) }}">
                     </div>
 
                     <div class="col-lg-3 col-md-4 col-sm-12">
@@ -61,12 +61,17 @@
                     <div class="col-lg-3 col-md-4 col-sm-12">
                         <label class="form-label">Fecha de Inscripción</label>
                         <input type="date" class="form-control" id="Fecha_Inscripcion" name="Fecha_Inscripcion"
-                            {{ old('Fecha_Inscripcion', $alumno->Fecha_Inscripcion) }}>
+                            value="{{ old('Fecha_Inscripcion', $alumno->Fecha_Inscripcion) }}">
                     </div>
 
                     <div class="col-lg-12 col-md-12 col-sm-12 d-flex flex-wrap justify-content-between mt-3">
-                        <button type="button" class="btn btn-outline-warning btn-lg">Limpiar</button>
-                        <button type="submit" class="btn btn-outline-success btn-lg">Guardar</button>
+                        <button type="button" class="btn btn-outline-info btn-lg">Limpiar</button>
+                        @if ($id == 0)
+                            <button type="submit" class="btn btn-outline-success btn-lg">Guardar</button>
+                        @else
+                            <button type="submit" class="btn btn-outline-warning btn-lg">Actualizar</button>
+                        @endif
+
                     </div>
 
                 </div>
@@ -106,15 +111,18 @@
                                         <a href="{{ route('alumno.vista', $registro->id) }}"
                                             class="btn btn-outline-warning">Editar</a>
                                     </div>
-                                    {{-- <div class="btn-group-vertical" role="group2" aria-label="Vertical button group2">
+                                    <div class="btn-group-vertical" role="group2" aria-label="Vertical button group2">
                                         <form id="SoftDelete" class="eliminarform"
-                                            action="{{ route('Raiz.legajos.Delete', [$id, $registro->id]) }}"
-                                            method="POST">
+                                            action="{{ route('alumno.delete', $registro->id) }}" method="POST">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-outline-danger">Eliminar</button>
                                         </form>
-                                    </div> --}}
+                                    </div>
+                                    <div class="btn-group-vertical" role="group" aria-label="Basic mixed styles example">
+                                        <a href="{{ route('pago.vista', $registro->id) }}"
+                                            class="btn btn-outline-info">Pago</a>
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach

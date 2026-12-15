@@ -10,6 +10,7 @@ class Alumno extends Controller
     public function vista($id = 0)
     {
         $alumno = AlumnoModel::findOrNew($id);
+
         $alumnos = AlumnoModel::all();
         return view('vista.frmAlumno', compact('alumno', 'alumnos', 'id'));
     }
@@ -19,6 +20,14 @@ class Alumno extends Controller
 
         AlumnoModel::updateOrCreate(['id' => $id], $data);
 
-        return redirect()->route('alumno.vista', $id)/* ->with('mensaje', 'Legajo guardado con éxito') */ ;
+        return redirect()->route('alumno.vista')/* ->with('mensaje', 'Legajo guardado con éxito') */ ;
+    }
+
+    public function delete($id)
+    {
+        $alumno = AlumnoModel::findOrFail($id);
+        $alumno->delete();
+
+        return redirect()->route('alumno.vista')/* ->with('mensaje', 'Legajo eliminado con éxito') */ ;
     }
 }

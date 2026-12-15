@@ -1,0 +1,204 @@
+@extends('layouts.app')
+@section('title', 'Control Pagos')
+
+@section('head')
+    <!-- CSS solo para este archivo -->
+    {{-- <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}"> --}}
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.2.2/css/dataTables.dataTables.min.css">
+@endsection
+
+@section('contenedor')
+    <div class="card">
+        <div class="card-header">
+            Registro de pagos
+        </div>
+
+        <div class="card-body">
+
+
+
+            <form action="{{ route('pago.guardar', [$id, $idpago]) }}" enctype="multipart/form-data" method="POST"
+                onkeydown="return event.key !== 'Enter' || event.target.tagName === 'TEXTAREA' || (event.target.tagName === 'INPUT' && event.target.type === 'file');"
+                class="mb-2">
+                @csrf
+
+                <div class="row">
+
+
+                    <div class="col-lg-3 col-md-4 col-sm-12">
+                        <label class="form-label">Folio</label>
+                        <input type="text" class="form-control" id="Folio " name="Folio"
+                            value="{{ old('Folio', $pago->Folio) }}">
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-12">
+                        <label class="form-label">Fecha de pago</label>
+                        <input type="date" class="form-control" id="fecha_pago" name="fecha_pago"
+                            value="{{ old('fecha_pago', $pago->fecha_pago) }}">
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-12">
+                        <label class="form-label">Mes</label>
+                        <select name="Mes_pagado" id="Mes_pagado" class="form-control">
+                            <option value="">Seleccionar</option>
+                            <option value="Enero" {{ old('Mes_pagado', $pago->Mes_pagado) == 'Enero' ? 'selected' : '' }}>
+                                Enero
+                            </option>
+                            <option value="Febrero"
+                                {{ old('Mes_pagado', $pago->Mes_pagado) == 'Febrero' ? 'selected' : '' }}>
+                                Febrero
+                            </option>
+                            <option value="Marzo" {{ old('Mes_pagado', $pago->Mes_pagado) == 'Marzo' ? 'selected' : '' }}>
+                                Marzo
+                            </option>
+                            <option value="Abril" {{ old('Mes_pagado', $pago->Mes_pagado) == 'Abril' ? 'selected' : '' }}>
+                                Abril
+                            </option>
+                            <option value="Mayo" {{ old('Mes_pagado', $pago->Mes_pagado) == 'Mayo' ? 'selected' : '' }}>
+                                Mayo
+                            </option>
+                            <option value="Junio" {{ old('Mes_pagado', $pago->Mes_pagado) == 'Junio' ? 'selected' : '' }}>
+                                Junio
+                            </option>
+                            <option value="Julio" {{ old('Mes_pagado', $pago->Mes_pagado) == 'Julio' ? 'selected' : '' }}>
+                                Julio
+                            </option>
+                            <option value="Agosto"
+                                {{ old('Mes_pagado', $pago->Mes_pagado) == 'Agosto' ? 'selected' : '' }}>
+                                Agosto
+                            </option>
+                            <option value="Septiembre"
+                                {{ old('Mes_pagado', $pago->Mes_pagado) == 'Septiembre' ? 'selected' : '' }}>
+                                Septiembre
+                            </option>
+                            <option value="Octubre"
+                                {{ old('Mes_pagado', $pago->Mes_pagado) == 'Octubre' ? 'selected' : '' }}>
+                                Octubre
+                            </option>
+                            <option value="Noviembre"
+                                {{ old('Mes_pagado', $pago->Mes_pagado) == 'Noviembre' ? 'selected' : '' }}>
+                                Noviembre
+                            </option>
+                            <option value="Diciembre"
+                                {{ old('Mes_pagado', $pago->Mes_pagado) == 'Diciembre' ? 'selected' : '' }}>
+                                Diciembre
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-12">
+                        <label class="form-label">Monto</label>
+                        <input type="number" class="form-control" id="Monto" name="Monto"
+                            value="{{ old('Monto', $pago->Monto) }}">
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-12">
+                        <label class="form-label">Forma de Pago</label>
+                        <select name="Forma_pago" id="Forma_pago" class="form-control">
+                            <option value="">Seleccionar</option>
+                            <option value="Efectivo"
+                                {{ old('Forma_pago', $pago->Forma_pago) == 'Efectivo' ? 'selected' : '' }}>
+                                Efectivo
+                            </option>
+                            <option value="Transferencia"
+                                {{ old('Forma_pago', $pago->Forma_pago) == 'Transferencia' ? 'selected' : '' }}>
+                                Transferencia
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-lg-3 col-md-4 col-sm-12">
+                        <label class="form-label">¿Quién cobra?</label>
+                        <input type="text" class="form-control" id="Quien_cobra" name="Quien_cobra"
+                            value="{{ old('Quien_cobra', $pago->Quien_cobra) }}">
+                    </div>
+
+                    <div class="col-lg-12 col-md-12 col-sm-12 d-flex flex-wrap justify-content-between mt-3">
+                        <button type="button" class="btn btn-outline-info btn-lg">Limpiar</button>
+                        @if ($idpago == 0)
+                            <button type="submit" class="btn btn-outline-success btn-lg">Guardar</button>
+                        @else
+                            <button type="submit" class="btn btn-outline-warning btn-lg">Actualizar</button>
+                        @endif
+
+                    </div>
+
+                </div>
+
+            </form>
+
+            <div class="divider"></div>
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12 text-center">
+                    <h1><b>Tabla de Alumnos</b></h1>
+                </div>
+
+                <table id="DatosEnTabla" class="display nowrap" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>FOLIO</th>
+                            <th>FECHA PAGO</th>
+                            <th>MES</th>
+                            <th>MONTO</th>
+                            <th>QUIEN COBRA</th>
+                            <th>OPCIONES</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($pagos as $registro)
+                            <tr>
+                                <td>{{ $registro->id }}</td>
+                                <td>{{ $registro->Folio }}</td>
+                                <td>{{ $registro->fecha_pago }}</td>
+                                <td>{{ $registro->Mes_pagado }}</td>
+                                <td>{{ $registro->Monto }}</td>
+                                <td>{{ $registro->Quien_cobra }}</td>
+                                <td>
+
+                                    <div class="btn-group-vertical" role="group" aria-label="Basic mixed styles example">
+                                        <a href="{{ route('pago.vista', [$id, $registro->id]) }}"
+                                            class="btn btn-outline-warning">Editar</a>
+                                    </div>
+                                    <div class="btn-group-vertical" role="group2" aria-label="Vertical button group2">
+                                        <form id="SoftDelete" class="eliminarform"
+                                            action="{{ route('pago.delete', [$id, $registro->id]) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-outline-danger">Eliminar</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th>#</th>
+                            <th>FOLIO</th>
+                            <th>FECHA PAGO</th>
+                            <th>MES</th>
+                            <th>MONTO</th>
+                            <th>QUIEN COBRA</th>
+                            <th>OPCIONES</th>
+                        </tr>
+                    </tfoot>
+                </table>
+
+
+
+            </div>
+
+        </div>
+
+        <div class="card-footer d-flex flex-wrap justify-content-between">
+            <a href="{{ route('escritorio') }}" class="btn btn-outline-danger" id="salirT">Cancelar</a>
+        </div>
+
+    </div>
+@endsection
+
+@section('scriptPropios')
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src=" {{ asset('/js/scripts_Generales/DataTableS.js') }}"></script>
+@endsection

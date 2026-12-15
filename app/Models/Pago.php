@@ -10,12 +10,15 @@ class Pago extends Model
     use HasFactory;
 
     public $table = "pagos";
-   
+
     protected $fillable = [
         'id_alumno',
         'Folio',
         'fecha_pago',
         'Mes_pagado',
-        'Monto'
+        'Monto',
+        'Quien_cobra'
     ];
+
+    public $timestamps = false;
 }
