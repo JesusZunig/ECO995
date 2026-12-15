@@ -23,7 +23,7 @@ class alumnoRequest extends FormRequest
     {
         return [
             'Nombre_Alumno' => 'required|max:50',
-            'Telefono' => 'required|numeric|in:10',
+            'Telefono' => 'required|numeric|max_digits:10',
             'Correo' => 'nullable|max:50',
             'Nivel' => 'required',
             'Fecha_Inscripcion' => 'required'
