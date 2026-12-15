@@ -21,5 +21,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(UserSeeder::class);
         $this->call(RoleSeed::class);
+        $this->call(LlenadoSeeders::class);
+        $this->call(PersonaSeeder::class);
     }
 }
