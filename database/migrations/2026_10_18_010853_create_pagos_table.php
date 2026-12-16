@@ -18,6 +18,7 @@ return new class extends Migration {
             $table->date("fecha_pago")->comment("Fecha en la que se realizó el pago del curso");
             $table->string("Mes_pagado", 10)->comment("Mes que se está pagando");
             $table->integer("Monto")->comment("Cantidad de dinero que se está pagando por el mes");
+            $table->string("Forma_pago", 20)->comment("Forma en la que se pagó el mes del curso (efectivo/transferencia)");
             $table->string("Quien_cobra", 20)->comment("Quien recibe el pago");
         });
     }

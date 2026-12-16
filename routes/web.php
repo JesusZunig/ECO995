@@ -3,7 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\InicioController;
+use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\Alumno;
 use App\Http\Controllers\Pagos;
 /*
@@ -30,6 +30,10 @@ Route::delete('/Alumno/delete/{id}', [Alumno::class, 'delete'])->name('alumno.de
 Route::get('/Pago/vista/{id}/{idpago?}', [Pagos::class, 'vista'])->name('pago.vista');
 Route::post('/Pago/guardar/{id}/{idpago?}', [Pagos::class, 'guardar'])->name('pago.guardar');
 Route::delete('/Pago/delete/{id}/{idpago}', [Pagos::class, 'delete'])->name('pago.delete');
+
+Route::get('/Reporte/vista', [ReporteController::class, 'vista'])->name('reporte.vista');
+Route::post('/Reporte/generar/pagos', [ReporteController::class, 'pagos'])->name('reporte.pagos');
+Route::post('/Reporte/generar/adeudos', [ReporteController::class, 'adeudos'])->name('reporte.adeudos');
 
 
 

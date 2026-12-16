@@ -16,9 +16,15 @@ class Pago extends Model
         'Folio',
         'fecha_pago',
         'Mes_pagado',
+        'Forma_pago',
         'Monto',
         'Quien_cobra'
     ];
 
     public $timestamps = false;
+
+    public function Alumno()
+    {
+        return $this->belongsTo(Alumno::class, 'id_alumno', 'id');
+    }
 }

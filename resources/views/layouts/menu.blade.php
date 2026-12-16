@@ -53,6 +53,13 @@
                     </li>
                 </ul> --}}
             </li>
+            <li>
+                <a href="{{ route('reporte.vista') }}">
+                    <i class="metismenu-icon pe-7s-diamond"></i>
+                    Reportes
+                    <i class="metismenu-state-icon pe-7s-angle-down caret-left"></i>
+                </a>
+            </li>
             {{-- <li>
                 <a href="#">
                     <i class="metismenu-icon pe-7s-diamond"></i>

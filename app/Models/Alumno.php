@@ -20,6 +20,11 @@ class Alumno extends Model
         'Fecha_Inscripcion'
     ];
 
+    public function Pago()
+    {
+        return $this->hasMany(Pago::class, 'id_alumno', 'id');
+    }
+
     public $timestamps = false;
 
 }
