@@ -20,7 +20,7 @@ class Pagos extends Controller
 
         Pago::updateOrCreate(['id' => $idpago], $data);
 
-        return redirect()->route('pago.vista', $id)/* ->with('mensaje', 'Pago guardado con éxito') */ ;
+        return redirect()->route('pago.vista', $id)->with('success', 'Registro guardado correctamente.');
     }
     public function delete($id, $idpago)
     {
