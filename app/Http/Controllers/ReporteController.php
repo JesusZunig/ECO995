@@ -20,7 +20,7 @@ class ReporteController extends Controller
     {
         $fechaActual = Carbon::now();
         $fecha = $fechaActual->format('d/m/Y');
-        $pagos = Pago::with('Alumno')->where('Mes_pagado', $request->Mes_pagado)->whereYear('fecha_pago', $request->anio)->get();
+        $pagos = Pago::with('Alumno')->where('Mes_pagado', $request->Mes_pagado)->where('Anio_pagado', $request->anio)->where('Concepto_pago', 'Mensualidad')->get();
         $arreglo = [];
         $total = 0;
         $registros = 0;
@@ -29,6 +29,18 @@ class ReporteController extends Controller
             $total = $total + $value->Monto;
             $registros++;
         }
+
+        $pagos2 = Pago::with('Alumno')->where('Anio_pagado', $request->anio)->where('Concepto_pago', 'Inscripcion')->get();
+        $arreglo2 = [];
+        $total2 = 0;
+        $registros2 = 0;
+
+        foreach ($pagos2 as $key => $value) {
+            array_push($arreglo2, ['folio2' => $value->Folio, 'fecha2' => $value->fecha_pago, 'alumno2' => $value->Alumno->Nombre_Alumno, 'monto2' => $value->Monto, 'formapago2' => $value->Forma_pago]);
+            $total2 = $total2 + $value->Monto;
+            $registros2++;
+        }
+
         $plantilla = Storage::path('Plantillas/Pagos del mes.docx');
         $template = new TemplateProcessor($plantilla);
         $template->setValue('fechaGen', $fecha);
@@ -38,6 +50,15 @@ class ReporteController extends Controller
         $template->setValue('total2', $total);
         $template->setValue('registro', $registros);
         $template->cloneRowAndSetValues('folio', $arreglo);
+
+
+        $template->setValue('total4', $total2);
+        $template->setValue('total3', $total2);
+        $template->setValue('registro2', $registros2);
+        $template->cloneRowAndSetValues('folio2', $arreglo2);
+
+        $template->setValue('total5', $total2 + $total);
+
         $fileName = 'Pagos_del_mes_' . time() . '.docx'; // Nombre único
         $rutaDocumentosTemporales = storage_path('app/Temporales/');
         if (!File::exists($rutaDocumentosTemporales)) {
@@ -51,8 +72,20 @@ class ReporteController extends Controller
     {
         $fechaActual = Carbon::now();
         $fecha = $fechaActual->format('d/m/Y');
-        $meses = ['enero' => 1,'febrero' => 2,'marzo' => 3,'abril' => 4,'mayo' => 5,'junio' => 6,'julio' => 7,'agosto' => 8,'septiembre' => 9,
-            'octubre' => 10,'noviembre' => 11,'diciembre' => 12];
+        $meses = [
+            'enero' => 1,
+            'febrero' => 2,
+            'marzo' => 3,
+            'abril' => 4,
+            'mayo' => 5,
+            'junio' => 6,
+            'julio' => 7,
+            'agosto' => 8,
+            'septiembre' => 9,
+            'octubre' => 10,
+            'noviembre' => 11,
+            'diciembre' => 12
+        ];
         $mes = mb_strtolower(trim($request->Mes_pagado), 'UTF-8');
         $numeroMes = $meses[$mes];
         $fechaConsulta = Carbon::create(
@@ -67,6 +100,7 @@ class ReporteController extends Controller
         }
         $Adeudo->whereDoesntHave('Pago', function ($query) use ($request) {
             $query->where('Mes_pagado', $request->Mes_pagado)
+                ->where('Concepto_pago', 'Mensualidad')
                 ->whereYear('fecha_pago', $request->anio);
         });
         $Adeudo = $Adeudo->get();

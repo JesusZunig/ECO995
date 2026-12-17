@@ -63,6 +63,27 @@
                         @enderror
                     </div>
 
+                    <div class="col-lg-2 col-md-4 col-sm-12">
+                        <label class="form-label">Concepto de pago</label>
+                        <select name="Concepto_pago" id="Concepto_pago"
+                            class="form-control @error('Concepto_pago') is-invalid @enderror">
+                            <option value="Mensualidad"
+                                {{ old('Concepto_pago', $pago->Concepto_pago) == 'Mensualidad' ? 'selected' : '' }}>
+                                Mensualidad
+                            </option>
+                            <option value="Inscripcion"
+                                {{ old('Concepto_pago', $pago->Concepto_pago) == 'Inscripcion' ? 'selected' : '' }}>
+                                Inscripción
+                            </option>
+                        </select>
+
+                        @error('Concepto_pago')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
+                    </div>
+
                     <div class="col-lg-1 col-md-4 col-sm-12">
                         <label class="form-label">Mes</label>
                         <select name="Mes_pagado" id="Mes_pagado"
@@ -204,6 +225,7 @@
                         <tr>
                             <th>#</th>
                             <th>FOLIO</th>
+                            <th>CONCEPTO DE PAGO</th>
                             <th>FECHA PAGO</th>
                             <th>MES</th>
                             <th>AÑO</th>
@@ -218,6 +240,7 @@
                                 <td>{{ $registro->id }}</td>
                                 <td>{{ $registro->Folio }}</td>
                                 <td>{{ $registro->fecha_pago }}</td>
+                                <td>{{ $registro->Concepto_pago }}</td>
                                 <td>{{ $registro->Mes_pagado }}</td>
                                 <td>{{ $registro->Anio_pagado }}</td>
                                 <td>{{ $registro->Monto }}</td>
@@ -246,6 +269,7 @@
                             <th>#</th>
                             <th>FOLIO</th>
                             <th>FECHA PAGO</th>
+                            <th>CONCEPTO DE PAGO</th>
                             <th>MES</th>
                             <th>AÑO</th>
                             <th>MONTO</th>

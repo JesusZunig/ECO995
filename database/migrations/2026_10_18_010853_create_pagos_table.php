@@ -16,6 +16,7 @@ return new class extends Migration {
             $table->foreign('id_alumno')->references('id')->on('alumno')->onDelete('cascade');
             $table->string("Folio", 10)->comment("Folio que se genera para el recibo de pago");
             $table->date("fecha_pago")->comment("Fecha en la que se realizó el pago del curso");
+            $table->string("Concepto_pago", 50)->comment('Si el pago es Mensualidad o inscripción');
             $table->string("Mes_pagado", 10)->comment("Mes que se está pagando");
             $table->string("Anio_pagado", 4)->comment("Año que se está pagando");
             $table->integer("Monto")->comment("Cantidad de dinero que se está pagando por el mes");

@@ -15,6 +15,7 @@ class Pago extends Model
         'id_alumno',
         'Folio',
         'fecha_pago',
+        'Concepto_pago',
         'Mes_pagado',
         'Anio_pagado',
         'Forma_pago',
