@@ -10,8 +10,16 @@
 @section('contenedor')
 
     @if (session('success'))
-        <div class="alert alert-success">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
             {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
+    @if (session('act'))
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            {{ session('act') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
 
@@ -73,12 +81,12 @@
                         <label class="form-label">Nivel</label>
                         <select name="Nivel" id="Nivel" class="form-control @error('Nivel') is-invalid @enderror">
                             <option value="">Seleccionar</option>
-                            <option value="Básico" {{ old('Básico', $alumno->Nivel) == 'Básico' ? 'selected' : '' }}>Básico
+                            <option value="Básico" {{ old('Nivel', $alumno->Nivel) == 'Básico' ? 'selected' : '' }}>Básico
                             </option>
                             <option value="Intermedio"
-                                {{ old('Intermedio', $alumno->Nivel) == 'Intermedio' ? 'selected' : '' }}>Intermedio
+                                {{ old('Nivel', $alumno->Nivel) == 'Intermedio' ? 'selected' : '' }}>Intermedio
                             </option>
-                            <option value="Avanzado" {{ old('Avanzado', $alumno->Nivel) == 'Avanzado' ? 'selected' : '' }}>
+                            <option value="Avanzado" {{ old('Nivel', $alumno->Nivel) == 'Avanzado' ? 'selected' : '' }}>
                                 Avanzado
                             </option>
                         </select>
@@ -104,7 +112,7 @@
                     </div>
 
                     <div class="col-lg-12 col-md-12 col-sm-12 d-flex flex-wrap justify-content-between mt-3">
-                        <button type="button" class="btn btn-outline-info btn-lg">Limpiar</button>
+                        <button type="button" class="btn btn-outline-info btn-lg" id="limpiar">Limpiar</button>
                         @if ($id == 0)
                             <button type="submit" class="btn btn-outline-success btn-lg">Guardar</button>
                         @else
@@ -127,11 +135,11 @@
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>FOLIO</th>
-                            <th>FECHA PAGO</th>
-                            <th>MES</th>
-                            <th>MONTO</th>
-                            <th>QUIEN COBRA</th>
+                            <th>NOMBRE</th>
+                            <th>TELEFONO</th>
+                            <th>CORREO</th>
+                            <th>NIVEL</th>
+                            <th>FECHA DE INSCRIPCIÓN</th>
                             <th>OPCIONES</th>
                         </tr>
                     </thead>
@@ -169,11 +177,11 @@
                     <tfoot>
                         <tr>
                             <th>#</th>
-                            <th>FOLIO</th>
-                            <th>FECHA PAGO</th>
-                            <th>MES</th>
-                            <th>MONTO</th>
-                            <th>QUIEN COBRA</th>
+                            <th>NOMBRE</th>
+                            <th>TELEFONO</th>
+                            <th>CORREO</th>
+                            <th>NIVEL</th>
+                            <th>FECHA DE INSCRIPCIÓN</th>
                             <th>OPCIONES</th>
                         </tr>
                     </tfoot>
@@ -195,4 +203,5 @@
 @section('scriptPropios')
     <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
     <script src=" {{ asset('/js/scripts_Generales/DataTableS.js') }}"></script>
+    <script src=" {{ asset('/js/scripts_Generales/Limpiar.js') }}"></script>
 @endsection

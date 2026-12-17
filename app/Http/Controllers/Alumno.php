@@ -21,7 +21,11 @@ class Alumno extends Controller
 
         AlumnoModel::updateOrCreate(['id' => $id], $data);
 
-        return redirect()->route('alumno.vista')->with('success', 'Registro guardado correctamente.');
+        if ($id == 0) {
+            return redirect()->route('alumno.vista')->with('success', 'Registro guardado correctamente.');
+        } else {
+            return redirect()->route('alumno.vista')->with('act', 'Registro actualizado correctamente.');
+        }
     }
 
     public function delete($id)

@@ -15,6 +15,13 @@
         </div>
     @endif
 
+    @if (session('act'))
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            {{ session('act') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
     <div class="card">
         <div class="card-header">
             Registro de pagos de {{ $alumno->Nombre_Alumno }}
@@ -32,9 +39,9 @@
                 <div class="row">
 
 
-                    <div class="col-lg-3 col-md-4 col-sm-12">
+                    <div class="col-lg-2 col-md-4 col-sm-12">
                         <label class="form-label">Folio</label>
-                        <input type="text" class="form-control @error('Folio') is-invalid @enderror" id="Folio "
+                        <input type="text" class="form-control @error('Folio') is-invalid @enderror" id="Folio"
                             name="Folio" value="{{ old('Folio', $pago->Folio) }}">
 
                         @error('Folio')
@@ -44,7 +51,7 @@
                         @enderror
                     </div>
 
-                    <div class="col-lg-3 col-md-4 col-sm-12">
+                    <div class="col-lg-2 col-md-4 col-sm-12">
                         <label class="form-label">Fecha de pago</label>
                         <input type="date" class="form-control @error('fecha_pago') is-invalid @enderror" id="fecha_pago"
                             name="fecha_pago" value="{{ old('fecha_pago', $pago->fecha_pago) }}">
@@ -56,7 +63,7 @@
                         @enderror
                     </div>
 
-                    <div class="col-lg-3 col-md-4 col-sm-12">
+                    <div class="col-lg-1 col-md-4 col-sm-12">
                         <label class="form-label">Mes</label>
                         <select name="Mes_pagado" id="Mes_pagado"
                             class="form-control @error('Mes_pagado') is-invalid @enderror">
@@ -112,7 +119,21 @@
                         @enderror
                     </div>
 
-                    <div class="col-lg-3 col-md-4 col-sm-12">
+                    <div class="col-lg-1 col-md-4 col-sm-12">
+                        <label class="form-label">Año pagado</label>
+                        <input type="number" id="Anio_pagado" name="Anio_pagado" min="2000" max="2099"
+                            step="1" placeholder="AAAA" required
+                            class="form-control @error('Anio_pagado') is-invalid @enderror"
+                            value="{{ old('Anio_pagado', $pago->Anio_pagado) }}">
+
+                        @error('Anio_pagado')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
+                    </div>
+
+                    <div class="col-lg-1 col-md-4 col-sm-12">
                         <label class="form-label">Monto</label>
                         <input type="number" class="form-control @error('Monto') is-invalid @enderror" id="Monto"
                             name="Monto" value="{{ old('Monto', $pago->Monto) }}">
@@ -146,7 +167,7 @@
                         @enderror
                     </div>
 
-                    <div class="col-lg-3 col-md-4 col-sm-12">
+                    <div class="col-lg-2 col-md-4 col-sm-12">
                         <label class="form-label">¿Quién cobra?</label>
                         <input type="text" class="form-control @error('Quien_cobra') is-invalid @enderror"
                             id="Quien_cobra" name="Quien_cobra" value="{{ old('Quien_cobra', $pago->Quien_cobra) }}">
@@ -159,7 +180,7 @@
                     </div>
 
                     <div class="col-lg-12 col-md-12 col-sm-12 d-flex flex-wrap justify-content-between mt-3">
-                        <button type="button" class="btn btn-outline-info btn-lg">Limpiar</button>
+                        <button type="button" class="btn btn-outline-info btn-lg" id="limpiar2">Limpiar</button>
                         @if ($idpago == 0)
                             <button type="submit" class="btn btn-outline-success btn-lg">Guardar</button>
                         @else
@@ -185,6 +206,7 @@
                             <th>FOLIO</th>
                             <th>FECHA PAGO</th>
                             <th>MES</th>
+                            <th>AÑO</th>
                             <th>MONTO</th>
                             <th>QUIEN COBRA</th>
                             <th>OPCIONES</th>
@@ -197,11 +219,13 @@
                                 <td>{{ $registro->Folio }}</td>
                                 <td>{{ $registro->fecha_pago }}</td>
                                 <td>{{ $registro->Mes_pagado }}</td>
+                                <td>{{ $registro->Anio_pagado }}</td>
                                 <td>{{ $registro->Monto }}</td>
                                 <td>{{ $registro->Quien_cobra }}</td>
                                 <td>
 
-                                    <div class="btn-group-vertical" role="group" aria-label="Basic mixed styles example">
+                                    <div class="btn-group-vertical" role="group"
+                                        aria-label="Basic mixed styles example">
                                         <a href="{{ route('pago.vista', [$id, $registro->id]) }}"
                                             class="btn btn-outline-warning">Editar</a>
                                     </div>
@@ -223,6 +247,7 @@
                             <th>FOLIO</th>
                             <th>FECHA PAGO</th>
                             <th>MES</th>
+                            <th>AÑO</th>
                             <th>MONTO</th>
                             <th>QUIEN COBRA</th>
                             <th>OPCIONES</th>
@@ -238,6 +263,7 @@
 
         <div class="card-footer d-flex flex-wrap justify-content-between">
             <a href="{{ route('escritorio') }}" class="btn btn-outline-danger" id="salirT">Cancelar</a>
+            <a href="{{ route('alumno.vista') }}" class="btn btn-outline-warning">Regresar</a>
         </div>
 
     </div>
@@ -246,4 +272,5 @@
 @section('scriptPropios')
     <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
     <script src=" {{ asset('/js/scripts_Generales/DataTableS.js') }}"></script>
+    <script src=" {{ asset('/js/scripts_Generales/Limpiar.js') }}"></script>
 @endsection

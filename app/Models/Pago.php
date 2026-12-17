@@ -16,6 +16,7 @@ class Pago extends Model
         'Folio',
         'fecha_pago',
         'Mes_pagado',
+        'Anio_pagado',
         'Forma_pago',
         'Monto',
         'Quien_cobra'
