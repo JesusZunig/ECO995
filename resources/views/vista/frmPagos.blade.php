@@ -17,7 +17,7 @@
 
     <div class="card">
         <div class="card-header">
-            Registro de pagos
+            Registro de pagos de {{ $alumno->Nombre_Alumno }}
         </div>
 
         <div class="card-body">
@@ -175,7 +175,7 @@
             <div class="divider"></div>
             <div class="row">
                 <div class="col-lg-12 col-md-12 col-sm-12 text-center">
-                    <h1><b>Tabla de Alumnos</b></h1>
+                    <h1><b>Tabla de Pagos</b></h1>
                 </div>
 
                 <table id="DatosEnTabla" class="display nowrap" style="width:100%">

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Pago;
+use App\Models\Alumno;
 use App\Http\Requests\pagoRequest;
 class Pagos extends Controller
 {
@@ -11,7 +12,8 @@ class Pagos extends Controller
     {
         $pago = Pago::findOrNew($idpago);
         $pagos = Pago::where('id_alumno', $id)->get();
-        return view('vista.frmPagos', compact('pago', 'pagos', 'id', 'idpago'));
+        $alumno = Alumno::find($id);
+        return view('vista.frmPagos', compact('pago', 'pagos', 'id', 'idpago','alumno'));
     }
     public function guardar(pagoRequest $request, $id, $idpago = 0)
     {
