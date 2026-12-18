@@ -27,12 +27,11 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'usuario',
+        'permisos',
+        'status',
         'password',
         'user',
-        'apellido_paterno',
-        'apellido_materno',
-        'sexo',
-        'status',
     ];
 
     /**

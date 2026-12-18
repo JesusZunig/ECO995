@@ -225,8 +225,8 @@
                         <tr>
                             <th>#</th>
                             <th>FOLIO</th>
-                            <th>CONCEPTO DE PAGO</th>
                             <th>FECHA PAGO</th>
+                            <th>CONCEPTO DE PAGO</th>
                             <th>MES</th>
                             <th>AÑO</th>
                             <th>MONTO</th>

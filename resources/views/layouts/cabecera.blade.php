@@ -41,6 +41,11 @@
                     <div class="widget-content-left">
                         <div class="btn-group">
                             <a data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="p-0 btn">
+                                <img width="42" class="rounded-circle" src="{{ asset('/imagenes/SinUser.png') }}"
+                                    alt="FotoUser">
+                                <i class="fa fa-angle-down ms-2 opacity-8"></i>
+                            </a>
+                            {{--  <a data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="p-0 btn">
                                 @if (Session::has('img'))
                                     <img width="42" class="rounded-circle"
                                         src="{{ asset('user-img/' . Session::get('img')) }}" alt="FotoUser">
@@ -49,7 +54,7 @@
                                         src="{{ asset('images/avatars/SinUser.png') }}" alt="FotoUser">
                                 @endif
                                 <i class="fa fa-angle-down ms-2 opacity-8"></i>
-                            </a>
+                            </a> --}}
                             <div tabindex="-1" role="menu" aria-hidden="true"
                                 class="rm-pointers dropdown-menu-lg dropdown-menu dropdown-menu-right">
                                 <div class="dropdown-menu-header">
@@ -60,7 +65,7 @@
                                         <div class="menu-header-content text-start">
                                             <div class="widget-content p-0">
                                                 <div class="widget-content-wrapper">
-                                                    <div class="widget-content-left me-3">
+                                                    {{-- <div class="widget-content-left me-3">
                                                         @if (Session::has('img'))
                                                             <img width="42" class="rounded-circle"
                                                                 src="{{ asset('user-img/' . Session::get('img')) }}"
@@ -70,29 +75,29 @@
                                                                 src="{{ asset('images/avatars/SinUser.png') }}"
                                                                 alt="2">
                                                         @endif
-                                                    </div>
-                                                    {{--  <div class="widget-content-left">
+                                                    </div> --}}
+                                                    <div class="widget-content-left">
                                                         <div class="widget-heading">{{ Auth::user()->name }}</div>
                                                         <div class="widget-subheading opacity-8">
                                                             {{ Auth::user()->email }}</div>
-                                                    </div> --}}
-                                                    {{-- <div class="widget-content-right me-2">
+                                                    </div>
+                                                    <div class="widget-content-right me-2">
                                                         <form method="POST" action="{{ route('logout') }}">
                                                             @csrf
                                                             <button class="mb-2 mr-2 btn-pill btn btn-danger"
                                                                 id="salirTotal" name="salirTotal" type="submit">CERRAR
                                                                 SESIÓN</button>
                                                         </form>
-                                                    </div> --}}
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="scroll-area-xs" style="height: 150px;">
+                                {{--  <div class="scroll-area-xs" style="height: 150px;">
                                     <div class="scrollbar-container ps">
                                         <ul class="list-group list-group-flush">
-                                            <!-- LISTA DEPENDENCIA Y ADSC -->
+                                        
                                             <li class="list-group-item">
                                                 <div class="widget-content p-0">
                                                     <div class="widget-content-wrapper">
@@ -107,8 +112,8 @@
                                                     </div>
                                                 </div>
                                             </li>
-                                            <!-- LISTA CORREO -->
-                                            {{-- <li class="list-group-item">
+                                          
+                                            <li class="list-group-item">
                                                 <div class="widget-content p-0">
                                                     <div class="widget-content-wrapper">
                                                         <div class="widget-content-left">
@@ -124,10 +129,10 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </li> --}}
+                                            </li>
                                         </ul>
                                     </div>
-                                </div>
+                                </div> --}}
                             </div>
                         </div>
                     </div>

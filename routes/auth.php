@@ -16,7 +16,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\InicioController;
 use App\Http\Controllers\PruebasContoller;
 
-
+use App\Http\Controllers\ReporteController;
+use App\Http\Controllers\Alumno;
+use App\Http\Controllers\Pagos;
 
 
 
@@ -66,8 +68,18 @@ Route::middleware('auth')->group(function () {
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])
         ->name('logout');
 
-    // ruta para cambiar permisos de inicio
-    Route::get('/dashboard', [InicioController::class, 'index']);
-    Route::get('/dashboard/index2', [InicioController::class, 'index2'])->name('dashboard.index2');
-    Route::get('/dashboard/{id}', [InicioController::class, 'cambiarPermiso'])->name('dashboard.cambiarPermiso'); //->can('Inf. General');
-});
+   
+Route::get('/dashboard', [InicioController::class, 'index'])->name('escritorio');
+
+
+Route::get('/Alumno/vista/{id?}', [Alumno::class, 'vista'])->name('alumno.vista');
+Route::post('/Alumno/guardar/{id?}', [Alumno::class, 'guardar'])->name('alumno.guardar');
+Route::delete('/Alumno/delete/{id}', [Alumno::class, 'delete'])->name('alumno.delete');
+
+Route::get('/Pago/vista/{id}/{idpago?}', [Pagos::class, 'vista'])->name('pago.vista');
+Route::post('/Pago/guardar/{id}/{idpago?}', [Pagos::class, 'guardar'])->name('pago.guardar');
+Route::delete('/Pago/delete/{id}/{idpago}', [Pagos::class, 'delete'])->name('pago.delete');
+
+Route::get('/Reporte/vista', [ReporteController::class, 'vista'])->name('reporte.vista');
+Route::post('/Reporte/generar/pagos', [ReporteController::class, 'pagos'])->name('reporte.pagos');
+Route::post('/Reporte/generar/adeudos', [ReporteController::class, 'adeudos'])->name('reporte.adeudos');});

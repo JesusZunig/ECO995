@@ -18,10 +18,9 @@ class UserSeeder extends Seeder
             [
                 'user' => '1',
                 'name' => 'DESARROLLO',
+                'usuario' => 'Admin',
+                'permisos' => 'Todos',
                 'email' => 'cibernetica@sspcnay.gob.mx',
-                'apellido_paterno' => 'POLICIA',
-                'apellido_materno' => 'CIBERNETICA',
-                'sexo' => 'MASCULINO',
                 'email_verified_at' => now(),
                 'password' => '123456789',
                 'remember_token' => Str::random(10),

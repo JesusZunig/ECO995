@@ -29,18 +29,15 @@ class ReporteController extends Controller
             $total = $total + $value->Monto;
             $registros++;
         }
-
         $pagos2 = Pago::with('Alumno')->where('Anio_pagado', $request->anio)->where('Concepto_pago', 'Inscripcion')->get();
         $arreglo2 = [];
         $total2 = 0;
         $registros2 = 0;
-
         foreach ($pagos2 as $key => $value) {
             array_push($arreglo2, ['folio2' => $value->Folio, 'fecha2' => $value->fecha_pago, 'alumno2' => $value->Alumno->Nombre_Alumno, 'monto2' => $value->Monto, 'formapago2' => $value->Forma_pago]);
             $total2 = $total2 + $value->Monto;
             $registros2++;
         }
-
         $plantilla = Storage::path('Plantillas/Pagos del mes.docx');
         $template = new TemplateProcessor($plantilla);
         $template->setValue('fechaGen', $fecha);
@@ -50,15 +47,11 @@ class ReporteController extends Controller
         $template->setValue('total2', $total);
         $template->setValue('registro', $registros);
         $template->cloneRowAndSetValues('folio', $arreglo);
-
-
         $template->setValue('total4', $total2);
         $template->setValue('total3', $total2);
         $template->setValue('registro2', $registros2);
         $template->cloneRowAndSetValues('folio2', $arreglo2);
-
         $template->setValue('total5', $total2 + $total);
-
         $fileName = 'Pagos_del_mes_' . time() . '.docx'; // Nombre único
         $rutaDocumentosTemporales = storage_path('app/Temporales/');
         if (!File::exists($rutaDocumentosTemporales)) {
