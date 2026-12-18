@@ -17,10 +17,10 @@ class UserSeeder extends Seeder
         User::create(
             [
                 'user' => '1',
-                'name' => 'DESARROLLO',
+                'name' => 'Laura Medina Torres',
                 'usuario' => 'Admin',
                 'permisos' => 'Todos',
-                'email' => 'cibernetica@sspcnay.gob.mx',
+                'email' => 'CentroFlores111@gmail.com',
                 'email_verified_at' => now(),
                 'password' => '123456789',
                 'remember_token' => Str::random(10),

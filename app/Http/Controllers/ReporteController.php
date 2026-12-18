@@ -25,7 +25,7 @@ class ReporteController extends Controller
         $total = 0;
         $registros = 0;
         foreach ($pagos as $key => $value) {
-            array_push($arreglo, ['folio' => $value->Folio, 'fecha' => $value->fecha_pago, 'alumno' => $value->Alumno->Nombre_Alumno, 'monto' => $value->Monto, 'formapago' => $value->Forma_pago]);
+            array_push($arreglo, ['folio' => $value->Folio, 'fecha' => $value->fecha_pago, 'alumno' => $value->Alumno->Nombre_Alumno, 'monto' => $value->Monto, 'formapago' => $value->Forma_pago, 'cobro' => $value->Quien_cobra]);
             $total = $total + $value->Monto;
             $registros++;
         }
@@ -34,7 +34,7 @@ class ReporteController extends Controller
         $total2 = 0;
         $registros2 = 0;
         foreach ($pagos2 as $key => $value) {
-            array_push($arreglo2, ['folio2' => $value->Folio, 'fecha2' => $value->fecha_pago, 'alumno2' => $value->Alumno->Nombre_Alumno, 'monto2' => $value->Monto, 'formapago2' => $value->Forma_pago]);
+            array_push($arreglo2, ['folio2' => $value->Folio, 'fecha2' => $value->fecha_pago, 'alumno2' => $value->Alumno->Nombre_Alumno, 'monto2' => $value->Monto, 'formapago2' => $value->Forma_pago, 'cobro2' => $value->Quien_cobra]);
             $total2 = $total2 + $value->Monto;
             $registros2++;
         }

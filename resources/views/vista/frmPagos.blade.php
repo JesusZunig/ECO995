@@ -190,8 +190,17 @@
 
                     <div class="col-lg-2 col-md-4 col-sm-12">
                         <label class="form-label">¿Quién cobra?</label>
-                        <input type="text" class="form-control @error('Quien_cobra') is-invalid @enderror"
-                            id="Quien_cobra" name="Quien_cobra" value="{{ old('Quien_cobra', $pago->Quien_cobra) }}">
+
+
+                        <select name="Quien_cobra" id="Quien_cobra"
+                            class="form-control @error('Quien_cobra') is-invalid @enderror">
+                            @foreach ($user as $item)
+                                <option value="{{ $item->name }}"
+                                    {{ old('Forma_pago', $pago->Quien_cobra) == $item->name ? 'selected' : '' }}>
+                                    {{ $item->name }}
+                                </option>
+                            @endforeach
+                        </select>
 
                         @error('Quien_cobra')
                             <div class="invalid-feedback">

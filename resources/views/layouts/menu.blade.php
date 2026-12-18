@@ -36,30 +36,36 @@
 
             <li class="app-sidebar__heading">MENU</li>
 
-            <li>
-                <a href="{{ route('alumno.vista') }}">
-                    <i class="metismenu-icon pe-7s-diamond"></i>
-                    Alumnos
-                    <i class="metismenu-state-icon pe-7s-angle-down caret-left"></i>
-                </a>
+            @if (Auth::user()->permisos == 'Todos' || Auth::user()->permisos == 'Captura')
+                <li>
+                    <a href="{{ route('alumno.vista') }}">
+                        <i class="metismenu-icon pe-7s-diamond"></i>
+                        Alumnos
+                        <i class="metismenu-state-icon pe-7s-angle-down caret-left"></i>
+                    </a>
+                </li>
+            @endif
 
-                <!-- MENU DE 1 OPCION -->
-                {{-- <ul>
-                    <li>
-                        <a href="">
-                            <i class="metismenu-icon"></i>
-                            Datos Personales
-                        </a>
-                    </li>
-                </ul> --}}
-            </li>
-            <li>
-                <a href="{{ route('reporte.vista') }}">
-                    <i class="metismenu-icon pe-7s-diamond"></i>
-                    Reportes
-                    <i class="metismenu-state-icon pe-7s-angle-down caret-left"></i>
-                </a>
-            </li>
+            @if (Auth::user()->permisos == 'Todos')
+                <li>
+                    <a href="{{ route('reporte.vista') }}">
+                        <i class="metismenu-icon pe-7s-diamond"></i>
+                        Reportes
+                        <i class="metismenu-state-icon pe-7s-angle-down caret-left"></i>
+                    </a>
+                </li>
+            @endif
+
+            @if (Auth::user()->permisos == 'Todos')
+                <li>
+                    <a href="{{ route('usuario.mostrar') }}">
+                        <i class="metismenu-icon pe-7s-diamond"></i>
+                        Usuarios
+                        <i class="metismenu-state-icon pe-7s-angle-down caret-left"></i>
+                    </a>
+                </li>
+            @endif
+
             {{-- <li>
                 <a href="#">
                     <i class="metismenu-icon pe-7s-diamond"></i>

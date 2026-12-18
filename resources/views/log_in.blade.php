@@ -32,11 +32,6 @@
 </head>
 
 <body>
-    <div class="img-center">
-        <img src="{{ asset('imagenes/Coat_of_arms_of_Nayarit.svg.png') }}" alt="ok" class="img-1" />
-    </div>
-    <h3>Secretaria de Seguridad y Protección Ciudadana</h3>
-    <p>Iniciar Sesión para Continuar</p>
 
     @if (session('error'))
         <div class="alert alert-primary text-center" role="alert">
@@ -67,16 +62,11 @@
             </div>
         </div>
         <br>
-        <div>
-            <h6 class="negro">
-                Olvidaste tu contraseña? Lama al:
-                <a id="numeroTelefonoLink" href="#">311-234-</a>
-            </h6>
-        </div>
+
         <div class="flex items-center justify-end mt-4">
 
             <x-primary-button class="ms-3 btn  btn-primary">
-                {{ __('Log in') }}
+                {{ __('Acceder') }}
             </x-primary-button>
         </div>
     </form>
